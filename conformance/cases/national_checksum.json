@@ -1,0 +1,391 @@
+{
+  "group": "national_checksum",
+  "cases": [
+    {
+      "id": "natcheck-be-standard-verify",
+      "ability": "iban.national_checksum.be",
+      "op": "iban_verify_nationalchecksum",
+      "input": { "iban": "BE68539007547034" }
+    },
+    {
+      "id": "natcheck-be-standard-find",
+      "ability": "iban.national_checksum.be",
+      "op": "iban_find_nationalchecksum",
+      "input": { "iban": "BE68539007547034" }
+    },
+    {
+      "id": "natcheck-be-standard-set-fixes-corrupted",
+      "ability": "iban.national_checksum.be",
+      "op": "iban_set_nationalchecksum",
+      "input": { "iban": "BE00539007547000" }
+    },
+    {
+      "id": "natcheck-be-classic-verify",
+      "ability": "iban.national_checksum.be",
+      "op": "iban_verify_nationalchecksum",
+      "input": { "iban": "BE71096123456769" }
+    },
+    {
+      "id": "natcheck-be-classic-find",
+      "ability": "iban.national_checksum.be",
+      "op": "iban_find_nationalchecksum",
+      "input": { "iban": "BE71096123456769" }
+    },
+    {
+      "id": "natcheck-be-classic-set-unchanged",
+      "ability": "iban.national_checksum.be",
+      "op": "iban_set_nationalchecksum",
+      "input": { "iban": "BE71096123456769" }
+    },
+    {
+      "id": "natcheck-be-invalid-verify",
+      "ability": "iban.national_checksum.be",
+      "op": "iban_verify_nationalchecksum",
+      "input": { "iban": "BE68539007547035" }
+    },
+    {
+      "id": "natcheck-be-rem0-verify-php-defect",
+      "ability": "iban.national_checksum.be",
+      "op": "iban_verify_nationalchecksum",
+      "input": { "iban": "BE54000000009797" },
+      "notes": "Observed PHP defect: first10 % 97 == 0 should yield 97 per Belgian NBB spec; PHP returns false"
+    },
+    {
+      "id": "natcheck-be-rem0-find-php-defect",
+      "ability": "iban.national_checksum.be",
+      "op": "iban_find_nationalchecksum",
+      "input": { "iban": "BE54000000009797" },
+      "notes": "Observed PHP defect: returns 0 instead of 97"
+    },
+    {
+      "id": "natcheck-be-rem0-set-php-defect",
+      "ability": "iban.national_checksum.be",
+      "op": "iban_set_nationalchecksum",
+      "input": { "iban": "BE54000000009797" },
+      "notes": "Observed PHP defect: truncates 16-char BE IBAN to 15 chars with trailing 0"
+    },
+    {
+      "id": "natcheck-be-single-digit-verify",
+      "ability": "iban.national_checksum.be",
+      "op": "iban_verify_nationalchecksum",
+      "input": { "iban": "BE96000000000505" },
+      "notes": "PHP verify accepts the zero-padded key 05 although find returns the unpadded integer 5"
+    },
+    {
+      "id": "natcheck-be-single-digit-find-php-defect",
+      "ability": "iban.national_checksum.be",
+      "op": "iban_find_nationalchecksum",
+      "input": { "iban": "BE96000000000505" },
+      "notes": "Observed PHP defect: returns integer 5 instead of zero-padded string '05'"
+    },
+    {
+      "id": "natcheck-be-single-digit-set-php-defect",
+      "ability": "iban.national_checksum.be",
+      "op": "iban_set_nationalchecksum",
+      "input": { "iban": "BE96000000000505" },
+      "notes": "Observed PHP defect: truncates valid 16-char BE IBAN to 15 chars due to unpadded '5'"
+    },
+    {
+      "id": "natcheck-es-valid-verify",
+      "ability": "iban.national_checksum.es",
+      "op": "iban_verify_nationalchecksum",
+      "input": { "iban": "ES9121000418450200051332" }
+    },
+    {
+      "id": "natcheck-es-find",
+      "ability": "iban.national_checksum.es",
+      "op": "iban_find_nationalchecksum",
+      "input": { "iban": "ES9121000418450200051332" }
+    },
+    {
+      "id": "natcheck-es-set-fixes-corrupted",
+      "ability": "iban.national_checksum.es",
+      "op": "iban_set_nationalchecksum",
+      "input": { "iban": "ES0021000418000200051332" }
+    },
+    {
+      "id": "natcheck-es-invalid-verify",
+      "ability": "iban.national_checksum.es",
+      "op": "iban_verify_nationalchecksum",
+      "input": { "iban": "ES9121000418460200051332" }
+    },
+    {
+      "id": "natcheck-fr-alphanumeric-verify",
+      "ability": "iban.national_checksum.fr_rib",
+      "op": "iban_verify_nationalchecksum",
+      "input": { "iban": "FR1420041010050500013M02606" }
+    },
+    {
+      "id": "natcheck-fr-alphanumeric-find",
+      "ability": "iban.national_checksum.fr_rib",
+      "op": "iban_find_nationalchecksum",
+      "input": { "iban": "FR1420041010050500013M02606" }
+    },
+    {
+      "id": "natcheck-fr-set-fixes-corrupted",
+      "ability": "iban.national_checksum.fr_rib",
+      "op": "iban_set_nationalchecksum",
+      "input": { "iban": "FR0020041010050500013M02699" }
+    },
+    {
+      "id": "natcheck-mc-rib-verify",
+      "ability": "iban.national_checksum.fr_rib",
+      "op": "iban_verify_nationalchecksum",
+      "input": { "iban": "MC5811222000010123456789030" }
+    },
+    {
+      "id": "natcheck-bj-uemoa-rib-verify",
+      "ability": "iban.national_checksum.fr_rib",
+      "op": "iban_verify_nationalchecksum",
+      "input": { "iban": "BJ66BJ0610100100144390000769" }
+    },
+    {
+      "id": "natcheck-ga-cemac-rib-verify",
+      "ability": "iban.national_checksum.fr_rib",
+      "op": "iban_verify_nationalchecksum",
+      "input": { "iban": "GA2142001007341520000106963" }
+    },
+    {
+      "id": "natcheck-gf-territory-unwired-in-php",
+      "ability": "iban.national_checksum.fr_rib",
+      "op": "iban_verify_nationalchecksum",
+      "input": { "iban": "GF4120041010050500013M02606" },
+      "notes": "PHP does not wire French overseas territories despite parent_registrar=FR"
+    },
+    {
+      "id": "natcheck-it-cin-verify",
+      "ability": "iban.national_checksum.it_cin",
+      "op": "iban_verify_nationalchecksum",
+      "input": { "iban": "IT60X0542811101000000123456" }
+    },
+    {
+      "id": "natcheck-it-cin-find",
+      "ability": "iban.national_checksum.it_cin",
+      "op": "iban_find_nationalchecksum",
+      "input": { "iban": "IT60X0542811101000000123456" }
+    },
+    {
+      "id": "natcheck-it-cin-set-fixes-corrupted",
+      "ability": "iban.national_checksum.it_cin",
+      "op": "iban_set_nationalchecksum",
+      "input": { "iban": "IT00A0542811101000000123456" }
+    },
+    {
+      "id": "natcheck-sm-cin-verify",
+      "ability": "iban.national_checksum.it_cin",
+      "op": "iban_verify_nationalchecksum",
+      "input": { "iban": "SM86U0322509800000000270100" }
+    },
+    {
+      "id": "natcheck-pt-mod97-verify",
+      "ability": "iban.national_checksum.mod97_10",
+      "op": "iban_verify_nationalchecksum",
+      "input": { "iban": "PT50000201231234567890154" }
+    },
+    {
+      "id": "natcheck-pt-mod97-set-fixes-corrupted",
+      "ability": "iban.national_checksum.mod97_10",
+      "op": "iban_set_nationalchecksum",
+      "input": { "iban": "PT00000201231234567890100" }
+    },
+    {
+      "id": "natcheck-pt-mod97-q0-canonical-98-verify",
+      "ability": "iban.national_checksum.mod97_10",
+      "op": "iban_verify_nationalchecksum",
+      "input": { "iban": "PT50000000000000000009798" },
+      "notes": "Observed PHP defect: (body * 100) mod 97 is 0, so the canonical MOD 97-10 key is 98 (ISO 13616-1:2020 §6.3.3), but PHP rejects it"
+    },
+    {
+      "id": "natcheck-pt-mod97-q0-find",
+      "ability": "iban.national_checksum.mod97_10",
+      "op": "iban_find_nationalchecksum",
+      "input": { "iban": "PT50000000000000000009798" },
+      "notes": "Observed PHP defect: (body * 100) mod 97 is 0, so the canonical MOD 97-10 key is 98 (ISO 13616-1:2020 §6.3.3), but PHP wraps to the non-canonical key 01"
+    },
+    {
+      "id": "natcheck-pt-mod97-q0-set",
+      "ability": "iban.national_checksum.mod97_10",
+      "op": "iban_set_nationalchecksum",
+      "input": { "iban": "PT50000000000000000009798" },
+      "notes": "Observed PHP defect: writes the non-canonical key 01 instead of the canonical key 98 (ISO 13616-1:2020 §6.3.3)"
+    },
+    {
+      "id": "natcheck-pt-mod97-q0-noncanonical-01-verify",
+      "ability": "iban.national_checksum.mod97_10",
+      "op": "iban_verify_nationalchecksum",
+      "input": { "iban": "PT50000000000000000009701" },
+      "notes": "Observed PHP defect: PHP accepts the non-canonical key 01 (the canonical key for this BBAN body is 98, ISO 13616-1:2020 §6.3.3)"
+    },
+    {
+      "id": "natcheck-pt-mod97-q1-canonical-97-verify",
+      "ability": "iban.national_checksum.mod97_10",
+      "op": "iban_verify_nationalchecksum",
+      "input": { "iban": "PT50000000000000000006597" },
+      "notes": "Observed PHP defect: (body * 100) mod 97 is 1, so the canonical MOD 97-10 key is 97 (ISO 13616-1:2020 §6.3.3), but PHP rejects it"
+    },
+    {
+      "id": "natcheck-pt-mod97-q1-find",
+      "ability": "iban.national_checksum.mod97_10",
+      "op": "iban_find_nationalchecksum",
+      "input": { "iban": "PT50000000000000000006597" },
+      "notes": "Observed PHP defect: (body * 100) mod 97 is 1, so the canonical MOD 97-10 key is 97 (ISO 13616-1:2020 §6.3.3), but PHP wraps to the non-canonical key 00"
+    },
+    {
+      "id": "natcheck-pt-mod97-q1-set",
+      "ability": "iban.national_checksum.mod97_10",
+      "op": "iban_set_nationalchecksum",
+      "input": { "iban": "PT50000000000000000006597" },
+      "notes": "Observed PHP defect: writes the non-canonical key 00 instead of the canonical key 97 (ISO 13616-1:2020 §6.3.3)"
+    },
+    {
+      "id": "natcheck-pt-mod97-q1-noncanonical-00-verify",
+      "ability": "iban.national_checksum.mod97_10",
+      "op": "iban_verify_nationalchecksum",
+      "input": { "iban": "PT50000000000000000006500" },
+      "notes": "Observed PHP defect: PHP accepts the non-canonical key 00 (the canonical key for this BBAN body is 97, ISO 13616-1:2020 §6.3.3)"
+    },
+    {
+      "id": "natcheck-me-mod97-verify",
+      "ability": "iban.national_checksum.mod97_10",
+      "op": "iban_verify_nationalchecksum",
+      "input": { "iban": "ME25505000012345678951" }
+    },
+    {
+      "id": "natcheck-mk-mod97-verify",
+      "ability": "iban.national_checksum.mod97_10",
+      "op": "iban_verify_nationalchecksum",
+      "input": { "iban": "MK07250120000058984" }
+    },
+    {
+      "id": "natcheck-rs-mod97-verify",
+      "ability": "iban.national_checksum.mod97_10",
+      "op": "iban_verify_nationalchecksum",
+      "input": { "iban": "RS35260005601001611379" }
+    },
+    {
+      "id": "natcheck-rs-bank908-skipped",
+      "ability": "iban.national_checksum.mod97_10",
+      "op": "iban_verify_nationalchecksum",
+      "input": { "iban": "RS35908000000002050170" },
+      "notes": "Observed PHP gap: ECBS TR201 V3.23 §128 publishes this bank 908 account (908-0000000020501-70); its BBAN satisfies mod 97 == 1, yet PHP returns an empty string instead of a verdict"
+    },
+    {
+      "id": "natcheck-si-mod97-verify",
+      "ability": "iban.national_checksum.mod97_10",
+      "op": "iban_verify_nationalchecksum",
+      "input": { "iban": "SI56191000000123438" }
+    },
+    {
+      "id": "natcheck-si-bank01-skipped",
+      "ability": "iban.national_checksum.mod97_10",
+      "op": "iban_verify_nationalchecksum",
+      "input": { "iban": "SI560100000001000988" },
+      "notes": "Observed PHP gap: bank 01 with a BBAN that satisfies mod 97 == 1 (synthetic example); PHP returns an empty string instead of a verdict"
+    },
+    {
+      "id": "natcheck-tl-mod97-verify",
+      "ability": "iban.national_checksum.mod97_10",
+      "op": "iban_verify_nationalchecksum",
+      "input": { "iban": "TL380080012345678910157" }
+    },
+    {
+      "id": "natcheck-nl-11proof-valid-verify",
+      "ability": "iban.national_checksum.nl",
+      "op": "iban_verify_nationalchecksum",
+      "input": { "iban": "NL91ABNA0417164300" }
+    },
+    {
+      "id": "natcheck-nl-11proof-invalid-verify",
+      "ability": "iban.national_checksum.nl",
+      "op": "iban_verify_nationalchecksum",
+      "input": { "iban": "NL91ABNA0417164301" }
+    },
+    {
+      "id": "natcheck-nl-11proof-find-unsupported",
+      "ability": "iban.national_checksum.nl",
+      "op": "iban_find_nationalchecksum",
+      "input": { "iban": "NL91ABNA0417164300" }
+    },
+    {
+      "id": "natcheck-nl-ingb-skipped",
+      "ability": "iban.national_checksum.nl",
+      "op": "iban_verify_nationalchecksum",
+      "input": { "iban": "NL20INGB0001234567" }
+    },
+    {
+      "id": "natcheck-no-valid-verify",
+      "ability": "iban.national_checksum.no",
+      "op": "iban_verify_nationalchecksum",
+      "input": { "iban": "NO9386011117947" }
+    },
+    {
+      "id": "natcheck-no-invalid-verify",
+      "ability": "iban.national_checksum.no",
+      "op": "iban_verify_nationalchecksum",
+      "input": { "iban": "NO9386011117940" }
+    },
+    {
+      "id": "natcheck-no-find-corrupted-php-defect",
+      "ability": "iban.national_checksum.no",
+      "op": "iban_find_nationalchecksum",
+      "input": { "iban": "NO9386011117940" },
+      "notes": "Observed PHP defect: computes wrong check digit 4 instead of 7"
+    },
+    {
+      "id": "natcheck-no-set-corrupted-php-defect",
+      "ability": "iban.national_checksum.no",
+      "op": "iban_set_nationalchecksum",
+      "input": { "iban": "NO9386011117940" },
+      "notes": "Observed PHP defect: returns NO7786011117944 which fails verify_nationalchecksum"
+    },
+    {
+      "id": "natcheck-sk-valid-verify",
+      "ability": "iban.national_checksum.sk",
+      "op": "iban_verify_nationalchecksum",
+      "input": { "iban": "SK3112000000198742637541" }
+    },
+    {
+      "id": "natcheck-sk-invalid-verify",
+      "ability": "iban.national_checksum.sk",
+      "op": "iban_verify_nationalchecksum",
+      "input": { "iban": "SK3112000000198742637542" }
+    },
+    {
+      "id": "natcheck-sk-invalid-prefix-php-gap",
+      "ability": "iban.national_checksum.sk",
+      "op": "iban_verify_nationalchecksum",
+      "input": { "iban": "SK8012000000018742637541" },
+      "notes": "Observed PHP gap: the 10-digit account number passes Mod 11 but the 6-digit prefix 000001 fails it (NBS Decree 8/2009 checks both); PHP returns true"
+    },
+    {
+      "id": "natcheck-sk-find-unsupported",
+      "ability": "iban.national_checksum.sk",
+      "op": "iban_find_nationalchecksum",
+      "input": { "iban": "SK3112000000198742637541" }
+    },
+    {
+      "id": "natcheck-sk-set-unsupported",
+      "ability": "iban.national_checksum.sk",
+      "op": "iban_set_nationalchecksum",
+      "input": { "iban": "SK3112000000198742637541" }
+    },
+    {
+      "id": "natcheck-verify-unsupported-country-de",
+      "ability": "iban.national_checksum.verify",
+      "op": "iban_verify_nationalchecksum",
+      "input": { "iban": "DE89370400440532013000" }
+    },
+    {
+      "id": "natcheck-find-wrong-length-be",
+      "ability": "iban.national_checksum.find",
+      "op": "iban_find_nationalchecksum",
+      "input": { "iban": "BE6853900754703" }
+    },
+    {
+      "id": "natcheck-set-unsupported-country-de",
+      "ability": "iban.national_checksum.set",
+      "op": "iban_set_nationalchecksum",
+      "input": { "iban": "DE89370400440532013000" }
+    }
+  ]
+}

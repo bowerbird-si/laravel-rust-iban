@@ -1,0 +1,309 @@
+{
+  "group": "country",
+  "cases": [
+    {
+      "id": "country-list-summary",
+      "ability": "iban.country.list",
+      "op": "iban_countries_summary",
+      "input": {
+        "check_codes": ["BE", "DE", "FR", "GB", "NL", "ES", "IT", "NO", "SK", "AA", "XK", "FK", "LY", "MN", "SO", "ZZ"]
+      }
+    },
+    {
+      "id": "country-name-be",
+      "ability": "iban.country.name",
+      "op": "iban_country_get_country_name",
+      "input": { "country": "BE" }
+    },
+    {
+      "id": "country-name-lowercase-be",
+      "ability": "iban.country.name",
+      "op": "iban_country_get_country_name",
+      "input": { "country": "be" }
+    },
+    {
+      "id": "country-name-unknown-zz",
+      "ability": "iban.country.name",
+      "op": "iban_country_get_country_name",
+      "input": { "country": "ZZ" }
+    },
+    {
+      "id": "country-domestic-example-be",
+      "ability": "iban.country.domestic_example",
+      "op": "iban_country_get_domestic_example",
+      "input": { "country": "BE" }
+    },
+    {
+      "id": "country-bban-example-be",
+      "ability": "iban.country.bban_example",
+      "op": "iban_country_get_bban_example",
+      "input": { "country": "BE" }
+    },
+    {
+      "id": "country-bban-format-swift-be",
+      "ability": "iban.country.bban_format_swift",
+      "op": "iban_country_get_bban_format_swift",
+      "input": { "country": "BE" }
+    },
+    {
+      "id": "country-bban-format-regex-be",
+      "ability": "iban.country.bban_format_regex",
+      "op": "iban_country_get_bban_format_regex",
+      "input": { "country": "BE" }
+    },
+    {
+      "id": "country-bban-length-be",
+      "ability": "iban.country.bban_length",
+      "op": "iban_country_get_bban_length",
+      "input": { "country": "BE" }
+    },
+    {
+      "id": "country-bban-length-ma-php-defect",
+      "ability": "iban.country.bban_length",
+      "op": "iban_country_get_bban_length",
+      "input": { "country": "MA" },
+      "notes": "Verified PHP registry defect: reports 26 instead of 24 for a 28-char IBAN"
+    },
+    {
+      "id": "country-iban-example-be",
+      "ability": "iban.country.iban_example",
+      "op": "iban_country_get_iban_example",
+      "input": { "country": "BE" }
+    },
+    {
+      "id": "country-iban-format-swift-be",
+      "ability": "iban.country.iban_format_swift",
+      "op": "iban_country_get_iban_format_swift",
+      "input": { "country": "BE" }
+    },
+    {
+      "id": "country-iban-format-regex-be",
+      "ability": "iban.country.iban_format_regex",
+      "op": "iban_country_get_iban_format_regex",
+      "input": { "country": "BE" }
+    },
+    {
+      "id": "country-iban-length-be",
+      "ability": "iban.country.iban_length",
+      "op": "iban_country_get_iban_length",
+      "input": { "country": "BE" }
+    },
+    {
+      "id": "country-iban-length-de",
+      "ability": "iban.country.iban_length",
+      "op": "iban_country_get_iban_length",
+      "input": { "country": "DE" }
+    },
+    {
+      "id": "country-iban-length-unknown",
+      "ability": "iban.country.iban_length",
+      "op": "iban_country_get_iban_length",
+      "input": { "country": "ZZ" }
+    },
+    {
+      "id": "country-bank-id-offsets-be",
+      "ability": "iban.country.bank_id_offsets",
+      "op": "iban_country_get_bankid_offsets",
+      "input": { "country": "BE" }
+    },
+    {
+      "id": "country-bank-id-offsets-it",
+      "ability": "iban.country.bank_id_offsets",
+      "op": "iban_country_get_bankid_offsets",
+      "input": { "country": "IT" }
+    },
+    {
+      "id": "country-branch-id-offsets-gb",
+      "ability": "iban.country.branch_id_offsets",
+      "op": "iban_country_get_branchid_offsets",
+      "input": { "country": "GB" }
+    },
+    {
+      "id": "country-branch-id-offsets-be-none",
+      "ability": "iban.country.branch_id_offsets",
+      "op": "iban_country_get_branchid_offsets",
+      "input": { "country": "BE" }
+    },
+    {
+      "id": "country-branch-id-offsets-nl-php-defect",
+      "ability": "iban.country.branch_id_offsets",
+      "op": "iban_country_get_branchid_offsets",
+      "input": { "country": "NL" },
+      "notes": "Verified PHP registry defect: start=4 > stop=3"
+    },
+    {
+      "id": "country-natcheck-offsets-be",
+      "ability": "iban.country.national_checksum_offsets",
+      "op": "iban_country_get_nationalchecksum_offsets",
+      "input": { "country": "BE" }
+    },
+    {
+      "id": "country-natcheck-offsets-it",
+      "ability": "iban.country.national_checksum_offsets",
+      "op": "iban_country_get_nationalchecksum_offsets",
+      "input": { "country": "IT" }
+    },
+    {
+      "id": "country-natcheck-offsets-de-none",
+      "ability": "iban.country.national_checksum_offsets",
+      "op": "iban_country_get_nationalchecksum_offsets",
+      "input": { "country": "DE" }
+    },
+    {
+      "id": "country-registry-edition-be",
+      "ability": "iban.country.registry_edition",
+      "op": "iban_country_get_registry_edition",
+      "input": { "country": "BE" }
+    },
+    {
+      "id": "country-swift-official-be",
+      "ability": "iban.country.swift_official",
+      "op": "iban_country_get_country_swift_official",
+      "input": { "country": "BE" }
+    },
+    {
+      "id": "country-swift-official-aa",
+      "ability": "iban.country.swift_official",
+      "op": "iban_country_get_country_swift_official",
+      "input": { "country": "AA" }
+    },
+    {
+      "id": "country-is-sepa-be",
+      "ability": "iban.country.is_sepa",
+      "op": "iban_country_is_sepa",
+      "input": { "country": "BE" }
+    },
+    {
+      "id": "country-is-sepa-va",
+      "ability": "iban.country.is_sepa",
+      "op": "iban_country_is_sepa",
+      "input": { "country": "VA" }
+    },
+    {
+      "id": "country-is-sepa-br",
+      "ability": "iban.country.is_sepa",
+      "op": "iban_country_is_sepa",
+      "input": { "country": "BR" }
+    },
+    {
+      "id": "country-iana-gb",
+      "ability": "iban.country.iana",
+      "op": "iban_country_get_iana",
+      "input": { "country": "GB" }
+    },
+    {
+      "id": "country-iana-xk-none",
+      "ability": "iban.country.iana",
+      "op": "iban_country_get_iana",
+      "input": { "country": "XK" }
+    },
+    {
+      "id": "country-iso3166-gb",
+      "ability": "iban.country.iso3166",
+      "op": "iban_country_get_iso3166",
+      "input": { "country": "GB" }
+    },
+    {
+      "id": "country-iso3166-xk-none",
+      "ability": "iban.country.iso3166",
+      "op": "iban_country_get_iso3166",
+      "input": { "country": "XK" }
+    },
+    {
+      "id": "country-parent-registrar-ax",
+      "ability": "iban.country.parent_registrar",
+      "op": "iban_country_get_parent_registrar",
+      "input": { "country": "AX" }
+    },
+    {
+      "id": "country-parent-registrar-fo",
+      "ability": "iban.country.parent_registrar",
+      "op": "iban_country_get_parent_registrar",
+      "input": { "country": "FO" }
+    },
+    {
+      "id": "country-parent-registrar-be-none",
+      "ability": "iban.country.parent_registrar",
+      "op": "iban_country_get_parent_registrar",
+      "input": { "country": "BE" }
+    },
+    {
+      "id": "country-currency-be",
+      "ability": "iban.country.currency_iso4217",
+      "op": "iban_country_get_currency_iso4217",
+      "input": { "country": "BE" }
+    },
+    {
+      "id": "country-currency-gb",
+      "ability": "iban.country.currency_iso4217",
+      "op": "iban_country_get_currency_iso4217",
+      "input": { "country": "GB" }
+    },
+    {
+      "id": "country-currency-aa-none",
+      "ability": "iban.country.currency_iso4217",
+      "op": "iban_country_get_currency_iso4217",
+      "input": { "country": "AA" }
+    },
+    {
+      "id": "country-central-bank-url-be",
+      "ability": "iban.country.central_bank_url",
+      "op": "iban_country_get_central_bank_url",
+      "input": { "country": "BE" }
+    },
+    {
+      "id": "country-central-bank-url-mc-none",
+      "ability": "iban.country.central_bank_url",
+      "op": "iban_country_get_central_bank_url",
+      "input": { "country": "MC" }
+    },
+    {
+      "id": "country-central-bank-name-be",
+      "ability": "iban.country.central_bank_name",
+      "op": "iban_country_get_central_bank_name",
+      "input": { "country": "BE" }
+    },
+    {
+      "id": "country-membership-be-eu",
+      "ability": "iban.country.membership",
+      "op": "iban_country_get_membership",
+      "input": { "country": "BE" }
+    },
+    {
+      "id": "country-membership-ch-efta",
+      "ability": "iban.country.membership",
+      "op": "iban_country_get_membership",
+      "input": { "country": "CH" }
+    },
+    {
+      "id": "country-membership-gb-other",
+      "ability": "iban.country.membership",
+      "op": "iban_country_get_membership",
+      "input": { "country": "GB" }
+    },
+    {
+      "id": "country-membership-br-non",
+      "ability": "iban.country.membership",
+      "op": "iban_country_get_membership",
+      "input": { "country": "BR" }
+    },
+    {
+      "id": "country-is-eu-member-be",
+      "ability": "iban.country.is_eu_member",
+      "op": "iban_country_get_is_eu_member",
+      "input": { "country": "BE" }
+    },
+    {
+      "id": "country-is-eu-member-ch",
+      "ability": "iban.country.is_eu_member",
+      "op": "iban_country_get_is_eu_member",
+      "input": { "country": "CH" }
+    },
+    {
+      "id": "country-is-eu-member-unknown",
+      "ability": "iban.country.is_eu_member",
+      "op": "iban_country_get_is_eu_member",
+      "input": { "country": "ZZ" }
+    }
+  ]
+}

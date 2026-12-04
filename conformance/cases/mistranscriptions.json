@@ -1,0 +1,56 @@
+{
+  "group": "mistranscriptions",
+  "cases": [
+    {
+      "id": "mistranscription-vg-l-to-1",
+      "ability": "iban.mistranscription.suggestions",
+      "op": "iban_mistranscription_suggestions",
+      "input": { "iban": "VG96VPVG00000L2345678901" }
+    },
+    {
+      "id": "mistranscription-be-o-to-0",
+      "ability": "iban.mistranscription.suggestions",
+      "op": "iban_mistranscription_suggestions",
+      "input": { "iban": "BE68539O07547034" }
+    },
+    {
+      "id": "mistranscription-be-s-to-5",
+      "ability": "iban.mistranscription.suggestions",
+      "op": "iban_mistranscription_suggestions",
+      "input": { "iban": "BE68S39007547034" }
+    },
+    {
+      "id": "mistranscription-be-all-o-to-0",
+      "ability": "iban.mistranscription.suggestions",
+      "op": "iban_mistranscription_suggestions",
+      "input": { "iban": "BE68539OO7547O34" },
+      "notes": "Repeated-character pass replaces all occurrences of O with 0"
+    },
+    {
+      "id": "mistranscription-de-checksum-b-to-8",
+      "ability": "iban.mistranscription.suggestions",
+      "op": "iban_mistranscription_suggestions",
+      "input": { "iban": "DEB9370400440532013000" }
+    },
+    {
+      "id": "mistranscription-too-short-php-sentinel",
+      "ability": "iban.mistranscription.suggestions",
+      "op": "iban_mistranscription_suggestions",
+      "input": { "iban": "BE68" },
+      "notes": "Verified PHP quirk: returns ['(supplied iban length insane)'] sentinel string"
+    },
+    {
+      "id": "mistranscription-too-long-php-sentinel",
+      "ability": "iban.mistranscription.suggestions",
+      "op": "iban_mistranscription_suggestions",
+      "input": { "iban": "BE685390075470340000000000000000000" },
+      "notes": "35 chars exceeds max 34; PHP returns sentinel string"
+    },
+    {
+      "id": "mistranscription-unfixable",
+      "ability": "iban.mistranscription.suggestions",
+      "op": "iban_mistranscription_suggestions",
+      "input": { "iban": "ZZ99000000000000" }
+    }
+  ]
+}

@@ -1,0 +1,243 @@
+{
+  "group": "verify",
+  "cases": [
+    {
+      "id": "verify-be-machine-valid",
+      "ability": "iban.verify",
+      "op": "verify_iban",
+      "input": { "iban": "BE68539007547034" }
+    },
+    {
+      "id": "verify-be-human-valid",
+      "ability": "iban.verify",
+      "op": "verify_iban",
+      "input": { "iban": "BE68 5390 0754 7034" }
+    },
+    {
+      "id": "verify-be-classic-valid",
+      "ability": "iban.verify",
+      "op": "verify_iban",
+      "input": { "iban": "BE71096123456769" }
+    },
+    {
+      "id": "verify-be-classic-human-dashed",
+      "ability": "iban.verify",
+      "op": "verify_iban",
+      "input": { "iban": "BE71-0961-2345-6769" }
+    },
+    {
+      "id": "verify-be-lowercase-dashed-prefix",
+      "ability": "iban.verify",
+      "op": "verify_iban",
+      "input": { "iban": "  iban be68-5390-0754-7034  " }
+    },
+    {
+      "id": "verify-be-iiban-prefix",
+      "ability": "iban.verify",
+      "op": "verify_iban",
+      "input": { "iban": "IIBAN BE68 5390 0754 7034" }
+    },
+    {
+      "id": "verify-be-nbsp-separated",
+      "ability": "iban.verify",
+      "op": "verify_iban",
+      "input": { "iban": "BE68\u00a05390\u00a00754\u00a07034" },
+      "notes": "Groups separated by non-breaking spaces (U+00A0), common in copy-pasted web pages"
+    },
+    {
+      "id": "verify-be-rem0-valid-iso7064",
+      "ability": "iban.verify",
+      "op": "verify_iban",
+      "input": { "iban": "BE54000000009797" },
+      "notes": "Valid Belgian IBAN whose BBAN first 10 digits mod 97 == 0 (check digits 97)"
+    },
+    {
+      "id": "verify-be-single-digit-nat-valid-iso7064",
+      "ability": "iban.verify",
+      "op": "verify_iban",
+      "input": { "iban": "BE96000000000505" },
+      "notes": "Valid Belgian IBAN whose BBAN first 10 digits mod 97 == 5 (check digits 05)"
+    },
+    {
+      "id": "verify-be-bad-checksum",
+      "ability": "iban.verify",
+      "op": "verify_iban",
+      "input": { "iban": "BE69539007547034" }
+    },
+    {
+      "id": "verify-be-too-short",
+      "ability": "iban.verify",
+      "op": "verify_iban",
+      "input": { "iban": "BE6853900754703" }
+    },
+    {
+      "id": "verify-be-too-long",
+      "ability": "iban.verify",
+      "op": "verify_iban",
+      "input": { "iban": "BE685390075470340" }
+    },
+    {
+      "id": "verify-be-alpha-in-numeric-bban",
+      "ability": "iban.verify",
+      "op": "verify_iban",
+      "input": { "iban": "BE68539A07547034" }
+    },
+    {
+      "id": "verify-be-check-digits-98-canonical",
+      "ability": "iban.verify",
+      "op": "verify_iban",
+      "input": { "iban": "BE98539000006393" },
+      "notes": "Upper bound of the canonical check-digit range 02..98 (ISO 13616-1:2020 §6.3.3)"
+    },
+    {
+      "id": "verify-be-check-digits-02-canonical",
+      "ability": "iban.verify",
+      "op": "verify_iban",
+      "input": { "iban": "BE02539000001040" },
+      "notes": "Lower bound of the canonical check-digit range 02..98 (ISO 13616-1:2020 §6.3.3)"
+    },
+    {
+      "id": "verify-be-check-digits-00-noncanonical",
+      "ability": "iban.verify",
+      "op": "verify_iban",
+      "input": { "iban": "BE00000000000002" },
+      "notes": "Observed PHP gap: satisfies mod 97 == 1 but check digits 00 are outside the canonical range 02..98 (ISO 13616-1:2020 §6.3.3); PHP returns true"
+    },
+    {
+      "id": "verify-be-check-digits-01-noncanonical",
+      "ability": "iban.verify",
+      "op": "verify_iban",
+      "input": { "iban": "BE01539000006393" },
+      "notes": "Observed PHP gap: satisfies mod 97 == 1 but check digits 01 are outside the canonical range 02..98 (ISO 13616-1:2020 §6.3.3; the canonical check digits for this BBAN are 98); PHP returns true"
+    },
+    {
+      "id": "verify-be-check-digits-99-noncanonical",
+      "ability": "iban.verify",
+      "op": "verify_iban",
+      "input": { "iban": "BE99539000001040" },
+      "notes": "Observed PHP gap: satisfies mod 97 == 1 but check digits 99 are outside the canonical range 02..98 (ISO 13616-1:2020 §6.3.3; the canonical check digits for this BBAN are 02); PHP returns true"
+    },
+    {
+      "id": "verify-de-valid",
+      "ability": "iban.verify",
+      "op": "verify_iban",
+      "input": { "iban": "DE89370400440532013000" }
+    },
+    {
+      "id": "verify-fr-alphanumeric-valid",
+      "ability": "iban.verify",
+      "op": "verify_iban",
+      "input": { "iban": "FR1420041010050500013M02606" }
+    },
+    {
+      "id": "verify-gb-valid",
+      "ability": "iban.verify",
+      "op": "verify_iban",
+      "input": { "iban": "GB29NWBK60161331926819" }
+    },
+    {
+      "id": "verify-gb-digits-in-bank-alpha",
+      "ability": "iban.verify",
+      "op": "verify_iban",
+      "input": { "iban": "GB29123460161331926819" }
+    },
+    {
+      "id": "verify-nl-valid",
+      "ability": "iban.verify",
+      "op": "verify_iban",
+      "input": { "iban": "NL91ABNA0417164300" }
+    },
+    {
+      "id": "verify-es-valid",
+      "ability": "iban.verify",
+      "op": "verify_iban",
+      "input": { "iban": "ES9121000418450200051332" }
+    },
+    {
+      "id": "verify-it-valid",
+      "ability": "iban.verify",
+      "op": "verify_iban",
+      "input": { "iban": "IT60X0542811101000000123456" }
+    },
+    {
+      "id": "verify-no-shortest-valid",
+      "ability": "iban.verify",
+      "op": "verify_iban",
+      "input": { "iban": "NO9386011117947" }
+    },
+    {
+      "id": "verify-lc-32-chars-valid",
+      "ability": "iban.verify",
+      "op": "verify_iban",
+      "input": { "iban": "LC55HEMM000100010012001200023015" }
+    },
+    {
+      "id": "verify-ru-33-chars-valid",
+      "ability": "iban.verify",
+      "op": "verify_iban",
+      "input": { "iban": "RU0304452522540817810538091310419" }
+    },
+    {
+      "id": "verify-aa-iiban-valid",
+      "ability": "iban.verify",
+      "op": "verify_iban",
+      "input": { "iban": "AA110011123Z5678" },
+      "notes": "Unofficial Internet IBAN (IIBAN) prefix accepted by php-iban; not a registered ISO 13616 prefix"
+    },
+    {
+      "id": "verify-unknown-country",
+      "ability": "iban.verify",
+      "op": "verify_iban",
+      "input": { "iban": "ZZ68539007547034" }
+    },
+    {
+      "id": "verify-empty",
+      "ability": "iban.verify",
+      "op": "verify_iban",
+      "input": { "iban": "" }
+    },
+    {
+      "id": "verify-garbage",
+      "ability": "iban.verify",
+      "op": "verify_iban",
+      "input": { "iban": "(@#(*@*ZV-This is NOT an IBAN!" }
+    },
+    {
+      "id": "verify-strict-be-valid",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "BE68539007547034", "machine_format_only": true }
+    },
+    {
+      "id": "verify-strict-gb-spaces-rejected",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "GB29 NWBK 6016 1331 9268 19", "machine_format_only": true }
+    },
+    {
+      "id": "verify-strict-prefix-dashes-rejected",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "IBAN GB29-NWBK-6016-1331-9268 19", "machine_format_only": true }
+    },
+    {
+      "id": "verify-strict-be-leading-space-rejected",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": " BE68539007547034", "machine_format_only": true }
+    },
+    {
+      "id": "verify-strict-be-lowercase-country-rejected",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "be68539007547034", "machine_format_only": true }
+    },
+    {
+      "id": "verify-strict-fr-lowercase-bban-php-quirk",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "FR1420041010050500013m02606", "machine_format_only": true },
+      "notes": "Observed PHP behaviour: PHP accepts lowercase BBAN letters in strict mode. ISO 13616-1:2020 §5 permits lower-case letters in BBAN 'c' positions, while ECBS SIG203 V3.2 §5.1 restricts the electronic IBAN to uppercase; the port follows ECBS and rejects them"
+    }
+  ]
+}

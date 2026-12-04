@@ -1,0 +1,188 @@
+{
+    "generated_by": {
+        "format_version": 1,
+        "generator": "conformance/php/generate.php",
+        "php": "8.4.27",
+        "packages": {
+            "globalcitizen/php-iban": "v5.03b"
+        }
+    },
+    "group": "format",
+    "cases": [
+        {
+            "id": "format-machine-be-human",
+            "ability": "iban.format.machine",
+            "op": "iban_to_machine_format",
+            "input": {
+                "iban": "BE68 5390 0754 7034"
+            },
+            "expected": "BE68539007547034"
+        },
+        {
+            "id": "format-machine-be-lowercase-prefix-dashes",
+            "ability": "iban.format.machine",
+            "op": "iban_to_machine_format",
+            "input": {
+                "iban": "  iban be68-5390-0754-7034\n"
+            },
+            "expected": "BE68539007547034"
+        },
+        {
+            "id": "format-machine-nbsp",
+            "ability": "iban.format.machine",
+            "op": "iban_to_machine_format",
+            "input": {
+                "iban": "BE68\u00a05390\u00a00754\u00a07034"
+            },
+            "expected": "BE68539007547034",
+            "notes": "Non-breaking spaces (U+00A0, two UTF-8 bytes) are removed like any other non-alphanumeric character"
+        },
+        {
+            "id": "format-machine-iiban-prefix",
+            "ability": "iban.format.machine",
+            "op": "iban_to_machine_format",
+            "input": {
+                "iban": "IIBAN GB29-NWBK-6016-1331-9268 19"
+            },
+            "expected": "GB29NWBK60161331926819"
+        },
+        {
+            "id": "format-machine-double-prefix",
+            "ability": "iban.format.machine",
+            "op": "iban_to_machine_format",
+            "input": {
+                "iban": "IBANIBANBE68539007547034"
+            },
+            "expected": "IBANBE68539007547034"
+        },
+        {
+            "id": "format-machine-only-prefix",
+            "ability": "iban.format.machine",
+            "op": "iban_to_machine_format",
+            "input": {
+                "iban": "IBAN"
+            },
+            "expected": ""
+        },
+        {
+            "id": "format-machine-empty",
+            "ability": "iban.format.machine",
+            "op": "iban_to_machine_format",
+            "input": {
+                "iban": ""
+            },
+            "expected": ""
+        },
+        {
+            "id": "format-human-be-16",
+            "ability": "iban.format.human",
+            "op": "iban_to_human_format",
+            "input": {
+                "iban": "BE68539007547034"
+            },
+            "expected": "BE68 5390 0754 7034"
+        },
+        {
+            "id": "format-human-de-22",
+            "ability": "iban.format.human",
+            "op": "iban_to_human_format",
+            "input": {
+                "iban": "DE89370400440532013000"
+            },
+            "expected": "DE89 3704 0044 0532 0130 00"
+        },
+        {
+            "id": "format-human-no-15",
+            "ability": "iban.format.human",
+            "op": "iban_to_human_format",
+            "input": {
+                "iban": "NO9386011117947"
+            },
+            "expected": "NO93 8601 1117 947"
+        },
+        {
+            "id": "format-human-already-spaced",
+            "ability": "iban.format.human",
+            "op": "iban_to_human_format",
+            "input": {
+                "iban": " VG96 VPVG 0000 0123 4567 8901 "
+            },
+            "expected": "VG96 VPVG 0000 0123 4567 8901"
+        },
+        {
+            "id": "format-human-unclean-dashes-php-quirk",
+            "ability": "iban.format.human",
+            "op": "iban_to_human_format",
+            "input": {
+                "iban": "be68-5390"
+            },
+            "expected": "be68 -539 0",
+            "notes": "PHP only strips ASCII space before wrapping every 4 bytes"
+        },
+        {
+            "id": "format-human-empty",
+            "ability": "iban.format.human",
+            "op": "iban_to_human_format",
+            "input": {
+                "iban": ""
+            },
+            "expected": ""
+        },
+        {
+            "id": "format-obfuscated-be",
+            "ability": "iban.format.obfuscated",
+            "op": "iban_to_obfuscated_format",
+            "input": {
+                "iban": "BE68539007547034"
+            },
+            "expected": "BE** **** **** 7034"
+        },
+        {
+            "id": "format-obfuscated-be-human-input",
+            "ability": "iban.format.obfuscated",
+            "op": "iban_to_obfuscated_format",
+            "input": {
+                "iban": "BE68 5390 0754 7034"
+            },
+            "expected": "BE** **** **** 7034"
+        },
+        {
+            "id": "format-obfuscated-hu-28",
+            "ability": "iban.format.obfuscated",
+            "op": "iban_to_obfuscated_format",
+            "input": {
+                "iban": "HU69107000246667654851100005"
+            },
+            "expected": "HU** **** **** **** **** **** 0005"
+        },
+        {
+            "id": "format-obfuscated-6-chars",
+            "ability": "iban.format.obfuscated",
+            "op": "iban_to_obfuscated_format",
+            "input": {
+                "iban": "BE6853"
+            },
+            "expected": "BE68 53"
+        },
+        {
+            "id": "format-obfuscated-4-chars-php-defect",
+            "ability": "iban.format.obfuscated",
+            "op": "iban_to_obfuscated_format",
+            "input": {
+                "iban": "BE68"
+            },
+            "expected": "BEBE 68",
+            "notes": "Observed PHP defect: inputs shorter than 6 chars duplicate characters"
+        },
+        {
+            "id": "format-obfuscated-2-chars-php-defect",
+            "ability": "iban.format.obfuscated",
+            "op": "iban_to_obfuscated_format",
+            "input": {
+                "iban": "BE"
+            },
+            "expected": "BEBE",
+            "notes": "Observed PHP defect: inputs shorter than 6 chars duplicate characters"
+        }
+    ]
+}

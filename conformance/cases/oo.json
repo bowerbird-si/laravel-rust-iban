@@ -1,0 +1,48 @@
+{
+  "group": "oo",
+  "cases": [
+    {
+      "id": "oo-iban-be-human-snapshot",
+      "ability": "iban.oo.iban_wrapper",
+      "op": "oo_iban_snapshot",
+      "input": { "iban": "BE68 5390 0754 7034" }
+    },
+    {
+      "id": "oo-iban-set-checksum-mutates",
+      "ability": "iban.oo.iban_wrapper",
+      "op": "oo_iban_set_checksum",
+      "input": { "iban": "BE00539007547034" }
+    },
+    {
+      "id": "oo-iban-set-national-checksum-mutates",
+      "ability": "iban.oo.iban_wrapper",
+      "op": "oo_iban_set_national_checksum",
+      "input": { "iban": "BE00539007547000" }
+    },
+    {
+      "id": "oo-iban-override-args-php-quirk",
+      "ability": "iban.oo.iban_wrapper",
+      "op": "oo_iban_override_args",
+      "input": { "initial": "BE68539007547034", "override": "DE89370400440532013000" },
+      "notes": "Verify($arg) uses $arg while Country($arg)/Checksum($arg)/NationalChecksum($arg) ignore $arg in PHP"
+    },
+    {
+      "id": "oo-country-be-snapshot",
+      "ability": "iban.oo.country_wrapper",
+      "op": "oo_country_snapshot",
+      "input": { "country": "BE" }
+    },
+    {
+      "id": "oo-country-gb-snapshot",
+      "ability": "iban.oo.country_wrapper",
+      "op": "oo_country_snapshot",
+      "input": { "country": "GB" }
+    },
+    {
+      "id": "oo-country-unknown-snapshot",
+      "ability": "iban.oo.country_wrapper",
+      "op": "oo_country_snapshot",
+      "input": { "country": "ZZ" }
+    }
+  ]
+}

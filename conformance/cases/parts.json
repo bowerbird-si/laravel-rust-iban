@@ -1,0 +1,137 @@
+{
+  "group": "parts",
+  "cases": [
+    {
+      "id": "parts-all-be",
+      "ability": "iban.parts.all",
+      "op": "iban_get_parts",
+      "input": { "iban": "BE68539007547034" }
+    },
+    {
+      "id": "parts-all-be-human",
+      "ability": "iban.parts.all",
+      "op": "iban_get_parts",
+      "input": { "iban": "BE68 5390 0754 7034" }
+    },
+    {
+      "id": "parts-all-de",
+      "ability": "iban.parts.all",
+      "op": "iban_get_parts",
+      "input": { "iban": "DE89370400440532013000" }
+    },
+    {
+      "id": "parts-all-fr",
+      "ability": "iban.parts.all",
+      "op": "iban_get_parts",
+      "input": { "iban": "FR1420041010050500013M02606" }
+    },
+    {
+      "id": "parts-all-gb",
+      "ability": "iban.parts.all",
+      "op": "iban_get_parts",
+      "input": { "iban": "GB29NWBK60161331926819" }
+    },
+    {
+      "id": "parts-all-it-leading-cin",
+      "ability": "iban.parts.all",
+      "op": "iban_get_parts",
+      "input": { "iban": "IT60X0542811101000000123456" }
+    },
+    {
+      "id": "parts-all-es-middle-natcheck",
+      "ability": "iban.parts.all",
+      "op": "iban_get_parts",
+      "input": { "iban": "ES9121000418450200051332" }
+    },
+    {
+      "id": "parts-all-nl",
+      "ability": "iban.parts.all",
+      "op": "iban_get_parts",
+      "input": { "iban": "NL91ABNA0417164300" }
+    },
+    {
+      "id": "parts-all-unknown-country",
+      "ability": "iban.parts.all",
+      "op": "iban_get_parts",
+      "input": { "iban": "ZZ001234567890" }
+    },
+    {
+      "id": "parts-country-be",
+      "ability": "iban.parts.country",
+      "op": "iban_get_country_part",
+      "input": { "iban": "be68 5390 0754 7034" }
+    },
+    {
+      "id": "parts-checksum-be",
+      "ability": "iban.parts.checksum",
+      "op": "iban_get_checksum_part",
+      "input": { "iban": "BE68 5390 0754 7034" }
+    },
+    {
+      "id": "parts-bban-be",
+      "ability": "iban.parts.bban",
+      "op": "iban_get_bban_part",
+      "input": { "iban": "BE68 5390 0754 7034" }
+    },
+    {
+      "id": "parts-bank-be",
+      "ability": "iban.parts.bank",
+      "op": "iban_get_bank_part",
+      "input": { "iban": "BE68539007547034" }
+    },
+    {
+      "id": "parts-bank-dz-none",
+      "ability": "iban.parts.bank",
+      "op": "iban_get_bank_part",
+      "input": { "iban": "DZ3512341234123412341234" }
+    },
+    {
+      "id": "parts-branch-gb",
+      "ability": "iban.parts.branch",
+      "op": "iban_get_branch_part",
+      "input": { "iban": "GB29NWBK60161331926819" }
+    },
+    {
+      "id": "parts-branch-be-none",
+      "ability": "iban.parts.branch",
+      "op": "iban_get_branch_part",
+      "input": { "iban": "BE68539007547034" }
+    },
+    {
+      "id": "parts-account-be",
+      "ability": "iban.parts.account",
+      "op": "iban_get_account_part",
+      "input": { "iban": "BE68539007547034" }
+    },
+    {
+      "id": "parts-account-gb",
+      "ability": "iban.parts.account",
+      "op": "iban_get_account_part",
+      "input": { "iban": "GB29NWBK60161331926819" }
+    },
+    {
+      "id": "parts-natcheck-be",
+      "ability": "iban.parts.national_checksum",
+      "op": "iban_get_nationalchecksum_part",
+      "input": { "iban": "BE68 5390 0754 7034" }
+    },
+    {
+      "id": "parts-natcheck-al-single-digit",
+      "ability": "iban.parts.national_checksum",
+      "op": "iban_get_nationalchecksum_part",
+      "input": { "iban": "AL47212110090000000235698741" }
+    },
+    {
+      "id": "parts-natcheck-es",
+      "ability": "iban.parts.national_checksum",
+      "op": "iban_get_nationalchecksum_part",
+      "input": { "iban": "ES9121000418450200051332" }
+    },
+    {
+      "id": "parts-natcheck-de-none",
+      "ability": "iban.parts.national_checksum",
+      "op": "iban_get_nationalchecksum_part",
+      "input": { "iban": "DE89370400440532013000" }
+    }
+  ]
+}

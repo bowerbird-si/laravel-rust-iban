@@ -1,0 +1,254 @@
+{
+    "generated_by": {
+        "format_version": 1,
+        "generator": "conformance/php/generate.php",
+        "php": "8.4.27",
+        "packages": {
+            "globalcitizen/php-iban": "v5.03b"
+        }
+    },
+    "group": "checksum",
+    "cases": [
+        {
+            "id": "checksum-verify-be-valid",
+            "ability": "iban.checksum.verify",
+            "op": "iban_verify_checksum",
+            "input": {
+                "iban": "BE68539007547034"
+            },
+            "expected": true
+        },
+        {
+            "id": "checksum-verify-be-human-valid",
+            "ability": "iban.checksum.verify",
+            "op": "iban_verify_checksum",
+            "input": {
+                "iban": "BE68 5390 0754 7034"
+            },
+            "expected": true
+        },
+        {
+            "id": "checksum-verify-be-invalid",
+            "ability": "iban.checksum.verify",
+            "op": "iban_verify_checksum",
+            "input": {
+                "iban": "BE69539007547034"
+            },
+            "expected": false
+        },
+        {
+            "id": "checksum-verify-de-valid",
+            "ability": "iban.checksum.verify",
+            "op": "iban_verify_checksum",
+            "input": {
+                "iban": "DE89370400440532013000"
+            },
+            "expected": true
+        },
+        {
+            "id": "checksum-verify-empty",
+            "ability": "iban.checksum.verify",
+            "op": "iban_verify_checksum",
+            "input": {
+                "iban": ""
+            },
+            "expected": false
+        },
+        {
+            "id": "checksum-find-be",
+            "ability": "iban.checksum.find",
+            "op": "iban_find_checksum",
+            "input": {
+                "iban": "BE00539007547034"
+            },
+            "expected": "68"
+        },
+        {
+            "id": "checksum-find-leading-zero",
+            "ability": "iban.checksum.find",
+            "op": "iban_find_checksum",
+            "input": {
+                "iban": "SA0080000000608010167519"
+            },
+            "expected": "03",
+            "notes": "Checksum is 03, testing leading-zero padding"
+        },
+        {
+            "id": "checksum-find-be-02",
+            "ability": "iban.checksum.find",
+            "op": "iban_find_checksum",
+            "input": {
+                "iban": "BE00539000001040"
+            },
+            "expected": "02",
+            "notes": "Lower bound 02 of the canonical check-digit range"
+        },
+        {
+            "id": "checksum-find-be-98",
+            "ability": "iban.checksum.find",
+            "op": "iban_find_checksum",
+            "input": {
+                "iban": "BE00539000006393"
+            },
+            "expected": "98",
+            "notes": "Upper bound 98 of the canonical check-digit range"
+        },
+        {
+            "id": "checksum-find-de",
+            "ability": "iban.checksum.find",
+            "op": "iban_find_checksum",
+            "input": {
+                "iban": "DE00370400440532013000"
+            },
+            "expected": "89"
+        },
+        {
+            "id": "checksum-find-gb",
+            "ability": "iban.checksum.find",
+            "op": "iban_find_checksum",
+            "input": {
+                "iban": "GB00NWBK60161331926819"
+            },
+            "expected": "29"
+        },
+        {
+            "id": "checksum-find-empty",
+            "ability": "iban.checksum.find",
+            "op": "iban_find_checksum",
+            "input": {
+                "iban": ""
+            },
+            "expected": "98",
+            "notes": "PHP returns a checksum for empty input instead of failing"
+        },
+        {
+            "id": "checksum-set-be-from-zero",
+            "ability": "iban.checksum.set",
+            "op": "iban_set_checksum",
+            "input": {
+                "iban": "BE00539007547034"
+            },
+            "expected": "BE68539007547034"
+        },
+        {
+            "id": "checksum-set-be-from-wrong-spaced",
+            "ability": "iban.checksum.set",
+            "op": "iban_set_checksum",
+            "input": {
+                "iban": "be99 5390 0754 7034"
+            },
+            "expected": "BE68539007547034"
+        },
+        {
+            "id": "checksum-set-leading-zero",
+            "ability": "iban.checksum.set",
+            "op": "iban_set_checksum",
+            "input": {
+                "iban": "SA9980000000608010167519"
+            },
+            "expected": "SA0380000000608010167519"
+        },
+        {
+            "id": "checksum-set-empty",
+            "ability": "iban.checksum.set",
+            "op": "iban_set_checksum",
+            "input": {
+                "iban": ""
+            },
+            "expected": "98",
+            "notes": "PHP returns a checksum for empty input instead of failing"
+        },
+        {
+            "id": "checksum-string-replace-alphabet",
+            "ability": "iban.checksum.string_replace",
+            "op": "iban_checksum_string_replace",
+            "input": {
+                "value": "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+            },
+            "expected": "1011121314151617181920212223242526272829303132333435"
+        },
+        {
+            "id": "checksum-string-replace-gb-rearranged",
+            "ability": "iban.checksum.string_replace",
+            "op": "iban_checksum_string_replace",
+            "input": {
+                "value": "NWBK60161331926819GB29"
+            },
+            "expected": "2332112060161331926819161129"
+        },
+        {
+            "id": "checksum-string-replace-lowercase-untouched",
+            "ability": "iban.checksum.string_replace",
+            "op": "iban_checksum_string_replace",
+            "input": {
+                "value": "abcXYZ019"
+            },
+            "expected": "abc333435019",
+            "notes": "Only uppercase A-Z are substituted; lowercase letters pass through unchanged"
+        },
+        {
+            "id": "checksum-mod97-be-valid",
+            "ability": "iban.checksum.mod97_10",
+            "op": "iban_mod97_10",
+            "input": {
+                "numeric": "539007547034111468"
+            },
+            "expected": true
+        },
+        {
+            "id": "checksum-mod97-be-invalid",
+            "ability": "iban.checksum.mod97_10",
+            "op": "iban_mod97_10",
+            "input": {
+                "numeric": "539007547034111469"
+            },
+            "expected": false
+        },
+        {
+            "id": "checksum-mod97-long-over-64bit",
+            "ability": "iban.checksum.mod97_10",
+            "op": "iban_mod97_10",
+            "input": {
+                "numeric": "17142222000100010012001200023015211255"
+            },
+            "expected": true,
+            "notes": "Rearranged LC55HEMM... exceeds u64::MAX"
+        },
+        {
+            "id": "checksum-mod97-checksum-be-00",
+            "ability": "iban.checksum.mod97_10_checksum",
+            "op": "iban_mod97_10_checksum",
+            "input": {
+                "numeric": "539007547034111400"
+            },
+            "expected": 30
+        },
+        {
+            "id": "checksum-mod97-checksum-97",
+            "ability": "iban.checksum.mod97_10_checksum",
+            "op": "iban_mod97_10_checksum",
+            "input": {
+                "numeric": "97"
+            },
+            "expected": 0
+        },
+        {
+            "id": "checksum-mod97-checksum-long-over-64bit",
+            "ability": "iban.checksum.mod97_10_checksum",
+            "op": "iban_mod97_10_checksum",
+            "input": {
+                "numeric": "17142222000100010012001200023015211200"
+            },
+            "expected": 43
+        },
+        {
+            "id": "checksum-mod97-no-gmp-long",
+            "ability": "iban.config.disable_gmp",
+            "op": "iban_mod97_10_no_gmp",
+            "input": {
+                "numeric": "17142222000100010012001200023015211255"
+            },
+            "expected": true
+        }
+    ]
+}

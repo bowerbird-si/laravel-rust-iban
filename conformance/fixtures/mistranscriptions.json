@@ -1,0 +1,102 @@
+{
+    "generated_by": {
+        "format_version": 1,
+        "generator": "conformance/php/generate.php",
+        "php": "8.4.27",
+        "packages": {
+            "globalcitizen/php-iban": "v5.03b"
+        }
+    },
+    "group": "mistranscriptions",
+    "cases": [
+        {
+            "id": "mistranscription-vg-l-to-1",
+            "ability": "iban.mistranscription.suggestions",
+            "op": "iban_mistranscription_suggestions",
+            "input": {
+                "iban": "VG96VPVG00000L2345678901"
+            },
+            "expected": [
+                "VG96VPVG0000012345678901"
+            ]
+        },
+        {
+            "id": "mistranscription-be-o-to-0",
+            "ability": "iban.mistranscription.suggestions",
+            "op": "iban_mistranscription_suggestions",
+            "input": {
+                "iban": "BE68539O07547034"
+            },
+            "expected": [
+                "BE68539007547034"
+            ]
+        },
+        {
+            "id": "mistranscription-be-s-to-5",
+            "ability": "iban.mistranscription.suggestions",
+            "op": "iban_mistranscription_suggestions",
+            "input": {
+                "iban": "BE68S39007547034"
+            },
+            "expected": [
+                "BE68539007547034"
+            ]
+        },
+        {
+            "id": "mistranscription-be-all-o-to-0",
+            "ability": "iban.mistranscription.suggestions",
+            "op": "iban_mistranscription_suggestions",
+            "input": {
+                "iban": "BE68539OO7547O34"
+            },
+            "expected": [
+                "BE68539007547034"
+            ],
+            "notes": "Repeated-character pass replaces all occurrences of O with 0"
+        },
+        {
+            "id": "mistranscription-de-checksum-b-to-8",
+            "ability": "iban.mistranscription.suggestions",
+            "op": "iban_mistranscription_suggestions",
+            "input": {
+                "iban": "DEB9370400440532013000"
+            },
+            "expected": [
+                "DE89370400440532013000"
+            ]
+        },
+        {
+            "id": "mistranscription-too-short-php-sentinel",
+            "ability": "iban.mistranscription.suggestions",
+            "op": "iban_mistranscription_suggestions",
+            "input": {
+                "iban": "BE68"
+            },
+            "expected": [
+                "(supplied iban length insane)"
+            ],
+            "notes": "Verified PHP quirk: returns ['(supplied iban length insane)'] sentinel string"
+        },
+        {
+            "id": "mistranscription-too-long-php-sentinel",
+            "ability": "iban.mistranscription.suggestions",
+            "op": "iban_mistranscription_suggestions",
+            "input": {
+                "iban": "BE685390075470340000000000000000000"
+            },
+            "expected": [
+                "(supplied iban length insane)"
+            ],
+            "notes": "35 chars exceeds max 34; PHP returns sentinel string"
+        },
+        {
+            "id": "mistranscription-unfixable",
+            "ability": "iban.mistranscription.suggestions",
+            "op": "iban_mistranscription_suggestions",
+            "input": {
+                "iban": "ZZ99000000000000"
+            },
+            "expected": []
+        }
+    ]
+}

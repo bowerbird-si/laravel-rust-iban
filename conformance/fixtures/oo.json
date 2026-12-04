@@ -1,0 +1,168 @@
+{
+    "generated_by": {
+        "format_version": 1,
+        "generator": "conformance/php/generate.php",
+        "php": "8.4.27",
+        "packages": {
+            "globalcitizen/php-iban": "v5.03b"
+        }
+    },
+    "group": "oo",
+    "cases": [
+        {
+            "id": "oo-iban-be-human-snapshot",
+            "ability": "iban.oo.iban_wrapper",
+            "op": "oo_iban_snapshot",
+            "input": {
+                "iban": "BE68 5390 0754 7034"
+            },
+            "expected": {
+                "verify": true,
+                "verify_machine_format_only": false,
+                "machine_format": "BE68539007547034",
+                "human_format": "BE68 5390 0754 7034",
+                "obfuscated_format": "BE** **** **** 7034",
+                "country": "BE",
+                "checksum": "68",
+                "bban": "539007547034",
+                "bank": "539",
+                "branch": "",
+                "account": "007547034",
+                "national_checksum": "34",
+                "verify_checksum": true,
+                "find_checksum": "68",
+                "parts": {
+                    "checksum": "68",
+                    "bban": "539007547034",
+                    "bank": "539",
+                    "country": "BE",
+                    "branch": "",
+                    "account": "007547034",
+                    "nationalchecksum": "34"
+                },
+                "verify_national_checksum": true,
+                "find_national_checksum": 34,
+                "countries_count": 125
+            }
+        },
+        {
+            "id": "oo-iban-set-checksum-mutates",
+            "ability": "iban.oo.iban_wrapper",
+            "op": "oo_iban_set_checksum",
+            "input": {
+                "iban": "BE00539007547034"
+            },
+            "expected": "BE68539007547034"
+        },
+        {
+            "id": "oo-iban-set-national-checksum-mutates",
+            "ability": "iban.oo.iban_wrapper",
+            "op": "oo_iban_set_national_checksum",
+            "input": {
+                "iban": "BE00539007547000"
+            },
+            "expected": "BE68539007547034"
+        },
+        {
+            "id": "oo-iban-override-args-php-quirk",
+            "ability": "iban.oo.iban_wrapper",
+            "op": "oo_iban_override_args",
+            "input": {
+                "initial": "BE68539007547034",
+                "override": "DE89370400440532013000"
+            },
+            "expected": {
+                "verify_with_arg": true,
+                "verify_machine_with_arg": true,
+                "country_with_arg": "BE",
+                "checksum_with_arg": "68",
+                "national_checksum_with_arg": "34"
+            },
+            "notes": "Verify($arg) uses $arg while Country($arg)/Checksum($arg)/NationalChecksum($arg) ignore $arg in PHP"
+        },
+        {
+            "id": "oo-country-be-snapshot",
+            "ability": "iban.oo.country_wrapper",
+            "op": "oo_country_snapshot",
+            "input": {
+                "country": "BE"
+            },
+            "expected": {
+                "code": "BE",
+                "name": "Belgium",
+                "bban_length": "12",
+                "iban_length": "16",
+                "swift_official": "1",
+                "is_sepa": "1",
+                "is_eu_member": true,
+                "membership": "eu_member",
+                "iana": "be",
+                "iso3166": "BE",
+                "parent_registrar": "",
+                "currency_iso4217": "EUR",
+                "bank_id_start": "0",
+                "bank_id_stop": "2",
+                "branch_id_start": "",
+                "branch_id_stop": "",
+                "national_checksum_start": "10",
+                "national_checksum_stop": "11"
+            }
+        },
+        {
+            "id": "oo-country-gb-snapshot",
+            "ability": "iban.oo.country_wrapper",
+            "op": "oo_country_snapshot",
+            "input": {
+                "country": "GB"
+            },
+            "expected": {
+                "code": "GB",
+                "name": "United Kingdom",
+                "bban_length": "18",
+                "iban_length": "22",
+                "swift_official": "1",
+                "is_sepa": "1",
+                "is_eu_member": false,
+                "membership": "other_member",
+                "iana": "uk",
+                "iso3166": "GB",
+                "parent_registrar": "",
+                "currency_iso4217": "GBP",
+                "bank_id_start": "0",
+                "bank_id_stop": "3",
+                "branch_id_start": "4",
+                "branch_id_stop": "9",
+                "national_checksum_start": "",
+                "national_checksum_stop": ""
+            }
+        },
+        {
+            "id": "oo-country-unknown-snapshot",
+            "ability": "iban.oo.country_wrapper",
+            "op": "oo_country_snapshot",
+            "input": {
+                "country": "ZZ"
+            },
+            "expected": {
+                "code": "ZZ",
+                "name": false,
+                "bban_length": false,
+                "iban_length": false,
+                "swift_official": false,
+                "is_sepa": false,
+                "is_eu_member": false,
+                "membership": false,
+                "iana": false,
+                "iso3166": false,
+                "parent_registrar": false,
+                "currency_iso4217": false,
+                "bank_id_start": false,
+                "bank_id_stop": false,
+                "branch_id_start": false,
+                "branch_id_stop": false,
+                "national_checksum_start": false,
+                "national_checksum_stop": false
+            }
+        }
+    ]
+}

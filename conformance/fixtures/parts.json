@@ -1,0 +1,283 @@
+{
+    "generated_by": {
+        "format_version": 1,
+        "generator": "conformance/php/generate.php",
+        "php": "8.4.27",
+        "packages": {
+            "globalcitizen/php-iban": "v5.03b"
+        }
+    },
+    "group": "parts",
+    "cases": [
+        {
+            "id": "parts-all-be",
+            "ability": "iban.parts.all",
+            "op": "iban_get_parts",
+            "input": {
+                "iban": "BE68539007547034"
+            },
+            "expected": {
+                "checksum": "68",
+                "bban": "539007547034",
+                "bank": "539",
+                "country": "BE",
+                "branch": "",
+                "account": "007547034",
+                "nationalchecksum": "34"
+            }
+        },
+        {
+            "id": "parts-all-be-human",
+            "ability": "iban.parts.all",
+            "op": "iban_get_parts",
+            "input": {
+                "iban": "BE68 5390 0754 7034"
+            },
+            "expected": {
+                "checksum": "68",
+                "bban": "539007547034",
+                "bank": "539",
+                "country": "BE",
+                "branch": "",
+                "account": "007547034",
+                "nationalchecksum": "34"
+            }
+        },
+        {
+            "id": "parts-all-de",
+            "ability": "iban.parts.all",
+            "op": "iban_get_parts",
+            "input": {
+                "iban": "DE89370400440532013000"
+            },
+            "expected": {
+                "checksum": "89",
+                "bban": "370400440532013000",
+                "bank": "37040044",
+                "country": "DE",
+                "branch": "",
+                "account": "0532013000",
+                "nationalchecksum": ""
+            }
+        },
+        {
+            "id": "parts-all-fr",
+            "ability": "iban.parts.all",
+            "op": "iban_get_parts",
+            "input": {
+                "iban": "FR1420041010050500013M02606"
+            },
+            "expected": {
+                "checksum": "14",
+                "bban": "20041010050500013M02606",
+                "bank": "20041",
+                "country": "FR",
+                "branch": "01005",
+                "account": "0500013M02606",
+                "nationalchecksum": "06"
+            }
+        },
+        {
+            "id": "parts-all-gb",
+            "ability": "iban.parts.all",
+            "op": "iban_get_parts",
+            "input": {
+                "iban": "GB29NWBK60161331926819"
+            },
+            "expected": {
+                "checksum": "29",
+                "bban": "NWBK60161331926819",
+                "bank": "NWBK",
+                "country": "GB",
+                "branch": "601613",
+                "account": "31926819",
+                "nationalchecksum": ""
+            }
+        },
+        {
+            "id": "parts-all-it-leading-cin",
+            "ability": "iban.parts.all",
+            "op": "iban_get_parts",
+            "input": {
+                "iban": "IT60X0542811101000000123456"
+            },
+            "expected": {
+                "checksum": "60",
+                "bban": "X0542811101000000123456",
+                "bank": "05428",
+                "country": "IT",
+                "branch": "11101",
+                "account": "000000123456",
+                "nationalchecksum": "X"
+            }
+        },
+        {
+            "id": "parts-all-es-middle-natcheck",
+            "ability": "iban.parts.all",
+            "op": "iban_get_parts",
+            "input": {
+                "iban": "ES9121000418450200051332"
+            },
+            "expected": {
+                "checksum": "91",
+                "bban": "21000418450200051332",
+                "bank": "2100",
+                "country": "ES",
+                "branch": "0418",
+                "account": "450200051332",
+                "nationalchecksum": "45"
+            }
+        },
+        {
+            "id": "parts-all-nl",
+            "ability": "iban.parts.all",
+            "op": "iban_get_parts",
+            "input": {
+                "iban": "NL91ABNA0417164300"
+            },
+            "expected": {
+                "checksum": "91",
+                "bban": "ABNA0417164300",
+                "bank": "ABNA",
+                "country": "NL",
+                "branch": "",
+                "account": "0417164300",
+                "nationalchecksum": ""
+            }
+        },
+        {
+            "id": "parts-all-unknown-country",
+            "ability": "iban.parts.all",
+            "op": "iban_get_parts",
+            "input": {
+                "iban": "ZZ001234567890"
+            },
+            "expected": {
+                "checksum": "00",
+                "bban": "1234567890",
+                "bank": "",
+                "country": "ZZ",
+                "branch": "",
+                "account": "",
+                "nationalchecksum": ""
+            }
+        },
+        {
+            "id": "parts-country-be",
+            "ability": "iban.parts.country",
+            "op": "iban_get_country_part",
+            "input": {
+                "iban": "be68 5390 0754 7034"
+            },
+            "expected": "BE"
+        },
+        {
+            "id": "parts-checksum-be",
+            "ability": "iban.parts.checksum",
+            "op": "iban_get_checksum_part",
+            "input": {
+                "iban": "BE68 5390 0754 7034"
+            },
+            "expected": "68"
+        },
+        {
+            "id": "parts-bban-be",
+            "ability": "iban.parts.bban",
+            "op": "iban_get_bban_part",
+            "input": {
+                "iban": "BE68 5390 0754 7034"
+            },
+            "expected": "539007547034"
+        },
+        {
+            "id": "parts-bank-be",
+            "ability": "iban.parts.bank",
+            "op": "iban_get_bank_part",
+            "input": {
+                "iban": "BE68539007547034"
+            },
+            "expected": "539"
+        },
+        {
+            "id": "parts-bank-dz-none",
+            "ability": "iban.parts.bank",
+            "op": "iban_get_bank_part",
+            "input": {
+                "iban": "DZ3512341234123412341234"
+            },
+            "expected": ""
+        },
+        {
+            "id": "parts-branch-gb",
+            "ability": "iban.parts.branch",
+            "op": "iban_get_branch_part",
+            "input": {
+                "iban": "GB29NWBK60161331926819"
+            },
+            "expected": "601613"
+        },
+        {
+            "id": "parts-branch-be-none",
+            "ability": "iban.parts.branch",
+            "op": "iban_get_branch_part",
+            "input": {
+                "iban": "BE68539007547034"
+            },
+            "expected": ""
+        },
+        {
+            "id": "parts-account-be",
+            "ability": "iban.parts.account",
+            "op": "iban_get_account_part",
+            "input": {
+                "iban": "BE68539007547034"
+            },
+            "expected": "007547034"
+        },
+        {
+            "id": "parts-account-gb",
+            "ability": "iban.parts.account",
+            "op": "iban_get_account_part",
+            "input": {
+                "iban": "GB29NWBK60161331926819"
+            },
+            "expected": "31926819"
+        },
+        {
+            "id": "parts-natcheck-be",
+            "ability": "iban.parts.national_checksum",
+            "op": "iban_get_nationalchecksum_part",
+            "input": {
+                "iban": "BE68 5390 0754 7034"
+            },
+            "expected": "34"
+        },
+        {
+            "id": "parts-natcheck-al-single-digit",
+            "ability": "iban.parts.national_checksum",
+            "op": "iban_get_nationalchecksum_part",
+            "input": {
+                "iban": "AL47212110090000000235698741"
+            },
+            "expected": "9"
+        },
+        {
+            "id": "parts-natcheck-es",
+            "ability": "iban.parts.national_checksum",
+            "op": "iban_get_nationalchecksum_part",
+            "input": {
+                "iban": "ES9121000418450200051332"
+            },
+            "expected": "45"
+        },
+        {
+            "id": "parts-natcheck-de-none",
+            "ability": "iban.parts.national_checksum",
+            "op": "iban_get_nationalchecksum_part",
+            "input": {
+                "iban": "DE89370400440532013000"
+            },
+            "expected": ""
+        }
+    ]
+}

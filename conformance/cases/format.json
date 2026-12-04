@@ -1,0 +1,123 @@
+{
+  "group": "format",
+  "cases": [
+    {
+      "id": "format-machine-be-human",
+      "ability": "iban.format.machine",
+      "op": "iban_to_machine_format",
+      "input": { "iban": "BE68 5390 0754 7034" }
+    },
+    {
+      "id": "format-machine-be-lowercase-prefix-dashes",
+      "ability": "iban.format.machine",
+      "op": "iban_to_machine_format",
+      "input": { "iban": "  iban be68-5390-0754-7034\n" }
+    },
+    {
+      "id": "format-machine-nbsp",
+      "ability": "iban.format.machine",
+      "op": "iban_to_machine_format",
+      "input": { "iban": "BE68\u00a05390\u00a00754\u00a07034" },
+      "notes": "Non-breaking spaces (U+00A0, two UTF-8 bytes) are removed like any other non-alphanumeric character"
+    },
+    {
+      "id": "format-machine-iiban-prefix",
+      "ability": "iban.format.machine",
+      "op": "iban_to_machine_format",
+      "input": { "iban": "IIBAN GB29-NWBK-6016-1331-9268 19" }
+    },
+    {
+      "id": "format-machine-double-prefix",
+      "ability": "iban.format.machine",
+      "op": "iban_to_machine_format",
+      "input": { "iban": "IBANIBANBE68539007547034" }
+    },
+    {
+      "id": "format-machine-only-prefix",
+      "ability": "iban.format.machine",
+      "op": "iban_to_machine_format",
+      "input": { "iban": "IBAN" }
+    },
+    {
+      "id": "format-machine-empty",
+      "ability": "iban.format.machine",
+      "op": "iban_to_machine_format",
+      "input": { "iban": "" }
+    },
+    {
+      "id": "format-human-be-16",
+      "ability": "iban.format.human",
+      "op": "iban_to_human_format",
+      "input": { "iban": "BE68539007547034" }
+    },
+    {
+      "id": "format-human-de-22",
+      "ability": "iban.format.human",
+      "op": "iban_to_human_format",
+      "input": { "iban": "DE89370400440532013000" }
+    },
+    {
+      "id": "format-human-no-15",
+      "ability": "iban.format.human",
+      "op": "iban_to_human_format",
+      "input": { "iban": "NO9386011117947" }
+    },
+    {
+      "id": "format-human-already-spaced",
+      "ability": "iban.format.human",
+      "op": "iban_to_human_format",
+      "input": { "iban": " VG96 VPVG 0000 0123 4567 8901 " }
+    },
+    {
+      "id": "format-human-unclean-dashes-php-quirk",
+      "ability": "iban.format.human",
+      "op": "iban_to_human_format",
+      "input": { "iban": "be68-5390" },
+      "notes": "PHP only strips ASCII space before wrapping every 4 bytes"
+    },
+    {
+      "id": "format-human-empty",
+      "ability": "iban.format.human",
+      "op": "iban_to_human_format",
+      "input": { "iban": "" }
+    },
+    {
+      "id": "format-obfuscated-be",
+      "ability": "iban.format.obfuscated",
+      "op": "iban_to_obfuscated_format",
+      "input": { "iban": "BE68539007547034" }
+    },
+    {
+      "id": "format-obfuscated-be-human-input",
+      "ability": "iban.format.obfuscated",
+      "op": "iban_to_obfuscated_format",
+      "input": { "iban": "BE68 5390 0754 7034" }
+    },
+    {
+      "id": "format-obfuscated-hu-28",
+      "ability": "iban.format.obfuscated",
+      "op": "iban_to_obfuscated_format",
+      "input": { "iban": "HU69107000246667654851100005" }
+    },
+    {
+      "id": "format-obfuscated-6-chars",
+      "ability": "iban.format.obfuscated",
+      "op": "iban_to_obfuscated_format",
+      "input": { "iban": "BE6853" }
+    },
+    {
+      "id": "format-obfuscated-4-chars-php-defect",
+      "ability": "iban.format.obfuscated",
+      "op": "iban_to_obfuscated_format",
+      "input": { "iban": "BE68" },
+      "notes": "Observed PHP defect: inputs shorter than 6 chars duplicate characters"
+    },
+    {
+      "id": "format-obfuscated-2-chars-php-defect",
+      "ability": "iban.format.obfuscated",
+      "op": "iban_to_obfuscated_format",
+      "input": { "iban": "BE" },
+      "notes": "Observed PHP defect: inputs shorter than 6 chars duplicate characters"
+    }
+  ]
+}

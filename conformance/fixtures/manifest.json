@@ -1,0 +1,22 @@
+{
+    "format_version": 1,
+    "generated_by": {
+        "format_version": 1,
+        "generator": "conformance/php/generate.php",
+        "php": "8.4.27",
+        "packages": {
+            "globalcitizen/php-iban": "v5.03b"
+        }
+    },
+    "files": {
+        "checksum.json": 26,
+        "country.json": 49,
+        "format.json": 19,
+        "mistranscriptions.json": 8,
+        "national_checksum.json": 61,
+        "oo.json": 7,
+        "parts.json": 22,
+        "verify.json": 38
+    },
+    "total_cases": 230
+}
