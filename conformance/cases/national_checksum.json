@@ -307,7 +307,7 @@
       "id": "natcheck-si-bank01-skipped",
       "ability": "iban.national_checksum.mod97_10",
       "op": "iban_verify_nationalchecksum",
-      "input": { "iban": "SI560100000001000988" },
+      "input": { "iban": "SI56010001234567874" },
       "notes": "Observed PHP gap: bank 01 with a BBAN that satisfies mod 97 == 1 (synthetic example); PHP returns an empty string instead of a verdict"
     },
     {

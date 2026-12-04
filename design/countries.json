@@ -6,10 +6,36 @@
     "format": "PDF",
     "url": "https://www.swift.com/sites/default/files/files/iban-registry_4.pdf"
   },
+  "metadata_sources": {
+    "name": {
+      "authority": "Unicode Consortium",
+      "release": "CLDR 49.0.0",
+      "locale": "en",
+      "license": "Unicode-3.0",
+      "url": "https://github.com/unicode-org/cldr-json/blob/a4b67247b446fd51b475991017a2481911210c60/cldr-json/cldr-localenames-full/main/en/territories.json"
+    },
+    "is_sepa": {
+      "authority": "European Payments Council",
+      "document": "EPC409-09",
+      "version": "8.0",
+      "issued": "2025-12-24",
+      "section": "5, IBAN column",
+      "url": "https://www.europeanpaymentscouncil.eu/sites/default/files/kb/file/2025-12/EPC409-09%20EPC%20List%20of%20SEPA%20Scheme%20Countries%20v8.0.pdf"
+    },
+    "is_eu_member": {
+      "authority": "European Union",
+      "document": "EU countries",
+      "checked": "2026-12-04",
+      "url": "https://european-union.europa.eu/principles-countries-history/eu-countries_en"
+    }
+  },
   "offsets": "One-based inclusive positions in the BBAN. Account is the port's extraction range.",
   "countries": [
     {
       "country": "AD",
+      "name": "Andorra",
+      "is_sepa": true,
+      "is_eu_member": false,
       "iban_length": 24,
       "bban_structure": "4!n4!n12!c",
       "bank": [
@@ -30,6 +56,9 @@
     },
     {
       "country": "AE",
+      "name": "United Arab Emirates",
+      "is_sepa": false,
+      "is_eu_member": false,
       "iban_length": 23,
       "bban_structure": "3!n16!n",
       "bank": [
@@ -47,6 +76,9 @@
     },
     {
       "country": "AL",
+      "name": "Albania",
+      "is_sepa": true,
+      "is_eu_member": false,
       "iban_length": 28,
       "bban_structure": "8!n16!c",
       "bank": [
@@ -67,6 +99,9 @@
     },
     {
       "country": "AT",
+      "name": "Austria",
+      "is_sepa": true,
+      "is_eu_member": true,
       "iban_length": 20,
       "bban_structure": "5!n11!n",
       "bank": [
@@ -84,6 +119,9 @@
     },
     {
       "country": "AZ",
+      "name": "Azerbaijan",
+      "is_sepa": false,
+      "is_eu_member": false,
       "iban_length": 28,
       "bban_structure": "4!a20!c",
       "bank": [
@@ -101,6 +139,9 @@
     },
     {
       "country": "BA",
+      "name": "Bosnia & Herzegovina",
+      "is_sepa": false,
+      "is_eu_member": false,
       "iban_length": 20,
       "bban_structure": "3!n3!n8!n2!n",
       "bank": [
@@ -121,6 +162,9 @@
     },
     {
       "country": "BE",
+      "name": "Belgium",
+      "is_sepa": true,
+      "is_eu_member": true,
       "iban_length": 16,
       "bban_structure": "3!n7!n2!n",
       "bank": [
@@ -138,6 +182,9 @@
     },
     {
       "country": "BG",
+      "name": "Bulgaria",
+      "is_sepa": true,
+      "is_eu_member": true,
       "iban_length": 22,
       "bban_structure": "4!a4!n2!n8!c",
       "bank": [
@@ -158,6 +205,9 @@
     },
     {
       "country": "BH",
+      "name": "Bahrain",
+      "is_sepa": false,
+      "is_eu_member": false,
       "iban_length": 22,
       "bban_structure": "4!a14!c",
       "bank": [
@@ -175,6 +225,9 @@
     },
     {
       "country": "BI",
+      "name": "Burundi",
+      "is_sepa": false,
+      "is_eu_member": false,
       "iban_length": 27,
       "bban_structure": "5!n5!n11!n2!n",
       "bank": [
@@ -195,6 +248,9 @@
     },
     {
       "country": "BR",
+      "name": "Brazil",
+      "is_sepa": false,
+      "is_eu_member": false,
       "iban_length": 29,
       "bban_structure": "8!c5!n10!n1!c1!c",
       "bank": [
@@ -215,6 +271,9 @@
     },
     {
       "country": "BY",
+      "name": "Belarus",
+      "is_sepa": false,
+      "is_eu_member": false,
       "iban_length": 28,
       "bban_structure": "4!c4!n16!c",
       "bank": [
@@ -232,6 +291,9 @@
     },
     {
       "country": "CH",
+      "name": "Switzerland",
+      "is_sepa": true,
+      "is_eu_member": false,
       "iban_length": 21,
       "bban_structure": "5!n12!c",
       "bank": [
@@ -249,6 +311,9 @@
     },
     {
       "country": "CR",
+      "name": "Costa Rica",
+      "is_sepa": false,
+      "is_eu_member": false,
       "iban_length": 22,
       "bban_structure": "4!n14!n",
       "bank": [
@@ -266,6 +331,9 @@
     },
     {
       "country": "CY",
+      "name": "Cyprus",
+      "is_sepa": true,
+      "is_eu_member": true,
       "iban_length": 28,
       "bban_structure": "3!n5!n16!c",
       "bank": [
@@ -286,6 +354,9 @@
     },
     {
       "country": "CZ",
+      "name": "Czechia",
+      "is_sepa": true,
+      "is_eu_member": true,
       "iban_length": 24,
       "bban_structure": "4!n16!n",
       "bank": [
@@ -303,6 +374,9 @@
     },
     {
       "country": "DE",
+      "name": "Germany",
+      "is_sepa": true,
+      "is_eu_member": true,
       "iban_length": 22,
       "bban_structure": "8!n10!n",
       "bank": [
@@ -320,6 +394,9 @@
     },
     {
       "country": "DJ",
+      "name": "Djibouti",
+      "is_sepa": false,
+      "is_eu_member": false,
       "iban_length": 27,
       "bban_structure": "5!n5!n11!n2!n",
       "bank": [
@@ -340,6 +417,9 @@
     },
     {
       "country": "DK",
+      "name": "Denmark",
+      "is_sepa": true,
+      "is_eu_member": true,
       "iban_length": 18,
       "bban_structure": "4!n9!n1!n",
       "bank": [
@@ -357,6 +437,9 @@
     },
     {
       "country": "DO",
+      "name": "Dominican Republic",
+      "is_sepa": false,
+      "is_eu_member": false,
       "iban_length": 28,
       "bban_structure": "4!c20!n",
       "bank": [
@@ -374,6 +457,9 @@
     },
     {
       "country": "EE",
+      "name": "Estonia",
+      "is_sepa": true,
+      "is_eu_member": true,
       "iban_length": 20,
       "bban_structure": "2!n14!n",
       "bank": [
@@ -391,6 +477,9 @@
     },
     {
       "country": "EG",
+      "name": "Egypt",
+      "is_sepa": false,
+      "is_eu_member": false,
       "iban_length": 29,
       "bban_structure": "4!n4!n17!n",
       "bank": [
@@ -411,6 +500,9 @@
     },
     {
       "country": "ES",
+      "name": "Spain",
+      "is_sepa": true,
+      "is_eu_member": true,
       "iban_length": 24,
       "bban_structure": "4!n4!n1!n1!n10!n",
       "bank": [
@@ -431,6 +523,9 @@
     },
     {
       "country": "FI",
+      "name": "Finland",
+      "is_sepa": true,
+      "is_eu_member": true,
       "iban_length": 18,
       "bban_structure": "3!n11!n",
       "bank": [
@@ -448,6 +543,9 @@
     },
     {
       "country": "FK",
+      "name": "Falkland Islands",
+      "is_sepa": false,
+      "is_eu_member": false,
       "iban_length": 18,
       "bban_structure": "2!a12!n",
       "bank": [
@@ -465,6 +563,9 @@
     },
     {
       "country": "FO",
+      "name": "Faroe Islands",
+      "is_sepa": false,
+      "is_eu_member": false,
       "iban_length": 18,
       "bban_structure": "4!n9!n1!n",
       "bank": [
@@ -482,6 +583,9 @@
     },
     {
       "country": "FR",
+      "name": "France",
+      "is_sepa": true,
+      "is_eu_member": true,
       "iban_length": 27,
       "bban_structure": "5!n5!n11!c2!n",
       "bank": [
@@ -499,6 +603,9 @@
     },
     {
       "country": "GB",
+      "name": "United Kingdom",
+      "is_sepa": true,
+      "is_eu_member": false,
       "iban_length": 22,
       "bban_structure": "4!a6!n8!n",
       "bank": [
@@ -519,6 +626,9 @@
     },
     {
       "country": "GE",
+      "name": "Georgia",
+      "is_sepa": false,
+      "is_eu_member": false,
       "iban_length": 22,
       "bban_structure": "2!a16!n",
       "bank": [
@@ -536,6 +646,9 @@
     },
     {
       "country": "GI",
+      "name": "Gibraltar",
+      "is_sepa": true,
+      "is_eu_member": false,
       "iban_length": 23,
       "bban_structure": "4!a15!c",
       "bank": [
@@ -553,6 +666,9 @@
     },
     {
       "country": "GL",
+      "name": "Greenland",
+      "is_sepa": false,
+      "is_eu_member": false,
       "iban_length": 18,
       "bban_structure": "4!n9!n1!n",
       "bank": [
@@ -570,6 +686,9 @@
     },
     {
       "country": "GR",
+      "name": "Greece",
+      "is_sepa": true,
+      "is_eu_member": true,
       "iban_length": 27,
       "bban_structure": "3!n4!n16!c",
       "bank": [
@@ -590,6 +709,9 @@
     },
     {
       "country": "GT",
+      "name": "Guatemala",
+      "is_sepa": false,
+      "is_eu_member": false,
       "iban_length": 28,
       "bban_structure": "4!c20!c",
       "bank": [
@@ -607,6 +729,9 @@
     },
     {
       "country": "HN",
+      "name": "Honduras",
+      "is_sepa": false,
+      "is_eu_member": false,
       "iban_length": 28,
       "bban_structure": "4!a20!n",
       "bank": [
@@ -624,6 +749,9 @@
     },
     {
       "country": "HR",
+      "name": "Croatia",
+      "is_sepa": true,
+      "is_eu_member": true,
       "iban_length": 21,
       "bban_structure": "7!n10!n",
       "bank": [
@@ -641,6 +769,9 @@
     },
     {
       "country": "HU",
+      "name": "Hungary",
+      "is_sepa": true,
+      "is_eu_member": true,
       "iban_length": 28,
       "bban_structure": "3!n4!n1!n15!n1!n",
       "bank": [
@@ -661,6 +792,9 @@
     },
     {
       "country": "IE",
+      "name": "Ireland",
+      "is_sepa": true,
+      "is_eu_member": true,
       "iban_length": 22,
       "bban_structure": "4!a6!n8!n",
       "bank": [
@@ -681,6 +815,9 @@
     },
     {
       "country": "IL",
+      "name": "Israel",
+      "is_sepa": false,
+      "is_eu_member": false,
       "iban_length": 23,
       "bban_structure": "3!n3!n13!n",
       "bank": [
@@ -701,6 +838,9 @@
     },
     {
       "country": "IQ",
+      "name": "Iraq",
+      "is_sepa": false,
+      "is_eu_member": false,
       "iban_length": 23,
       "bban_structure": "4!a3!n12!n",
       "bank": [
@@ -721,6 +861,9 @@
     },
     {
       "country": "IS",
+      "name": "Iceland",
+      "is_sepa": true,
+      "is_eu_member": false,
       "iban_length": 26,
       "bban_structure": "4!n2!n6!n10!n",
       "bank": [
@@ -741,6 +884,9 @@
     },
     {
       "country": "IT",
+      "name": "Italy",
+      "is_sepa": true,
+      "is_eu_member": true,
       "iban_length": 27,
       "bban_structure": "1!a5!n5!n12!c",
       "bank": [
@@ -761,6 +907,9 @@
     },
     {
       "country": "JO",
+      "name": "Jordan",
+      "is_sepa": false,
+      "is_eu_member": false,
       "iban_length": 30,
       "bban_structure": "4!a4!n18!c",
       "bank": [
@@ -781,6 +930,9 @@
     },
     {
       "country": "KW",
+      "name": "Kuwait",
+      "is_sepa": false,
+      "is_eu_member": false,
       "iban_length": 30,
       "bban_structure": "4!a22!c",
       "bank": [
@@ -798,6 +950,9 @@
     },
     {
       "country": "KZ",
+      "name": "Kazakhstan",
+      "is_sepa": false,
+      "is_eu_member": false,
       "iban_length": 20,
       "bban_structure": "3!n13!c",
       "bank": [
@@ -815,6 +970,9 @@
     },
     {
       "country": "LB",
+      "name": "Lebanon",
+      "is_sepa": false,
+      "is_eu_member": false,
       "iban_length": 28,
       "bban_structure": "4!n20!c",
       "bank": [
@@ -832,6 +990,9 @@
     },
     {
       "country": "LC",
+      "name": "St. Lucia",
+      "is_sepa": false,
+      "is_eu_member": false,
       "iban_length": 32,
       "bban_structure": "4!a24!c",
       "bank": [
@@ -849,6 +1010,9 @@
     },
     {
       "country": "LI",
+      "name": "Liechtenstein",
+      "is_sepa": true,
+      "is_eu_member": false,
       "iban_length": 21,
       "bban_structure": "5!n12!c",
       "bank": [
@@ -866,6 +1030,9 @@
     },
     {
       "country": "LT",
+      "name": "Lithuania",
+      "is_sepa": true,
+      "is_eu_member": true,
       "iban_length": 20,
       "bban_structure": "5!n11!n",
       "bank": [
@@ -883,6 +1050,9 @@
     },
     {
       "country": "LU",
+      "name": "Luxembourg",
+      "is_sepa": true,
+      "is_eu_member": true,
       "iban_length": 20,
       "bban_structure": "3!n13!c",
       "bank": [
@@ -900,6 +1070,9 @@
     },
     {
       "country": "LV",
+      "name": "Latvia",
+      "is_sepa": true,
+      "is_eu_member": true,
       "iban_length": 21,
       "bban_structure": "4!a13!c",
       "bank": [
@@ -917,6 +1090,9 @@
     },
     {
       "country": "LY",
+      "name": "Libya",
+      "is_sepa": false,
+      "is_eu_member": false,
       "iban_length": 25,
       "bban_structure": "3!n3!n15!n",
       "bank": [
@@ -937,6 +1113,9 @@
     },
     {
       "country": "MC",
+      "name": "Monaco",
+      "is_sepa": true,
+      "is_eu_member": false,
       "iban_length": 27,
       "bban_structure": "5!n5!n11!c2!n",
       "bank": [
@@ -957,6 +1136,9 @@
     },
     {
       "country": "MD",
+      "name": "Moldova",
+      "is_sepa": true,
+      "is_eu_member": false,
       "iban_length": 24,
       "bban_structure": "2!c18!c",
       "bank": [
@@ -974,6 +1156,9 @@
     },
     {
       "country": "ME",
+      "name": "Montenegro",
+      "is_sepa": true,
+      "is_eu_member": false,
       "iban_length": 22,
       "bban_structure": "3!n13!n2!n",
       "bank": [
@@ -991,6 +1176,9 @@
     },
     {
       "country": "MK",
+      "name": "North Macedonia",
+      "is_sepa": true,
+      "is_eu_member": false,
       "iban_length": 19,
       "bban_structure": "3!n10!c2!n",
       "bank": [
@@ -1008,6 +1196,9 @@
     },
     {
       "country": "MN",
+      "name": "Mongolia",
+      "is_sepa": false,
+      "is_eu_member": false,
       "iban_length": 20,
       "bban_structure": "4!n12!n",
       "bank": [
@@ -1025,6 +1216,9 @@
     },
     {
       "country": "MR",
+      "name": "Mauritania",
+      "is_sepa": false,
+      "is_eu_member": false,
       "iban_length": 27,
       "bban_structure": "5!n5!n11!n2!n",
       "bank": [
@@ -1045,6 +1239,9 @@
     },
     {
       "country": "MT",
+      "name": "Malta",
+      "is_sepa": true,
+      "is_eu_member": true,
       "iban_length": 31,
       "bban_structure": "4!a5!n18!c",
       "bank": [
@@ -1065,6 +1262,9 @@
     },
     {
       "country": "MU",
+      "name": "Mauritius",
+      "is_sepa": false,
+      "is_eu_member": false,
       "iban_length": 30,
       "bban_structure": "4!a2!n2!n12!n3!n3!a",
       "bank": [
@@ -1085,6 +1285,9 @@
     },
     {
       "country": "NI",
+      "name": "Nicaragua",
+      "is_sepa": false,
+      "is_eu_member": false,
       "iban_length": 28,
       "bban_structure": "4!a20!n",
       "bank": [
@@ -1102,6 +1305,9 @@
     },
     {
       "country": "NL",
+      "name": "Netherlands",
+      "is_sepa": true,
+      "is_eu_member": true,
       "iban_length": 18,
       "bban_structure": "4!a10!n",
       "bank": [
@@ -1119,6 +1325,9 @@
     },
     {
       "country": "NO",
+      "name": "Norway",
+      "is_sepa": true,
+      "is_eu_member": false,
       "iban_length": 15,
       "bban_structure": "4!n6!n1!n",
       "bank": [
@@ -1136,6 +1345,9 @@
     },
     {
       "country": "OM",
+      "name": "Oman",
+      "is_sepa": false,
+      "is_eu_member": false,
       "iban_length": 23,
       "bban_structure": "3!n16!c",
       "bank": [
@@ -1153,6 +1365,9 @@
     },
     {
       "country": "PK",
+      "name": "Pakistan",
+      "is_sepa": false,
+      "is_eu_member": false,
       "iban_length": 24,
       "bban_structure": "4!a16!c",
       "bank": [
@@ -1170,6 +1385,9 @@
     },
     {
       "country": "PL",
+      "name": "Poland",
+      "is_sepa": true,
+      "is_eu_member": true,
       "iban_length": 28,
       "bban_structure": "8!n16!n",
       "bank": [
@@ -1187,6 +1405,9 @@
     },
     {
       "country": "PS",
+      "name": "Palestinian Territories",
+      "is_sepa": false,
+      "is_eu_member": false,
       "iban_length": 29,
       "bban_structure": "4!a21!c",
       "bank": [
@@ -1204,6 +1425,9 @@
     },
     {
       "country": "PT",
+      "name": "Portugal",
+      "is_sepa": true,
+      "is_eu_member": true,
       "iban_length": 25,
       "bban_structure": "4!n4!n11!n2!n",
       "bank": [
@@ -1221,6 +1445,9 @@
     },
     {
       "country": "QA",
+      "name": "Qatar",
+      "is_sepa": false,
+      "is_eu_member": false,
       "iban_length": 29,
       "bban_structure": "4!a21!c",
       "bank": [
@@ -1238,6 +1465,9 @@
     },
     {
       "country": "RO",
+      "name": "Romania",
+      "is_sepa": true,
+      "is_eu_member": true,
       "iban_length": 24,
       "bban_structure": "4!a16!c",
       "bank": [
@@ -1255,6 +1485,9 @@
     },
     {
       "country": "RS",
+      "name": "Serbia",
+      "is_sepa": true,
+      "is_eu_member": false,
       "iban_length": 22,
       "bban_structure": "3!n13!n2!n",
       "bank": [
@@ -1272,6 +1505,9 @@
     },
     {
       "country": "RU",
+      "name": "Russia",
+      "is_sepa": false,
+      "is_eu_member": false,
       "iban_length": 33,
       "bban_structure": "9!n5!n15!c",
       "bank": [
@@ -1292,6 +1528,9 @@
     },
     {
       "country": "SA",
+      "name": "Saudi Arabia",
+      "is_sepa": false,
+      "is_eu_member": false,
       "iban_length": 24,
       "bban_structure": "2!n18!c",
       "bank": [
@@ -1309,6 +1548,9 @@
     },
     {
       "country": "SC",
+      "name": "Seychelles",
+      "is_sepa": false,
+      "is_eu_member": false,
       "iban_length": 31,
       "bban_structure": "4!a2!n2!n16!n3!a",
       "bank": [
@@ -1329,6 +1571,9 @@
     },
     {
       "country": "SD",
+      "name": "Sudan",
+      "is_sepa": false,
+      "is_eu_member": false,
       "iban_length": 18,
       "bban_structure": "2!n12!n",
       "bank": [
@@ -1346,6 +1591,9 @@
     },
     {
       "country": "SE",
+      "name": "Sweden",
+      "is_sepa": true,
+      "is_eu_member": true,
       "iban_length": 24,
       "bban_structure": "3!n16!n1!n",
       "bank": [
@@ -1363,6 +1611,9 @@
     },
     {
       "country": "SI",
+      "name": "Slovenia",
+      "is_sepa": true,
+      "is_eu_member": true,
       "iban_length": 19,
       "bban_structure": "5!n8!n2!n",
       "bank": [
@@ -1380,6 +1631,9 @@
     },
     {
       "country": "SK",
+      "name": "Slovakia",
+      "is_sepa": true,
+      "is_eu_member": true,
       "iban_length": 24,
       "bban_structure": "4!n6!n10!n",
       "bank": [
@@ -1397,6 +1651,9 @@
     },
     {
       "country": "SM",
+      "name": "San Marino",
+      "is_sepa": true,
+      "is_eu_member": false,
       "iban_length": 27,
       "bban_structure": "1!a5!n5!n12!c",
       "bank": [
@@ -1417,6 +1674,9 @@
     },
     {
       "country": "SO",
+      "name": "Somalia",
+      "is_sepa": false,
+      "is_eu_member": false,
       "iban_length": 23,
       "bban_structure": "4!n3!n12!n",
       "bank": [
@@ -1437,6 +1697,9 @@
     },
     {
       "country": "ST",
+      "name": "São Tomé & Príncipe",
+      "is_sepa": false,
+      "is_eu_member": false,
       "iban_length": 25,
       "bban_structure": "4!n4!n11!n2!n",
       "bank": [
@@ -1457,6 +1720,9 @@
     },
     {
       "country": "SV",
+      "name": "El Salvador",
+      "is_sepa": false,
+      "is_eu_member": false,
       "iban_length": 28,
       "bban_structure": "4!a20!n",
       "bank": [
@@ -1474,6 +1740,9 @@
     },
     {
       "country": "TL",
+      "name": "Timor-Leste",
+      "is_sepa": false,
+      "is_eu_member": false,
       "iban_length": 23,
       "bban_structure": "3!n14!n2!n",
       "bank": [
@@ -1491,6 +1760,9 @@
     },
     {
       "country": "TN",
+      "name": "Tunisia",
+      "is_sepa": false,
+      "is_eu_member": false,
       "iban_length": 24,
       "bban_structure": "2!n3!n13!n2!n",
       "bank": [
@@ -1511,6 +1783,9 @@
     },
     {
       "country": "TR",
+      "name": "Türkiye",
+      "is_sepa": false,
+      "is_eu_member": false,
       "iban_length": 26,
       "bban_structure": "5!n1!n16!c",
       "bank": [
@@ -1528,6 +1803,9 @@
     },
     {
       "country": "UA",
+      "name": "Ukraine",
+      "is_sepa": false,
+      "is_eu_member": false,
       "iban_length": 29,
       "bban_structure": "6!n19!c",
       "bank": [
@@ -1545,6 +1823,9 @@
     },
     {
       "country": "VA",
+      "name": "Vatican City",
+      "is_sepa": true,
+      "is_eu_member": false,
       "iban_length": 22,
       "bban_structure": "3!n15!n",
       "bank": [
@@ -1562,6 +1843,9 @@
     },
     {
       "country": "VG",
+      "name": "British Virgin Islands",
+      "is_sepa": false,
+      "is_eu_member": false,
       "iban_length": 24,
       "bban_structure": "4!a16!n",
       "bank": [
@@ -1579,6 +1863,9 @@
     },
     {
       "country": "XK",
+      "name": "Kosovo",
+      "is_sepa": false,
+      "is_eu_member": false,
       "iban_length": 20,
       "bban_structure": "4!n10!n2!n",
       "bank": [
@@ -1599,6 +1886,9 @@
     },
     {
       "country": "YE",
+      "name": "Yemen",
+      "is_sepa": false,
+      "is_eu_member": false,
       "iban_length": 30,
       "bban_structure": "4!a4!n18!c",
       "bank": [

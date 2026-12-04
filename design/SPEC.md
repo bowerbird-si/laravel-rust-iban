@@ -70,7 +70,8 @@ Metadata that the SWIFT registry file does not carry MUST come from independent 
 
 | Metadata field | Primary public source |
 | --- | --- |
-| Country name, ISO 3166-1 alpha-2 | ISO 3166-1 code list (ISO 3166-2 where the registry lists subdivisions) |
+| Country name | Unicode CLDR 49.0.0 English territory names |
+| ISO 3166-1 alpha-2 | ISO 3166-1 code list (ISO 3166-2 where the registry lists subdivisions) |
 | IANA ccTLD | IANA Root Zone Database (`https://www.iana.org/domains/root/db`) |
 | Official currency (ISO 4217 alpha-3) | SIX Group ISO 4217 current currency and funds list |
 | Central bank name and URL | Bank for International Settlements central bank directory (`https://www.bis.org/cbanks.htm`) |
@@ -79,13 +80,18 @@ Metadata that the SWIFT registry file does not carry MUST come from independent 
 
 ### v0.1.0 registry fields
 
-The first release needs the 89 prefixes, their English display names, their BBAN patterns and IBAN
-lengths, the bank and branch ranges, the derived account ranges, and the national checksum ranges
-documented in the parts and national-check sections. Use the Release 103 country pages for the display
-names and the checked-in table for the structural fields. Derive BBAN length, IBAN notation, both
-pattern getters and the SWIFT registration flag from this structural data. For SEPA use EPC409-09
-v8.0. For the EU validation flag and getter use the official EU member list. The source release in the
-generator header identifies the dataset.
+The first release uses the checked-in [country facts](countries.json) for all 89 prefixes. Their BBAN
+structures, lengths and bank and branch ranges come from Release 103. Use the documented national
+checksum ranges and derive the account slice, BBAN length, IBAN notation, pattern getters and SWIFT
+registration flag from the structural data.
+
+- `name` uses the default English territory label in [Unicode CLDR 49.0.0](https://github.com/unicode-org/cldr-json/blob/a4b67247b446fd51b475991017a2481911210c60/cldr-json/cldr-localenames-full/main/en/territories.json).
+- `is_sepa` follows the IBAN column of [EPC409-09 v8.0, §5](https://www.europeanpaymentscouncil.eu/sites/default/files/kb/file/2025-12/EPC409-09%20EPC%20List%20of%20SEPA%20Scheme%20Countries%20v8.0.pdf), issued 24 December 2025.
+- `is_eu_member` follows the [European Union's official list of member states](https://european-union.europa.eu/principles-countries-history/eu-countries_en).
+
+The generator consumes these three fields directly from the checked-in facts. Its source header
+records their provenance. The [difference audit](differences.json) records the result of comparing each
+membership flag with PHP for all 89 prefixes.
 
 | Decision | Country getter abilities (prefix `iban.country.`) |
 | --- | --- |
@@ -269,7 +275,7 @@ The eight national check digit families (the 29 countries PHP implements), speci
       The `natcheck-mk-letter-*` and `verify-mk-registered-letter-*` fixtures show these results.
     - **Observed PHP defect (fixtures `natcheck-pt-mod97-q0-*`, `natcheck-pt-mod97-q1-*`):** when `(body × 100) mod 97` is 0 or 1, PHP's `find` returns the non-canonical keys `"01"` and `"00"` instead of `"98"` and `"97"`, its `verify` returns `false` for the canonical keys and `true` for the non-canonical ones, and its `set` writes the non-canonical key.
     - **Port behaviour:** produce and require the canonical key (`"98"`, `"97"`). Document the difference.
-    - **Observed PHP gap (fixtures `natcheck-rs-bank908-skipped`, `natcheck-si-bank01-skipped`):** PHP returns `""` (no verdict) for every Serbian IBAN with bank code `908` and every Slovenian IBAN with bank code `01`. TR201 §128 publishes a bank `908` account (`908-0000000020501-70`, with the `RS` prefix `RS35908000000002050170`) that satisfies the rule, and §134 states that all Slovenian financial institutions apply it. **Port behaviour:** apply MOD 97-10 uniformly, without bank exemptions. Document the difference.
+    - **Observed PHP gap (fixtures `natcheck-rs-bank908-skipped`, `natcheck-si-bank01-skipped`):** PHP returns `""` (no verdict) for every Serbian IBAN with bank code `908` and every Slovenian IBAN with bank code `01`. TR201 §128 publishes a bank `908` account (`908-0000000020501-70`, with the `RS` prefix `RS35908000000002050170`) that satisfies the rule, and §134 states that all Slovenian financial institutions apply it. The synthetic Slovenian case `SI56010001234567874` passes the registered length and both checksum calculations. **Port behaviour:** apply MOD 97-10 uniformly, without bank exemptions. Document the difference.
 29. **`iban.national_checksum.nl`** — **Netherlands (`NL`)**, ECBS TR201 V3.23 §110 (11-test)
     - For the 10-digit account number `d0..d9`, `10·d0 + 9·d1 + … + 2·d8 + 1·d9` must be divisible by 11.
     - §110 exempts former Postbank accounts: when the first three digits are zeros (an account number of at most seven significant digits), no validation is possible.
