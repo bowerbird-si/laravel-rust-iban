@@ -23,19 +23,346 @@ command = "conformance/generate.sh"
 outputs = ["conformance/fixtures"]
 
 [fixtures]
-count = 0
+count = 230
 source = "self"
 
 [parity]
 level = "partial"
 verified = 2026-12-04
 
-# One row per upstream ability, all `planned` at first. Mark at least one row core = true.
-# A covered ability names specific tests or cases, for example:
-# tests = ["tests/limit.rs::multibyte_ellipsis", "conformance/cases/str.json#limit-multibyte"]
-# See the php-parity skill.
+# Shared 59-row ability matrix covering 100% of globalcitizen/php-iban v5.03b public API.
+# All rows start `planned` in the spec commit; the independent implementer marks each row
+# `covered` (with named tests/cases) or `diverged` (with a reviewed reason).
+
+# --- Core validation ---
+
 [[ability]]
-id = "example"
-upstream = "Replace with the first ability of globalcitizen/php-iban"
+id = "iban.verify"
+upstream = "verify_iban($iban, false) / IBAN::Verify()"
 status = "planned"
 core = true
+
+[[ability]]
+id = "iban.verify.machine_format_only"
+upstream = "verify_iban($iban, true) / IBAN::VerifyMachineFormatOnly()"
+status = "planned"
+core = true
+
+# --- Formatting ---
+
+[[ability]]
+id = "iban.format.machine"
+upstream = "iban_to_machine_format($iban) / IBAN::MachineFormat()"
+status = "planned"
+core = true
+
+[[ability]]
+id = "iban.format.human"
+upstream = "iban_to_human_format($iban) / IBAN::HumanFormat()"
+status = "planned"
+core = true
+
+[[ability]]
+id = "iban.format.obfuscated"
+upstream = "iban_to_obfuscated_format($iban) / IBAN::ObfuscatedFormat()"
+status = "planned"
+core = true
+
+# --- ISO/IEC 7064 MOD 97-10 checksums ---
+
+[[ability]]
+id = "iban.checksum.verify"
+upstream = "iban_verify_checksum($iban) / IBAN::VerifyChecksum()"
+status = "planned"
+core = true
+
+[[ability]]
+id = "iban.checksum.find"
+upstream = "iban_find_checksum($iban) / IBAN::FindChecksum()"
+status = "planned"
+core = true
+
+[[ability]]
+id = "iban.checksum.set"
+upstream = "iban_set_checksum($iban) / IBAN::SetChecksum()"
+status = "planned"
+core = true
+
+[[ability]]
+id = "iban.checksum.string_replace"
+upstream = "iban_checksum_string_replace($s) / IBAN::ChecksumStringReplace()"
+status = "planned"
+
+[[ability]]
+id = "iban.checksum.mod97_10"
+upstream = "iban_mod97_10($numeric_representation)"
+status = "planned"
+
+[[ability]]
+id = "iban.checksum.mod97_10_checksum"
+upstream = "iban_mod97_10_checksum($numeric_representation)"
+status = "planned"
+
+[[ability]]
+id = "iban.config.disable_gmp"
+upstream = "PHP GMP arithmetic backend toggle"
+status = "planned"
+# --- Component extraction ---
+
+[[ability]]
+id = "iban.parts.all"
+upstream = "iban_get_parts($iban) / IBAN::Parts()"
+status = "planned"
+core = true
+
+[[ability]]
+id = "iban.parts.country"
+upstream = "iban_get_country_part($iban) / IBAN::Country()"
+status = "planned"
+core = true
+
+[[ability]]
+id = "iban.parts.checksum"
+upstream = "iban_get_checksum_part($iban) / IBAN::Checksum()"
+status = "planned"
+core = true
+
+[[ability]]
+id = "iban.parts.bban"
+upstream = "iban_get_bban_part($iban) / IBAN::BBAN()"
+status = "planned"
+core = true
+
+[[ability]]
+id = "iban.parts.bank"
+upstream = "iban_get_bank_part($iban) / IBAN::Bank()"
+status = "planned"
+core = true
+
+[[ability]]
+id = "iban.parts.branch"
+upstream = "iban_get_branch_part($iban) / IBAN::Branch()"
+status = "planned"
+core = true
+
+[[ability]]
+id = "iban.parts.account"
+upstream = "iban_get_account_part($iban) / IBAN::Account()"
+status = "planned"
+core = true
+
+[[ability]]
+id = "iban.parts.national_checksum"
+upstream = "iban_get_nationalchecksum_part($iban) / IBAN::NationalChecksum()"
+status = "planned"
+core = true
+
+# --- National checksums ---
+
+[[ability]]
+id = "iban.national_checksum.verify"
+upstream = "iban_verify_nationalchecksum($iban) / IBAN::VerifyNationalChecksum()"
+status = "planned"
+core = true
+
+[[ability]]
+id = "iban.national_checksum.find"
+upstream = "iban_find_nationalchecksum($iban) / IBAN::FindNationalChecksum()"
+status = "planned"
+
+[[ability]]
+id = "iban.national_checksum.set"
+upstream = "iban_set_nationalchecksum($iban) / IBAN::SetNationalChecksum()"
+status = "planned"
+
+[[ability]]
+id = "iban.national_checksum.be"
+upstream = "National checksum for Belgium (BE)"
+status = "planned"
+core = true
+
+[[ability]]
+id = "iban.national_checksum.es"
+upstream = "National checksum for Spain (ES)"
+status = "planned"
+
+[[ability]]
+id = "iban.national_checksum.fr_rib"
+upstream = "National checksum for France RIB scheme (FR, MC, UEMOA, CEMAC)"
+status = "planned"
+
+[[ability]]
+id = "iban.national_checksum.it_cin"
+upstream = "National checksum for Italy and San Marino (IT, SM)"
+status = "planned"
+
+[[ability]]
+id = "iban.national_checksum.mod97_10"
+upstream = "National checksum for ISO 7064 MOD 97-10 countries (ME, MK, PT, RS, SI, TL)"
+status = "planned"
+
+[[ability]]
+id = "iban.national_checksum.nl"
+upstream = "National checksum for Netherlands (NL 11-proof, INGB exception)"
+status = "planned"
+
+[[ability]]
+id = "iban.national_checksum.no"
+upstream = "National checksum for Norway (NO Mod 11)"
+status = "planned"
+
+[[ability]]
+id = "iban.national_checksum.sk"
+upstream = "National checksum for Slovakia (SK Mod 11 verify-only)"
+status = "planned"
+
+# --- Mistranscription suggestions ---
+
+[[ability]]
+id = "iban.mistranscription.suggestions"
+upstream = "iban_mistranscription_suggestions($iban) / IBAN::MistranscriptionSuggestions()"
+status = "planned"
+
+# --- Country registry queries ---
+
+[[ability]]
+id = "iban.country.list"
+upstream = "iban_countries() / IBAN::Countries()"
+status = "planned"
+core = true
+
+[[ability]]
+id = "iban.country.name"
+upstream = "iban_country_get_country_name($code) / IBANCountry::Name()"
+status = "planned"
+core = true
+
+[[ability]]
+id = "iban.country.domestic_example"
+upstream = "iban_country_get_domestic_example($code) / IBANCountry::DomesticExample()"
+status = "planned"
+
+[[ability]]
+id = "iban.country.bban_example"
+upstream = "iban_country_get_bban_example($code) / IBANCountry::BBANExample()"
+status = "planned"
+
+[[ability]]
+id = "iban.country.bban_format_swift"
+upstream = "iban_country_get_bban_format_swift($code) / IBANCountry::BBANFormatSWIFT()"
+status = "planned"
+
+[[ability]]
+id = "iban.country.bban_format_regex"
+upstream = "iban_country_get_bban_format_regex($code) / IBANCountry::BBANFormatRegex()"
+status = "planned"
+
+[[ability]]
+id = "iban.country.bban_length"
+upstream = "iban_country_get_bban_length($code) / IBANCountry::BBANLength()"
+status = "planned"
+core = true
+
+[[ability]]
+id = "iban.country.iban_example"
+upstream = "iban_country_get_iban_example($code) / IBANCountry::IBANExample()"
+status = "planned"
+
+[[ability]]
+id = "iban.country.iban_format_swift"
+upstream = "iban_country_get_iban_format_swift($code) / IBANCountry::IBANFormatSWIFT()"
+status = "planned"
+
+[[ability]]
+id = "iban.country.iban_format_regex"
+upstream = "iban_country_get_iban_format_regex($code) / IBANCountry::IBANFormatRegex()"
+status = "planned"
+
+[[ability]]
+id = "iban.country.iban_length"
+upstream = "iban_country_get_iban_length($code) / IBANCountry::IBANLength()"
+status = "planned"
+core = true
+
+[[ability]]
+id = "iban.country.bank_id_offsets"
+upstream = "iban_country_get_bankid_start_offset / stop_offset / IBANCountry::BankID*"
+status = "planned"
+
+[[ability]]
+id = "iban.country.branch_id_offsets"
+upstream = "iban_country_get_branchid_start_offset / stop_offset / IBANCountry::BranchID*"
+status = "planned"
+
+[[ability]]
+id = "iban.country.national_checksum_offsets"
+upstream = "iban_country_get_nationalchecksum_start_offset / stop_offset / IBANCountry::NationalChecksum*"
+status = "planned"
+
+[[ability]]
+id = "iban.country.registry_edition"
+upstream = "iban_country_get_registry_edition($code) / IBANCountry::RegistryEdition()"
+status = "planned"
+
+[[ability]]
+id = "iban.country.swift_official"
+upstream = "iban_country_get_country_swift_official($code) / IBANCountry::SWIFTOfficial()"
+status = "planned"
+
+[[ability]]
+id = "iban.country.is_sepa"
+upstream = "iban_country_is_sepa($code) / IBANCountry::IsSEPA()"
+status = "planned"
+core = true
+
+[[ability]]
+id = "iban.country.iana"
+upstream = "iban_country_get_iana($code) / IBANCountry::IANA()"
+status = "planned"
+
+[[ability]]
+id = "iban.country.iso3166"
+upstream = "iban_country_get_iso3166($code) / IBANCountry::ISO3166()"
+status = "planned"
+
+[[ability]]
+id = "iban.country.parent_registrar"
+upstream = "iban_country_get_parent_registrar($code) / IBANCountry::ParentRegistrar()"
+status = "planned"
+
+[[ability]]
+id = "iban.country.currency_iso4217"
+upstream = "iban_country_get_currency_iso4217($code) / IBANCountry::CurrencyISO4217()"
+status = "planned"
+
+[[ability]]
+id = "iban.country.central_bank_url"
+upstream = "iban_country_get_central_bank_url($code) / IBANCountry::CentralBankURL()"
+status = "planned"
+
+[[ability]]
+id = "iban.country.central_bank_name"
+upstream = "iban_country_get_central_bank_name($code) / IBANCountry::CentralBankName()"
+status = "planned"
+
+[[ability]]
+id = "iban.country.membership"
+upstream = "iban_country_get_membership($code) / IBANCountry::Membership()"
+status = "planned"
+
+[[ability]]
+id = "iban.country.is_eu_member"
+upstream = "iban_country_get_is_eu_member($code) / IBANCountry::IsEuMember()"
+status = "planned"
+
+# --- Object-oriented wrappers ---
+
+[[ability]]
+id = "iban.oo.iban_wrapper"
+upstream = "PHP_IBAN\\IBAN"
+status = "planned"
+
+[[ability]]
+id = "iban.oo.country_wrapper"
+upstream = "PHP_IBAN\\IBANCountry"
+status = "planned"
