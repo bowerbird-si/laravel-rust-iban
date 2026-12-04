@@ -163,6 +163,36 @@
       "ability": "iban.config.disable_gmp",
       "op": "iban_mod97_10_no_gmp",
       "input": { "numeric": "17142222000100010012001200023015211255" }
+    },
+    {
+      "id": "checksum-verify-be-00-noncanonical",
+      "ability": "iban.checksum.verify",
+      "op": "iban_verify_checksum",
+      "input": {"iban": "BE00000000000002"}
+    },
+    {
+      "id": "checksum-verify-be-01-noncanonical",
+      "ability": "iban.checksum.verify",
+      "op": "iban_verify_checksum",
+      "input": {"iban": "BE01539000006393"}
+    },
+    {
+      "id": "checksum-verify-be-99-noncanonical",
+      "ability": "iban.checksum.verify",
+      "op": "iban_verify_checksum",
+      "input": {"iban": "BE99539000001040"}
+    },
+    {
+      "id": "checksum-verify-unknown-xx-with-valid-mod97",
+      "ability": "iban.checksum.verify",
+      "op": "iban_verify_checksum",
+      "input": {"iban": "XX82000123456700"}
+    },
+    {
+      "id": "checksum-find-letter-placeholder",
+      "ability": "iban.checksum.find",
+      "op": "iban_find_checksum",
+      "input": {"iban": "BEXY000123456700"}
     }
   ]
 }

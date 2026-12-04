@@ -62,7 +62,11 @@ Metadata that the SWIFT registry file does not carry MUST come from independent 
 
 ### 2.4 Supported Prefixes (Locked)
 
-The supported prefix set is **exactly the IBAN prefix country codes registered in the downloaded SWIFT IBAN Registry Release 103 file** — no more. Both ports (Rust and Go) derive the same list from the same file and confirm in review that their lists are identical.
+The supported prefix set is the 89 IBAN country codes registered in the SWIFT IBAN Registry Release
+103 file. Both ports derive the same list from the same file and verify the count and equality of
+the lists after pinning the download. The first two characters are a country prefix. A bank name or
+bank identifier belongs to the country-specific BBAN layout and never changes the prefix or length
+rules. Registry membership alone controls which prefixes are accepted.
 
 - **Non-SWIFT formats are out of scope.** PHP also validates formats that SWIFT does not register (observable through its public API: `AA` returns SWIFT flag `"0"`, fixture `country-swift-official-aa`). The port rejects every prefix that has no row in the SWIFT Release 103 file. This is a deliberate divergence: the port's source of truth has no entry for them. They may be added in a later minor release, one issue per country, each backed by a public central-bank specification and its own fixtures.
 - **No territory aliases beyond the registry file.** EPC409-09 v8.0 §5 lists the IBAN country code used for each dependent territory: `FR` for French Guiana, Guadeloupe, Martinique, Mayotte, Réunion, Saint Barthélemy, Saint Martin and Saint-Pierre-et-Miquelon; `FI` for Åland Islands; `GB` for Guernsey, Jersey and the Isle of Man. ECBS TR201 V3.23 Table 4 notes 3 and 4 say the same for the Faroe Islands and Greenland (registered under their own prefix with the Danish structure). PHP additionally accepts separate alias prefixes such as `AX` and `GF` (fixtures `country-parent-registrar-ax`, `natcheck-gf-territory-unwired-in-php`). The port supports a territory prefix only when the SWIFT registry file has a row for it; otherwise the parent's prefix is the only supported one (a documented divergence from PHP).
@@ -77,20 +81,45 @@ Every ability below corresponds one-to-one with a `[[ability]]` row in `parity.t
 ### 3.1 Core Validation
 
 1. **`iban.verify`** (core) — `verify_iban($iban, false)` / `IBAN::Verify()`
-   - Normalises input to machine format (see `iban.format.machine`), extracts the two-character country prefix, rejects unknown countries, checks that the length equals the country's registered IBAN length, checks the structure against the country's BBAN format, and verifies the ISO/IEC 7064 MOD 97-10 check digits.
+   - Returns `true` when `Iban::parse` succeeds and `false` on any parse error. Parsing checks the
+     following conditions in order and returns the first error.
+     1. More than 1024 raw bytes gives `InputTooLong`.
+     2. Lenient parsing normalises with `iban.format.machine`. Strict parsing checks the raw bytes
+        and gives `NotMachineFormat` if any byte is outside ASCII `A–Z` and `0–9`.
+     3. Fewer than 5 or more than 34 electronic characters gives `InvalidLength`.
+     4. A non-letter in the first two positions gives `InvalidStructure`. A two-letter prefix
+        absent from the registry gives `UnknownCountry`.
+     5. A length other than the country's exact registered IBAN length gives `InvalidLength`.
+     6. A non-digit in the next two positions, or a BBAN that fails the country's registered
+        sequence of fixed-width fields, gives `InvalidStructure`.
+     7. A numeric pair outside `02..=98` gives `NonCanonicalCheckDigits`. Otherwise a MOD 97-10
+        remainder other than 1 gives `InvalidCheckDigits`.
+   - A matching checksum cannot repair a country, length or structure error. The synthetic cases
+     with IDs ending in `with-valid-mod97` exercise these independent checks.
    - **Check-digit range:** PHP returns `true` for IBANs whose check digits are `00`, `01` or `99` when the remainder is 1 (fixtures `verify-be-check-digits-00-noncanonical`, `-01-`, `-99-`). The port MUST reject them: canonical check digits are `02..=98` (ISO 13616-1:2020 §6.3.3). `iban_find_checksum` never produces them (fixtures `checksum-find-be-02`, `checksum-find-be-98` show PHP's own range).
    - `verify` does **not** check national check digits; that is `iban.national_checksum.verify`.
 
 2. **`iban.verify.machine_format_only`** (core) — `verify_iban($iban, true)` / `IBAN::VerifyMachineFormatOnly()`
-   - Validates the raw input without normalisation. Rejects surrounding or internal whitespace, dashes, the `IBAN` / `IIBAN` tag, and lower-case country codes (fixtures `verify-strict-*`).
+   - Returns `true` when `Iban::parse_strict` succeeds. Strict parsing preserves the raw text.
+     An uppercase tag joined directly to an otherwise valid IBAN begins with country `IB` or
+     `II`. With a blank or colon after the tag, the input fails the machine-format check first.
    - **Observed PHP behaviour (fixture `verify-strict-fr-lowercase-bban-php-quirk`):** PHP returns `true` for `FR1420041010050500013m02606`. ISO 13616-1:2020 §5 permits lower-case letters in BBAN `c` positions, so this is not a standards violation; ECBS SIG203 V3.2 §5.1 restricts the electronic IBAN to upper-case letters.
    - **Port behaviour:** strict mode requires the ECBS electronic format — upper-case `A-Z` and digits only — and rejects every lower-case letter. This is a deliberate divergence from PHP, documented in `parity.toml` and "Differences from PHP". Lenient mode upper-cases the input, so users who paste lower-case IBANs lose nothing.
-   - **Input length limit:** every function that takes a raw string, and the validation rule, rejects input longer than 1024 bytes with an error. PHP has no limit (fixture `verify-be-padded-over-1024-bytes`: a valid IBAN padded with dashes to 1116 bytes returns `true` in PHP). Document the difference.
+   - **Input length limit:** count bytes before trimming or scanning, including in the validation
+     rule. Fallible operations return `InputTooLong`, predicates return `false`, and the suggestion
+     helper returns an empty list. PHP accepts the oversized padded input in fixture
+     `verify-be-padded-over-1024-bytes`.
 
 ### 3.2 Formatting
 
 3. **`iban.format.machine`** (core) — `iban_to_machine_format($iban)` / `IBAN::MachineFormat()`
-   - Upper-cases ASCII letters, strips leading whitespace, strips one leading `IBAN` or `IIBAN` tag (any case), and removes every character outside `A-Z` and `0-9` (ECBS SIG203 V3.2 §8.2).
+   - After the raw length check, uppercase ASCII letters and strip leading ASCII space, tab, LF,
+     CR, vertical tab and NUL. Strip at most one leading `IIBAN` or `IBAN` tag, with or without a
+     separator. Finally, drop each byte outside `A-Z` and `0-9` (ECBS SIG203 V3.2 §8.2).
+   - Form feed, non-breaking space and punctuation survive the leading trim. A tag behind one of
+     those characters survives tag removal, even though the byte that hid it is dropped later.
+     The tag must be contiguous at the tag-removal step. See the `format-machine-*-before-tag`
+     cases and `format-machine-tag-with-interior-space`.
    - Observed outputs: `"  iban be68-5390-0754-7034\n"` → `"BE68539007547034"`; `"IIBAN GB29-NWBK-6016-1331-9268 19"` → `"GB29NWBK60161331926819"`; `"IBANIBANBE68539007547034"` → `"IBANBE68539007547034"` (one tag only); `"IBAN"` → `""`; non-breaking spaces (`U+00A0`) are removed like any other non-alphanumeric character (fixture `format-machine-nbsp`).
    - Trailing whitespace is not stripped before the tag removal but is removed with the other non-alphanumeric characters. In Rust, operate on bytes: every byte outside the ASCII ranges is dropped, which also drops all bytes of multi-byte UTF-8 characters.
 
@@ -107,16 +136,30 @@ Every ability below corresponds one-to-one with a `[[ability]]` row in `parity.t
 ### 3.3 ISO/IEC 7064 MOD 97-10 Check Digits
 
 6. **`iban.checksum.verify`** (core) — `iban_verify_checksum($iban)` / `IBAN::VerifyChecksum()`
-   - Normalises to machine format, rearranges to `bban + country + check`, converts letters, and returns `true` iff the remainder is 1. Returns `false` for empty input (fixture `checksum-verify-empty`).
+   - Normalises to machine format. Require 5 to 34 characters, two initial letters and two decimal
+     check digits in `02..=98`. Move the first four characters to the end and convert letters to
+     their decimal values. Return `true` when the remainder is 1. This helper checks arithmetic and
+     the header only. Country registration, country-specific length and BBAN structure belong to
+     full validation. PHP's arithmetic helper also accepts the three non-canonical pairs when the
+     remainder is 1 (fixtures `checksum-verify-be-00-noncanonical`, `-01-`, `-99-`).
 7. **`iban.checksum.find`** (core) — `iban_find_checksum($iban)` / `IBAN::FindChecksum()`
    - Sets positions 2–3 to `"00"`, rearranges `bban + country + "00"`, converts letters, and returns `98 - (value mod 97)` as two zero-padded digits: `"SA0080000000608010167519"` → `"03"`; `"BE00539000006393"` → `"98"`.
-   - **Observed PHP quirk (fixtures `checksum-find-empty`, `checksum-set-empty`):** PHP returns `"98"` for empty input. The port returns an error for input shorter than four characters or with an unknown country.
+   - After normalisation, require 5 to 34 characters and an initial pair of letters. The next two
+     positions can be any electronic characters, since they are replaced with zeros. Registration
+     and country-specific length are outside this helper's contract. PHP returns `"98"` for empty
+     input (fixtures `checksum-find-empty`, `checksum-set-empty`), which gives `InvalidLength` in
+     the port. A malformed country field gives `InvalidStructure`.
 8. **`iban.checksum.set`** (core) — `iban_set_checksum($iban)` / `IBAN::SetChecksum()`
    - Normalises and returns `country + find_checksum + bban`: `"be99 5390 0754 7034"` → `"BE68539007547034"`.
 9. **`iban.checksum.string_replace`** — `iban_checksum_string_replace($s)` / `IBAN::ChecksumStringReplace()`
    - Replaces each upper-case letter `A`–`Z` by its decimal value `"10"`–`"35"`; digits and all other characters, including lower-case letters, are untouched (fixtures `checksum-string-replace-alphabet`, `-gb-rearranged`, `-lowercase-untouched`).
-10. **`iban.checksum.mod97_10`** — `iban_mod97_10($numeric)`: `true` iff the decimal digit string's value mod 97 is 1. Must handle digit strings longer than 64 bits (fixture `checksum-mod97-long-over-64bit`, 38 digits).
-11. **`iban.checksum.mod97_10_checksum`** — `iban_mod97_10_checksum($numeric)`: the integer remainder `value mod 97` (`0..=96`) of a decimal digit string, digit by digit, without overflow (`"539007547034111400"` → `30`).
+10. **`iban.checksum.mod97_10`** — `iban_mod97_10($numeric)`: `true` when the remainder helper
+    succeeds and returns 1. Must handle digit strings longer than 64 bits (fixture
+    `checksum-mod97-long-over-64bit`, 38 digits).
+11. **`iban.checksum.mod97_10_checksum`** — `iban_mod97_10_checksum($numeric)`: return the remainder
+    in `0..=96` using digit-by-digit arithmetic (`"539007547034111400"` → `30`). Accept one to
+    1024 ASCII digits, including leading zeros. Empty input gives `InvalidLength`, a non-digit
+    gives `InvalidStructure` and an oversized input gives `InputTooLong`.
 12. **`iban.config.disable_gmp`** — PHP can switch its MOD 97 arithmetic between the GMP extension and a pure-PHP path (fixture `checksum-mod97-no-gmp-long` exercises the second). Both give identical results.
     - **Expected divergence:** the port has one arithmetic path (constant-space modular arithmetic in Rust). Mark `diverged` with that reason.
 
@@ -206,7 +249,7 @@ Country lookups accept a two-letter code in any case (`"be"` and `"BE"` are the 
 35. **`iban.country.domestic_example`** — `iban_country_get_domestic_example($code)` / `IBANCountry::DomesticExample()`: an example of the domestic notation (`"539-0075470-34"`). PHP's strings are editorial; the port returns `None` unless a primary source supplies one.
 36. **`iban.country.bban_example`** — `iban_country_get_bban_example($code)` / `IBANCountry::BBANExample()`: the registry's example BBAN (`"539007547034"`).
 37. **`iban.country.bban_format_swift`** — `iban_country_get_bban_format_swift($code)` / `IBANCountry::BBANFormatSWIFT()`: the BBAN structure in SWIFT notation (`"3!n7!n2!n"`).
-38. **`iban.country.bban_format_regex`** — `iban_country_get_bban_format_regex($code)` / `IBANCountry::BBANFormatRegex()`: an anchored regular expression for the BBAN structure, derived from the SWIFT notation (PHP: `"^(\d{3})(\d{7})(\d{2})$"`).
+38. **`iban.country.bban_format_regex`** — `iban_country_get_bban_format_regex($code)` / `IBANCountry::BBANFormatRegex()`: an anchored regular expression for the BBAN structure, derived from SWIFT notation. The oracle fixtures record whether synthetic strings match the PHP pattern.
 39. **`iban.country.bban_length`** (core) — `iban_country_get_bban_length($code)` / `IBANCountry::BBANLength()`: the BBAN length (`iban_length - 4`; 12 for `BE`). PHP reports 26 for `MA` (fixture `country-bban-length-ma-php-defect`).
 40. **`iban.country.iban_example`** — `iban_country_get_iban_example($code)` / `IBANCountry::IBANExample()`: the registry's example IBAN (`"BE68539007547034"`).
 41. **`iban.country.iban_format_swift`** — `iban_country_get_iban_format_swift($code)` / `IBANCountry::IBANFormatSWIFT()`: the IBAN structure in SWIFT notation (`"BE2!n3!n7!n2!n"`).
@@ -247,7 +290,7 @@ Country lookups accept a two-letter code in any case (`"be"` and `"BE"` are the 
 | `RS` bank `908`, `SI` bank `01` | `""` (no verdict) | MOD 97-10 applied (TR201 §128, §134) |
 | `SK` prefix | not checked | both Modulus 11 checks (TR201 §130) |
 | `NL` `INGB` accounts | `""` (no verdict) for the whole bank | 11-test unless the account starts with three zeros (TR201 §110) |
-| IBAN check digits `00`, `01`, `99` | `verify` `true` | rejected (ISO 13616-1:2020 §6.3.3) |
+| IBAN check digits `00`, `01`, `99` | full and checksum-only verification can return `true` | rejected (ISO 13616-1:2020 §6.3.3) |
 | Strict mode, lower-case BBAN letters | `true` | rejected (ECBS SIG203 V3.2 §5.1) |
 | Obfuscated format, five characters or fewer | duplicated characters | error; valid IBANs only |
 | Mistranscriptions, length below 5 or above 34 | `["(supplied iban length insane)"]` | empty list |
@@ -268,7 +311,18 @@ Follow `STANDARDS.md` sections 1, 7 and 8.
 - **`laravel-rust-iban-core`** — the framework-free library (for example in `crates/core`).
   - `#![forbid(unsafe_code)]`, `#![deny(missing_docs)]`, `clippy::unwrap_used` and `clippy::expect_used` denied; edition 2024; MSRV 1.99; `license = "MIT"`.
   - No runtime dependencies: the SWIFT descriptors are checked byte by byte and the arithmetic fits in `u32`/`u64` remainders.
-  - A typed, `#[non_exhaustive]` error enum that says why an IBAN was rejected (unknown country, invalid length, invalid structure, non-canonical check digits, invalid check digits, not machine format, …).
+  - A typed, `#[non_exhaustive]` error enum exposes the parse errors in Section 3.1. Use fixed
+    display messages that omit the input.
+
+    | Variant | Message |
+    | --- | --- |
+    | `InputTooLong` | `IBAN input exceeds 1024 bytes` |
+    | `NotMachineFormat` | `IBAN must use electronic format` |
+    | `InvalidLength` | `IBAN input has an invalid length` |
+    | `InvalidStructure` | `IBAN input has an invalid structure` |
+    | `UnknownCountry` | `IBAN country is unsupported` |
+    | `NonCanonicalCheckDigits` | `IBAN check digits must be between 02 and 98` |
+    | `InvalidCheckDigits` | `IBAN check digits are invalid` |
   - Value types:
     - `Iban`: a validated IBAN (`FromStr`, `Display` in machine format, `AsRef<str>`, `Clone`, `Debug`, `PartialEq`, `Eq`, `Hash`, `PartialOrd`, `Ord`), constructed leniently (`Iban::parse`) or strictly (`Iban::parse_strict`), with methods `machine_format`, `human_format`, `obfuscated_format`, `country_code`, `country`, `check_digits`, `bban`, `bank`, `branch`, `account`, `national_check_digits`, `parts`, `national_check` (the typed verdict) and `with_national_check_digits`.
     - `IbanParts`, `Country` (`&'static` registry record with one accessor per country query), `Membership`, `NationalCheck` (`Valid`, `Invalid`, `Unsupported`).
@@ -305,7 +359,8 @@ IBAN validation is used for Belgian billing. Unit tests and conformance tests MU
 
 - **Layout:** `conformance/php/composer.json` and `composer.lock` pin `globalcitizen/php-iban` `v5.03b`; `conformance/php/generate.php` calls only its public procedural functions and its two public classes; `conformance/cases/*.json` holds the inputs in eight groups (`verify`, `format`, `checksum`, `parts`, `national_checksum`, `mistranscriptions`, `country`, `oo`); `conformance/fixtures/*.json` and `manifest.json` are generated in the pinned PHP image named in `parity.toml`.
 - **Format (`format_version` 1):** `manifest.json` has a top-level `format_version` (which `kit parity sync` reads), `generated_by` (`format_version`, `generator`, `php`, `packages`), `files` (case count per group) and `total_cases`. Each group file has `generated_by`, `group` and `cases`; each case has `id`, `ability`, `op`, `input`, `expected` and an optional `notes`. Non-ASCII characters are written as `\uXXXX` escapes.
-- `country.json` queries a representative sample of countries; it never reproduces a data file.
+- `country.json` queries a representative sample of countries. Example queries record presence,
+  BBAN length or electronic validity. Pattern queries record a boolean match on a synthetic input.
 - `[fixtures] count` in `parity.toml` is the number of cases summed over the group files, equal to `total_cases`.
 
 ---
@@ -315,5 +370,9 @@ IBAN validation is used for Belgian billing. Unit tests and conformance tests MU
 | Role | Date | Scope and boundary |
 | --- | --- | --- |
 | Spec writer (Rust, fixture owner) | 2026-12-04 | Inspected `globalcitizen/php-iban` `v5.03b` (`9f4538ec90777770b12844ba2d12b99ff649263d`) to inventory its 59 public abilities; wrote this specification, `parity.toml`, the black-box generator in `conformance/` and the cases; generated the fixtures in the pinned PHP 8.4.27 image; deleted the local upstream checkout. Wrote no Rust implementation code. |
-| Handover | 2026-12-04 | Specification, `parity.toml` and `conformance/` merged to `main` for the independent implementer and for the Go port's fixture sync. |
+| Spec handover | 2026-12-04 | Clarified the validation and error contract, added synthetic boundary cases, and refreshed the shared PHP fixtures. |
 | Implementer (Rust) | — | A session that has never read the PHP package's source, tests or data files. Builds the two crates from this specification, the public standards, SWIFT IBAN Registry Release 103, the primary sources of Section 2 and `conformance/fixtures/`. Questions go back to the spec writer and are answered as prose here or as new cases. |
+
+A maintainer must confirm the 89-prefix Release 103 scope after downloading and pinning the TXT,
+the rule to publish structural facts only and keep the raw registry out of Git, and the
+independently authored visual-confusion table based on the principle in Section 3.6.

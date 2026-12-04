@@ -157,7 +157,7 @@
                 "iban": "BE00000000000002"
             },
             "expected": true,
-            "notes": "Satisfies mod 97 == 1 but check digits 00 are outside ISO 13616-1:2020 \u00a76.3.3 canonical range 02..98"
+            "notes": "Observed PHP gap: satisfies mod 97 == 1 but check digits 00 are outside the canonical range 02..98 (ISO 13616-1:2020 \u00a76.3.3); PHP returns true"
         },
         {
             "id": "verify-be-check-digits-01-noncanonical",
@@ -167,7 +167,7 @@
                 "iban": "BE01539000006393"
             },
             "expected": true,
-            "notes": "Satisfies mod 97 == 1 but check digits 01 are outside ISO 13616-1:2020 \u00a76.3.3 canonical range 02..98; the canonical check digits for this BBAN are 98"
+            "notes": "Observed PHP gap: satisfies mod 97 == 1 but check digits 01 are outside the canonical range 02..98 (ISO 13616-1:2020 \u00a76.3.3; the canonical check digits for this BBAN are 98); PHP returns true"
         },
         {
             "id": "verify-be-check-digits-99-noncanonical",
@@ -177,7 +177,7 @@
                 "iban": "BE99539000001040"
             },
             "expected": true,
-            "notes": "Satisfies mod 97 == 1 but check digits 99 are outside ISO 13616-1:2020 \u00a76.3.3 canonical range 02..98; the canonical check digits for this BBAN are 02"
+            "notes": "Observed PHP gap: satisfies mod 97 == 1 but check digits 99 are outside the canonical range 02..98 (ISO 13616-1:2020 \u00a76.3.3; the canonical check digits for this BBAN are 02); PHP returns true"
         },
         {
             "id": "verify-de-valid",
@@ -357,7 +357,7 @@
             "expected": false
         },
         {
-            "id": "verify-strict-fr-lowercase-bban-php-defect",
+            "id": "verify-strict-fr-lowercase-bban-php-quirk",
             "ability": "iban.verify.machine_format_only",
             "op": "verify_iban",
             "input": {
@@ -365,7 +365,91 @@
                 "machine_format_only": true
             },
             "expected": true,
-            "notes": "Observed PHP defect: PHP accepts lowercase BBAN letters in strict mode; ECBS SIG203 V3.2 \u00a75.1 electronic format is uppercase only"
+            "notes": "Observed PHP behaviour: PHP accepts lowercase BBAN letters in strict mode. ISO 13616-1:2020 \u00a75 permits lower-case letters in BBAN 'c' positions, while ECBS SIG203 V3.2 \u00a75.1 restricts the electronic IBAN to uppercase; the port follows ECBS and rejects them"
+        },
+        {
+            "id": "verify-be-padded-over-1024-bytes",
+            "ability": "iban.verify",
+            "op": "verify_iban_padded",
+            "input": {
+                "iban": "BE68539007547034--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------"
+            },
+            "expected": true,
+            "notes": "Input of 1116 bytes (dashes are removed by normalisation); PHP has no input length limit and returns true, the port rejects inputs longer than 1024 bytes"
+        },
+        {
+            "id": "verify-be-synthetic-valid-iban-only",
+            "ability": "iban.verify",
+            "op": "verify_iban",
+            "input": {
+                "iban": "BE46000123456700"
+            },
+            "expected": true
+        },
+        {
+            "id": "verify-be-short-with-valid-mod97",
+            "ability": "iban.verify",
+            "op": "verify_iban",
+            "input": {
+                "iban": "BE9200012345670"
+            },
+            "expected": false
+        },
+        {
+            "id": "verify-be-long-with-valid-mod97",
+            "ability": "iban.verify",
+            "op": "verify_iban",
+            "input": {
+                "iban": "BE710001234567000"
+            },
+            "expected": false
+        },
+        {
+            "id": "verify-be-letter-with-valid-mod97",
+            "ability": "iban.verify",
+            "op": "verify_iban",
+            "input": {
+                "iban": "BE53X00123456700"
+            },
+            "expected": false
+        },
+        {
+            "id": "verify-gb-digits-in-bank-with-valid-mod97",
+            "ability": "iban.verify",
+            "op": "verify_iban",
+            "input": {
+                "iban": "GB65123400000012345678"
+            },
+            "expected": false
+        },
+        {
+            "id": "verify-unknown-xx-with-valid-mod97",
+            "ability": "iban.verify",
+            "op": "verify_iban",
+            "input": {
+                "iban": "XX82000123456700"
+            },
+            "expected": false
+        },
+        {
+            "id": "verify-strict-bare-iban-tag",
+            "ability": "iban.verify.machine_format_only",
+            "op": "verify_iban",
+            "input": {
+                "iban": "IBANBE46000123456700",
+                "machine_format_only": true
+            },
+            "expected": false
+        },
+        {
+            "id": "verify-strict-iban-tag-with-colon",
+            "ability": "iban.verify.machine_format_only",
+            "op": "verify_iban",
+            "input": {
+                "iban": "IBAN:BE46000123456700",
+                "machine_format_only": true
+            },
+            "expected": false
         }
     ]
 }

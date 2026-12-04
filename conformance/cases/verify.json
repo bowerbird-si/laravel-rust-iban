@@ -245,6 +245,54 @@
       "op": "verify_iban_padded",
       "input": { "iban": "BE68539007547034", "pad_bytes": 1116, "pad_char": "-" },
       "notes": "Input of 1116 bytes (dashes are removed by normalisation); PHP has no input length limit and returns true, the port rejects inputs longer than 1024 bytes"
+    },
+    {
+      "id": "verify-be-synthetic-valid-iban-only",
+      "ability": "iban.verify",
+      "op": "verify_iban",
+      "input": {"iban": "BE46000123456700"}
+    },
+    {
+      "id": "verify-be-short-with-valid-mod97",
+      "ability": "iban.verify",
+      "op": "verify_iban",
+      "input": {"iban": "BE9200012345670"}
+    },
+    {
+      "id": "verify-be-long-with-valid-mod97",
+      "ability": "iban.verify",
+      "op": "verify_iban",
+      "input": {"iban": "BE710001234567000"}
+    },
+    {
+      "id": "verify-be-letter-with-valid-mod97",
+      "ability": "iban.verify",
+      "op": "verify_iban",
+      "input": {"iban": "BE53X00123456700"}
+    },
+    {
+      "id": "verify-gb-digits-in-bank-with-valid-mod97",
+      "ability": "iban.verify",
+      "op": "verify_iban",
+      "input": {"iban": "GB65123400000012345678"}
+    },
+    {
+      "id": "verify-unknown-xx-with-valid-mod97",
+      "ability": "iban.verify",
+      "op": "verify_iban",
+      "input": {"iban": "XX82000123456700"}
+    },
+    {
+      "id": "verify-strict-bare-iban-tag",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": {"iban": "IBANBE46000123456700", "machine_format_only": true}
+    },
+    {
+      "id": "verify-strict-iban-tag-with-colon",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": {"iban": "IBAN:BE46000123456700", "machine_format_only": true}
     }
   ]
 }

@@ -21,7 +21,8 @@ JSON files in `conformance/fixtures/` (equal to `total_cases` in `conformance/fi
 ## Independent implementation boundary
 
 `conformance/php/generate.php` calls only `globalcitizen/php-iban`'s public API as a black box.
-The fixtures record observed input/output behaviour only — they never dump upstream data files.
+The country pattern cases record whether the pattern matches synthetic input. The example cases
+record presence, byte length or strict validity.
 Implementers MUST NOT inspect `conformance/php/vendor/` or upstream PHP source.
 
 ## Regenerate and check

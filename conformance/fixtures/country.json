@@ -85,20 +85,20 @@
         {
             "id": "country-domestic-example-be",
             "ability": "iban.country.domestic_example",
-            "op": "iban_country_get_domestic_example",
+            "op": "iban_country_get_domestic_example_present",
             "input": {
                 "country": "BE"
             },
-            "expected": "539-0075470-34"
+            "expected": true
         },
         {
             "id": "country-bban-example-be",
             "ability": "iban.country.bban_example",
-            "op": "iban_country_get_bban_example",
+            "op": "iban_country_get_bban_example_length",
             "input": {
                 "country": "BE"
             },
-            "expected": "539007547034"
+            "expected": 12
         },
         {
             "id": "country-bban-format-swift-be",
@@ -112,11 +112,12 @@
         {
             "id": "country-bban-format-regex-be",
             "ability": "iban.country.bban_format_regex",
-            "op": "iban_country_get_bban_format_regex",
+            "op": "iban_country_bban_format_matches",
             "input": {
-                "country": "BE"
+                "country": "BE",
+                "value": "000123456700"
             },
-            "expected": "^(\\d{3})(\\d{7})(\\d{2})$"
+            "expected": true
         },
         {
             "id": "country-bban-length-be",
@@ -140,11 +141,11 @@
         {
             "id": "country-iban-example-be",
             "ability": "iban.country.iban_example",
-            "op": "iban_country_get_iban_example",
+            "op": "iban_country_get_iban_example_valid",
             "input": {
                 "country": "BE"
             },
-            "expected": "BE68539007547034"
+            "expected": true
         },
         {
             "id": "country-iban-format-swift-be",
@@ -158,11 +159,12 @@
         {
             "id": "country-iban-format-regex-be",
             "ability": "iban.country.iban_format_regex",
-            "op": "iban_country_get_iban_format_regex",
+            "op": "iban_country_iban_format_matches",
             "input": {
-                "country": "BE"
+                "country": "BE",
+                "value": "BE46000123456700"
             },
-            "expected": "^BE(\\d{2})(\\d{3})(\\d{7})(\\d{2})$"
+            "expected": true
         },
         {
             "id": "country-iban-length-be",
@@ -388,6 +390,15 @@
             "expected": "FI"
         },
         {
+            "id": "country-parent-registrar-fo",
+            "ability": "iban.country.parent_registrar",
+            "op": "iban_country_get_parent_registrar",
+            "input": {
+                "country": "FO"
+            },
+            "expected": "DK"
+        },
+        {
             "id": "country-parent-registrar-be-none",
             "ability": "iban.country.parent_registrar",
             "op": "iban_country_get_parent_registrar",
@@ -510,6 +521,26 @@
             "op": "iban_country_get_is_eu_member",
             "input": {
                 "country": "ZZ"
+            },
+            "expected": false
+        },
+        {
+            "id": "country-bban-format-regex-be-invalid-letter",
+            "ability": "iban.country.bban_format_regex",
+            "op": "iban_country_bban_format_matches",
+            "input": {
+                "country": "BE",
+                "value": "X00123456700"
+            },
+            "expected": false
+        },
+        {
+            "id": "country-iban-format-regex-be-invalid-prefix",
+            "ability": "iban.country.iban_format_regex",
+            "op": "iban_country_iban_format_matches",
+            "input": {
+                "country": "BE",
+                "value": "XX82000123456700"
             },
             "expected": false
         }

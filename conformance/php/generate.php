@@ -153,14 +153,20 @@ function dispatch(string $op, array $input): mixed
             ];
         })($input['check_codes']),
         'iban_country_get_country_name' => iban_country_get_country_name((string) $input['country']),
-        'iban_country_get_domestic_example' => iban_country_get_domestic_example((string) $input['country']),
-        'iban_country_get_bban_example' => iban_country_get_bban_example((string) $input['country']),
+        'iban_country_get_domestic_example_present' => iban_country_get_domestic_example((string) $input['country']) !== '',
+        'iban_country_get_bban_example_length' => strlen(iban_country_get_bban_example((string) $input['country'])),
         'iban_country_get_bban_format_swift' => iban_country_get_bban_format_swift((string) $input['country']),
-        'iban_country_get_bban_format_regex' => iban_country_get_bban_format_regex((string) $input['country']),
+        'iban_country_bban_format_matches' => preg_match(
+            '/' . iban_country_get_bban_format_regex((string) $input['country']) . '/',
+            (string) $input['value'],
+        ) === 1,
         'iban_country_get_bban_length' => iban_country_get_bban_length((string) $input['country']),
-        'iban_country_get_iban_example' => iban_country_get_iban_example((string) $input['country']),
+        'iban_country_get_iban_example_valid' => verify_iban(iban_country_get_iban_example((string) $input['country']), true),
         'iban_country_get_iban_format_swift' => iban_country_get_iban_format_swift((string) $input['country']),
-        'iban_country_get_iban_format_regex' => iban_country_get_iban_format_regex((string) $input['country']),
+        'iban_country_iban_format_matches' => preg_match(
+            '/' . iban_country_get_iban_format_regex((string) $input['country']) . '/',
+            (string) $input['value'],
+        ) === 1,
         'iban_country_get_iban_length' => iban_country_get_iban_length((string) $input['country']),
         'iban_country_get_bankid_offsets' => [
             'start' => iban_country_get_bankid_start_offset((string) $input['country']),

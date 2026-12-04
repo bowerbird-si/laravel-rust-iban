@@ -118,6 +118,30 @@
       "op": "iban_to_obfuscated_format",
       "input": { "iban": "BE" },
       "notes": "Observed PHP defect: inputs shorter than 6 chars duplicate characters"
+    },
+    {
+      "id": "format-machine-nul-vtab-before-tag",
+      "ability": "iban.format.machine",
+      "op": "iban_to_machine_format",
+      "input": {"iban": "\u0000\u000biban:be46 0001 2345 6700"}
+    },
+    {
+      "id": "format-machine-form-feed-before-tag",
+      "ability": "iban.format.machine",
+      "op": "iban_to_machine_format",
+      "input": {"iban": "\fiban:be46 0001 2345 6700"}
+    },
+    {
+      "id": "format-machine-nbsp-before-tag",
+      "ability": "iban.format.machine",
+      "op": "iban_to_machine_format",
+      "input": {"iban": "\u00a0iban:be46 0001 2345 6700"}
+    },
+    {
+      "id": "format-machine-tag-with-interior-space",
+      "ability": "iban.format.machine",
+      "op": "iban_to_machine_format",
+      "input": {"iban": "I BAN:be46 0001 2345 6700"}
     }
   ]
 }

@@ -110,7 +110,7 @@
                 "iban": "BE96000000000505"
             },
             "expected": true,
-            "notes": "PHP loose == matches '05' == 5, but find/set omit leading zero"
+            "notes": "PHP verify accepts the zero-padded key 05 although find returns the unpadded integer 5"
         },
         {
             "id": "natcheck-be-single-digit-find-php-defect",
@@ -269,6 +269,46 @@
             "expected": true
         },
         {
+            "id": "natcheck-it-cin-tr201-example-q",
+            "ability": "iban.national_checksum.it_cin",
+            "op": "iban_verify_nationalchecksum",
+            "input": {
+                "iban": "IT21Q054280160000ABCD12ZE34"
+            },
+            "expected": true,
+            "notes": "String published in ECBS TR201 V3.23 \u00a785; expected records whether its leading check digit satisfies the CIN rule"
+        },
+        {
+            "id": "natcheck-it-cin-tr201-example-c",
+            "ability": "iban.national_checksum.it_cin",
+            "op": "iban_verify_nationalchecksum",
+            "input": {
+                "iban": "IT30C0800001000123VALE456NA"
+            },
+            "expected": true,
+            "notes": "String published in ECBS TR201 V3.23 \u00a785; expected records whether its leading check digit satisfies the CIN rule"
+        },
+        {
+            "id": "natcheck-it-cin-tr201-example-v",
+            "ability": "iban.national_checksum.it_cin",
+            "op": "iban_verify_nationalchecksum",
+            "input": {
+                "iban": "IT11V0600003200000011556BFE"
+            },
+            "expected": true,
+            "notes": "String published in ECBS TR201 V3.23 \u00a785; expected records whether its leading check digit satisfies the CIN rule"
+        },
+        {
+            "id": "natcheck-it-cin-tr201-example-j",
+            "ability": "iban.national_checksum.it_cin",
+            "op": "iban_verify_nationalchecksum",
+            "input": {
+                "iban": "IT21J0100516052120050012345"
+            },
+            "expected": true,
+            "notes": "String published in ECBS TR201 V3.23 \u00a785"
+        },
+        {
             "id": "natcheck-pt-mod97-verify",
             "ability": "iban.national_checksum.mod97_10",
             "op": "iban_verify_nationalchecksum",
@@ -294,7 +334,7 @@
                 "iban": "PT50000000000000000009798"
             },
             "expected": false,
-            "notes": "BBAN body 0000000000000000097: (body * 100) mod 97 is 0, so the canonical MOD 97-10 key is 98 (ISO 13616-1:2020 \u00a76.3.3). Compare expected with that key"
+            "notes": "Observed PHP defect: (body * 100) mod 97 is 0, so the canonical MOD 97-10 key is 98 (ISO 13616-1:2020 \u00a76.3.3), but PHP rejects it"
         },
         {
             "id": "natcheck-pt-mod97-q0-find",
@@ -304,7 +344,7 @@
                 "iban": "PT50000000000000000009798"
             },
             "expected": "01",
-            "notes": "BBAN body 0000000000000000097: (body * 100) mod 97 is 0, so the canonical MOD 97-10 key is 98 (ISO 13616-1:2020 \u00a76.3.3). Compare expected with that key"
+            "notes": "Observed PHP defect: (body * 100) mod 97 is 0, so the canonical MOD 97-10 key is 98 (ISO 13616-1:2020 \u00a76.3.3), but PHP wraps to the non-canonical key 01"
         },
         {
             "id": "natcheck-pt-mod97-q0-set",
@@ -314,7 +354,7 @@
                 "iban": "PT50000000000000000009798"
             },
             "expected": "PT50000000000000000009701",
-            "notes": "BBAN body 0000000000000000097: (body * 100) mod 97 is 0, so the canonical MOD 97-10 key is 98 (ISO 13616-1:2020 \u00a76.3.3). Compare expected with that key"
+            "notes": "Observed PHP defect: writes the non-canonical key 01 instead of the canonical key 98 (ISO 13616-1:2020 \u00a76.3.3)"
         },
         {
             "id": "natcheck-pt-mod97-q0-noncanonical-01-verify",
@@ -324,7 +364,7 @@
                 "iban": "PT50000000000000000009701"
             },
             "expected": true,
-            "notes": "Trailing key 01 also satisfies mod 97 == 1 but is outside the canonical range 02..98 (the canonical key for this BBAN body is 98)"
+            "notes": "Observed PHP defect: PHP accepts the non-canonical key 01 (the canonical key for this BBAN body is 98, ISO 13616-1:2020 \u00a76.3.3)"
         },
         {
             "id": "natcheck-pt-mod97-q1-canonical-97-verify",
@@ -334,7 +374,7 @@
                 "iban": "PT50000000000000000006597"
             },
             "expected": false,
-            "notes": "BBAN body 0000000000000000065: (body * 100) mod 97 is 1, so the canonical MOD 97-10 key is 97 (ISO 13616-1:2020 \u00a76.3.3). Compare expected with that key"
+            "notes": "Observed PHP defect: (body * 100) mod 97 is 1, so the canonical MOD 97-10 key is 97 (ISO 13616-1:2020 \u00a76.3.3), but PHP rejects it"
         },
         {
             "id": "natcheck-pt-mod97-q1-find",
@@ -344,7 +384,7 @@
                 "iban": "PT50000000000000000006597"
             },
             "expected": "00",
-            "notes": "BBAN body 0000000000000000065: (body * 100) mod 97 is 1, so the canonical MOD 97-10 key is 97 (ISO 13616-1:2020 \u00a76.3.3). Compare expected with that key"
+            "notes": "Observed PHP defect: (body * 100) mod 97 is 1, so the canonical MOD 97-10 key is 97 (ISO 13616-1:2020 \u00a76.3.3), but PHP wraps to the non-canonical key 00"
         },
         {
             "id": "natcheck-pt-mod97-q1-set",
@@ -354,7 +394,7 @@
                 "iban": "PT50000000000000000006597"
             },
             "expected": "PT50000000000000000006500",
-            "notes": "BBAN body 0000000000000000065: (body * 100) mod 97 is 1, so the canonical MOD 97-10 key is 97 (ISO 13616-1:2020 \u00a76.3.3). Compare expected with that key"
+            "notes": "Observed PHP defect: writes the non-canonical key 00 instead of the canonical key 97 (ISO 13616-1:2020 \u00a76.3.3)"
         },
         {
             "id": "natcheck-pt-mod97-q1-noncanonical-00-verify",
@@ -364,7 +404,7 @@
                 "iban": "PT50000000000000000006500"
             },
             "expected": true,
-            "notes": "Trailing key 00 also satisfies mod 97 == 1 but is outside the canonical range 02..98 (the canonical key for this BBAN body is 97)"
+            "notes": "Observed PHP defect: PHP accepts the non-canonical key 00 (the canonical key for this BBAN body is 97, ISO 13616-1:2020 \u00a76.3.3)"
         },
         {
             "id": "natcheck-me-mod97-verify",
@@ -398,10 +438,10 @@
             "ability": "iban.national_checksum.mod97_10",
             "op": "iban_verify_nationalchecksum",
             "input": {
-                "iban": "RS35908000000001050197"
+                "iban": "RS35908000000002050170"
             },
             "expected": "",
-            "notes": "Bank 908, account 0000000010501, key 97: the BBAN satisfies mod 97 == 1, yet PHP skips bank 908 and returns an empty string"
+            "notes": "Observed PHP gap: ECBS TR201 V3.23 \u00a7128 publishes this bank 908 account (908-0000000020501-70); its BBAN satisfies mod 97 == 1, yet PHP returns an empty string instead of a verdict"
         },
         {
             "id": "natcheck-si-mod97-verify",
@@ -420,7 +460,7 @@
                 "iban": "SI560100000001000988"
             },
             "expected": "",
-            "notes": "Bank 01 with a BBAN that satisfies mod 97 == 1 (synthetic example), yet PHP skips bank 01 and returns an empty string"
+            "notes": "Observed PHP gap: bank 01 with a BBAN that satisfies mod 97 == 1 (synthetic example); PHP returns an empty string instead of a verdict"
         },
         {
             "id": "natcheck-tl-mod97-verify",
@@ -466,6 +506,26 @@
                 "iban": "NL20INGB0001234567"
             },
             "expected": ""
+        },
+        {
+            "id": "natcheck-nl-tr201-ingb-passes-11test-skipped",
+            "ability": "iban.national_checksum.nl",
+            "op": "iban_verify_nationalchecksum",
+            "input": {
+                "iban": "NL69INGB0123456789"
+            },
+            "expected": "",
+            "notes": "Observed PHP gap: example published in ECBS TR201 V3.23 \u00a7111; the account number 0123456789 passes the 11-test, yet PHP skips bank INGB and returns an empty string"
+        },
+        {
+            "id": "natcheck-nl-tr201-pstb-000-prefix-php-gap",
+            "ability": "iban.national_checksum.nl",
+            "op": "iban_verify_nationalchecksum",
+            "input": {
+                "iban": "NL77PSTB0000054321"
+            },
+            "expected": true,
+            "notes": "Observed PHP gap: example published in ECBS TR201 V3.23 \u00a7111; the account number starts with three zeros (former Postbank account, no validation possible per \u00a7110), yet PHP's 11-test accepts it"
         },
         {
             "id": "natcheck-no-valid-verify",
@@ -531,7 +591,7 @@
                 "iban": "SK8012000000018742637541"
             },
             "expected": true,
-            "notes": "The 10-digit account number passes Mod 11 but the 6-digit prefix 000001 fails it (NBS Decree 8/2009 checks both); PHP ignores the prefix"
+            "notes": "Observed PHP gap: the 10-digit account number passes Mod 11 but the 6-digit prefix 000001 fails it (NBS Decree 8/2009 checks both); PHP returns true"
         },
         {
             "id": "natcheck-sk-find-unsupported",

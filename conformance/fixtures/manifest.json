@@ -9,14 +9,14 @@
         }
     },
     "files": {
-        "checksum.json": 26,
-        "country.json": 49,
-        "format.json": 19,
+        "checksum.json": 31,
+        "country.json": 52,
+        "format.json": 23,
         "mistranscriptions.json": 8,
-        "national_checksum.json": 61,
+        "national_checksum.json": 67,
         "oo.json": 7,
         "parts.json": 22,
-        "verify.json": 38
+        "verify.json": 47
     },
-    "total_cases": 230
+    "total_cases": 257
 }
