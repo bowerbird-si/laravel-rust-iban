@@ -6,6 +6,10 @@ versioning rules: while the version is `0.x`, a minor release may break, a patch
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-05
+
+The Laravel adapter requires Laravel for Rust 0.2. The core crate has no runtime dependencies.
+
 ### Added
 
 - Framework-free IBAN parsing, electronic and paper formatting, account masking, international
