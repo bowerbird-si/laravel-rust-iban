@@ -1,0 +1,13 @@
+{
+    "name": "bowerbird-si/laravel-rust-iban-conformance",
+    "description": "The PHP oracle for laravel-rust-iban's conformance fixtures.",
+    "type": "project",
+    "license": "MIT",
+    "require": {
+        "php": "^8.4",
+        "globalcitizen/php-iban": "v5.03b"
+    },
+    "config": {
+        "sort-packages": true
+    }
+}

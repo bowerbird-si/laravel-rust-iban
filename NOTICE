@@ -1,0 +1,11 @@
+laravel-rust-iban
+Copyright (c) 2026 Bowerbird SI. MIT License (see LICENSE).
+
+This software reproduces the behaviour of the following project. It is an independent implementation,
+written from public specifications and from the observed behaviour of that project, and contains no code
+from it. The project is credited here; its licence doesn't apply to this software.
+
+--------------------------------------------------------------------------------
+globalcitizen/php-iban v5.03b
+https://github.com/globalcitizen/php-iban
+Licence: LGPL-3.0-only
