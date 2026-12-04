@@ -85,6 +85,7 @@ Every ability below corresponds one-to-one with a `[[ability]]` row in `parity.t
    - Validates the raw input without normalisation. Rejects surrounding or internal whitespace, dashes, the `IBAN` / `IIBAN` tag, and lower-case country codes (fixtures `verify-strict-*`).
    - **Observed PHP behaviour (fixture `verify-strict-fr-lowercase-bban-php-quirk`):** PHP returns `true` for `FR1420041010050500013m02606`. ISO 13616-1:2020 §5 permits lower-case letters in BBAN `c` positions, so this is not a standards violation; ECBS SIG203 V3.2 §5.1 restricts the electronic IBAN to upper-case letters.
    - **Port behaviour:** strict mode requires the ECBS electronic format — upper-case `A-Z` and digits only — and rejects every lower-case letter. This is a deliberate divergence from PHP, documented in `parity.toml` and "Differences from PHP". Lenient mode upper-cases the input, so users who paste lower-case IBANs lose nothing.
+   - **Input length limit:** every function that takes a raw string, and the validation rule, rejects input longer than 1024 bytes with an error. PHP has no limit (fixture `verify-be-padded-over-1024-bytes`: a valid IBAN padded with dashes to 1116 bytes returns `true` in PHP). Document the difference.
 
 ### 3.2 Formatting
 
@@ -159,16 +160,18 @@ The eight national check digit families (the 29 countries PHP implements), speci
     - Odd positions: `0/A=1, 1/B=0, 2/C=5, 3/D=7, 4/E=9, 5/F=13, 6/G=15, 7/H=17, 8/I=19, 9/J=21, K=2, L=4, M=18, N=20, O=11, P=3, Q=6, R=8, S=12, T=14, U=16, V=10, W=22, X=25, Y=24, Z=23`.
     - Even positions: `0..9` and `A..Z` take their ordinal values `0..35`.
     - The sum mod 26 is the check digit: `0=A` … `25=Z`.
+    - Fixtures `natcheck-it-cin-tr201-example-*` record PHP's verdict for four example strings published in TR201 §85.
 28. **`iban.national_checksum.mod97_10`** — **ISO/IEC 7064 MOD 97-10 over the whole BBAN**: Montenegro (`ME`, TR201 §107), Portugal (`PT`, §121), Serbia (`RS`, §128), Slovenia (`SI`, §134), also Macedonia (`MK`) and Timor-Leste (`TL`, not in TR201 V3.23)
     - The BBAN, read as a number, must have remainder 1 modulo 97. The two trailing check digits are `98 - (BBAN body × 100 mod 97)`, in the canonical range `"02"`..`"98"`.
     - **Observed PHP defect (fixtures `natcheck-pt-mod97-q0-*`, `natcheck-pt-mod97-q1-*`):** when `(body × 100) mod 97` is 0 or 1, PHP's `find` returns the non-canonical keys `"01"` and `"00"` instead of `"98"` and `"97"`, its `verify` returns `false` for the canonical keys and `true` for the non-canonical ones, and its `set` writes the non-canonical key.
     - **Port behaviour:** produce and require the canonical key (`"98"`, `"97"`). Document the difference.
-    - **Observed PHP gap (fixtures `natcheck-rs-bank908-skipped`, `natcheck-si-bank01-skipped`):** PHP returns `""` (no verdict) for every Serbian IBAN with bank code `908` and every Slovenian IBAN with bank code `01`. TR201 §128 publishes a bank `908` account (`908-0000000020501-70`) that satisfies the rule, and §134 states that all Slovenian financial institutions apply it. **Port behaviour:** apply MOD 97-10 uniformly, without bank exemptions. Document the difference.
+    - **Observed PHP gap (fixtures `natcheck-rs-bank908-skipped`, `natcheck-si-bank01-skipped`):** PHP returns `""` (no verdict) for every Serbian IBAN with bank code `908` and every Slovenian IBAN with bank code `01`. TR201 §128 publishes a bank `908` account (`908-0000000020501-70`, with the `RS` prefix `RS35908000000002050170`) that satisfies the rule, and §134 states that all Slovenian financial institutions apply it. **Port behaviour:** apply MOD 97-10 uniformly, without bank exemptions. Document the difference.
 29. **`iban.national_checksum.nl`** — **Netherlands (`NL`)**, ECBS TR201 V3.23 §110 (11-test)
     - For the 10-digit account number `d0..d9`, `10·d0 + 9·d1 + … + 2·d8 + 1·d9` must be divisible by 11.
     - §110 exempts former Postbank accounts: when the first three digits are zeros (an account number of at most seven significant digits), no validation is possible.
     - **Observed PHP behaviour (fixtures `natcheck-nl-*`):** PHP exempts every IBAN whose bank code is `INGB` instead, returns `""` for `find`, and for `set` returns the IBAN unchanged (with recalculated IBAN check digits) when valid and `""` when invalid.
     - **Port behaviour:** `verify` returns `Valid` / `Invalid`, or `Unsupported` for an account number that starts with three zeros (TR201 §110's structural rule, in place of PHP's bank-code exemption); `find` returns unsupported; `set` returns the IBAN with recalculated IBAN check digits when valid, an error otherwise. Document both differences.
+    - TR201 §111 publishes two accounts that show both differences: `NL69INGB0123456789` (its account number passes the 11-test, but PHP returns `""` because of the bank code) and `NL77PSTB0000054321` (its account number starts with three zeros, yet PHP's 11-test returns `true`). Fixtures `natcheck-nl-tr201-ingb-passes-11test-skipped`, `natcheck-nl-tr201-pstb-000-prefix-php-gap`.
 30. **`iban.national_checksum.no`** — **Norway (`NO`)**, ECBS TR201 V3.23 §114
     - The 11-digit BBAN is a 10-digit number and one check digit. Weights `5, 4, 3, 2, 7, 6, 5, 4, 3, 2` apply to the ten digits from left to right. The remainder of the sum modulo 11 is subtracted from 11 to give the check digit; remainder 0 gives check digit 0; a remainder of 1 (check digit 10) cannot be used, so such account numbers are invalid.
     - §114 also describes a legacy form (digits 5 and 6 zero) with a different calculation. PHP does not implement it and no primary test vector is available; it is out of scope.
@@ -249,6 +252,7 @@ Country lookups accept a two-letter code in any case (`"be"` and `"BE"` are the 
 | Obfuscated format, five characters or fewer | duplicated characters | error; valid IBANs only |
 | Mistranscriptions, length below 5 or above 34 | `["(supplied iban length insane)"]` | empty list |
 | Checksum of empty input | `"98"` | error |
+| Inputs longer than 1024 bytes | accepted | rejected with an error |
 | Registry data | 125 prefixes, alias and unofficial prefixes, stale flags and errors | SWIFT Release 103, EPC409-09 v8.0, primary sources (Section 2.4) |
 | GMP switch | two arithmetic paths | one path |
 | OO wrapper arguments | some ignored | methods without IBAN arguments |

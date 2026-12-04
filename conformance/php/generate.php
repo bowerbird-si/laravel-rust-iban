@@ -36,12 +36,19 @@ foreach ($caseFiles as $file) {
     $spec = json_decode((string) file_get_contents($file), true, flags: JSON_THROW_ON_ERROR);
     $out = [];
     foreach ($spec['cases'] as $case) {
+        $input = $case['input'];
+        $expected = dispatch($case['op'], $input);
+        if ($case['op'] === 'verify_iban_padded') {
+            // Keep the composed string in the fixture, so a reader sees the exact input.
+            $input = $expected['input'];
+            $expected = $expected['result'];
+        }
         $entry = [
             'id' => $case['id'],
             'ability' => $case['ability'],
             'op' => $case['op'],
-            'input' => $case['input'],
-            'expected' => dispatch($case['op'], $case['input']),
+            'input' => $input,
+            'expected' => $expected,
         ];
         if (isset($case['notes'])) {
             $entry['notes'] = $case['notes'];
@@ -87,6 +94,11 @@ function dispatch(string $op, array $input): mixed
             (string) $input['iban'],
             (bool) ($input['machine_format_only'] ?? false)
         ),
+        // A padded input: composed here so the case file stays readable.
+        'verify_iban_padded' => (function (string $iban, int $padBytes, string $padChar): array {
+            $padded = $iban . str_repeat($padChar, max(0, $padBytes - strlen($iban)));
+            return ['input' => ['iban' => $padded], 'result' => verify_iban($padded)];
+        })((string) $input['iban'], (int) $input['pad_bytes'], (string) $input['pad_char']),
 
         // Formatting
         'iban_to_machine_format' => iban_to_machine_format((string) $input['iban']),

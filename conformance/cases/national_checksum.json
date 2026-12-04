@@ -177,6 +177,34 @@
       "input": { "iban": "SM86U0322509800000000270100" }
     },
     {
+      "id": "natcheck-it-cin-tr201-example-q",
+      "ability": "iban.national_checksum.it_cin",
+      "op": "iban_verify_nationalchecksum",
+      "input": { "iban": "IT21Q054280160000ABCD12ZE34" },
+      "notes": "String published in ECBS TR201 V3.23 §85; expected records whether its leading check digit satisfies the CIN rule"
+    },
+    {
+      "id": "natcheck-it-cin-tr201-example-c",
+      "ability": "iban.national_checksum.it_cin",
+      "op": "iban_verify_nationalchecksum",
+      "input": { "iban": "IT30C0800001000123VALE456NA" },
+      "notes": "String published in ECBS TR201 V3.23 §85; expected records whether its leading check digit satisfies the CIN rule"
+    },
+    {
+      "id": "natcheck-it-cin-tr201-example-v",
+      "ability": "iban.national_checksum.it_cin",
+      "op": "iban_verify_nationalchecksum",
+      "input": { "iban": "IT11V0600003200000011556BFE" },
+      "notes": "String published in ECBS TR201 V3.23 §85; expected records whether its leading check digit satisfies the CIN rule"
+    },
+    {
+      "id": "natcheck-it-cin-tr201-example-j",
+      "ability": "iban.national_checksum.it_cin",
+      "op": "iban_verify_nationalchecksum",
+      "input": { "iban": "IT21J0100516052120050012345" },
+      "notes": "String published in ECBS TR201 V3.23 §85"
+    },
+    {
       "id": "natcheck-pt-mod97-verify",
       "ability": "iban.national_checksum.mod97_10",
       "op": "iban_verify_nationalchecksum",
@@ -311,6 +339,20 @@
       "ability": "iban.national_checksum.nl",
       "op": "iban_verify_nationalchecksum",
       "input": { "iban": "NL20INGB0001234567" }
+    },
+    {
+      "id": "natcheck-nl-tr201-ingb-passes-11test-skipped",
+      "ability": "iban.national_checksum.nl",
+      "op": "iban_verify_nationalchecksum",
+      "input": { "iban": "NL69INGB0123456789" },
+      "notes": "Observed PHP gap: example published in ECBS TR201 V3.23 §111; the account number 0123456789 passes the 11-test, yet PHP skips bank INGB and returns an empty string"
+    },
+    {
+      "id": "natcheck-nl-tr201-pstb-000-prefix-php-gap",
+      "ability": "iban.national_checksum.nl",
+      "op": "iban_verify_nationalchecksum",
+      "input": { "iban": "NL77PSTB0000054321" },
+      "notes": "Observed PHP gap: example published in ECBS TR201 V3.23 §111; the account number starts with three zeros (former Postbank account, no validation possible per §110), yet PHP's 11-test accepts it"
     },
     {
       "id": "natcheck-no-valid-verify",

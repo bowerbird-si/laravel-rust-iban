@@ -238,6 +238,13 @@
       "op": "verify_iban",
       "input": { "iban": "FR1420041010050500013m02606", "machine_format_only": true },
       "notes": "Observed PHP behaviour: PHP accepts lowercase BBAN letters in strict mode. ISO 13616-1:2020 §5 permits lower-case letters in BBAN 'c' positions, while ECBS SIG203 V3.2 §5.1 restricts the electronic IBAN to uppercase; the port follows ECBS and rejects them"
+    },
+    {
+      "id": "verify-be-padded-over-1024-bytes",
+      "ability": "iban.verify",
+      "op": "verify_iban_padded",
+      "input": { "iban": "BE68539007547034", "pad_bytes": 1116, "pad_char": "-" },
+      "notes": "Input of 1116 bytes (dashes are removed by normalisation); PHP has no input length limit and returns true, the port rejects inputs longer than 1024 bytes"
     }
   ]
 }
