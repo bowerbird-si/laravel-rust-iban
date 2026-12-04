@@ -27,7 +27,7 @@ count = 565
 source = "self"
 
 [parity]
-level = "partial"
+level = "core"
 verified = 2026-12-04
 
 # Shared 59-row ability matrix covering 100% of globalcitizen/php-iban v5.03b public API.
@@ -39,13 +39,23 @@ verified = 2026-12-04
 [[ability]]
 id = "iban.verify"
 upstream = "verify_iban($iban, false) / IBAN::Verify()"
-status = "planned"
+status = "diverged"
+reason = "Validation enforces Release 103, canonical international check digits and a 1024-byte raw limit."
+tests = [
+    "crates/laravel-rust-iban-core/tests/conformance.rs::verify_fixtures",
+    "conformance/fixtures/verify.json#verify-be-machine-valid",
+]
 core = true
 
 [[ability]]
 id = "iban.verify.machine_format_only"
 upstream = "verify_iban($iban, true) / IBAN::VerifyMachineFormatOnly()"
-status = "planned"
+status = "diverged"
+reason = "Electronic input uses uppercase ASCII and Release 103 BBAN classes, including the Brazilian, Qatari and Salvadoran differences."
+tests = [
+    "crates/laravel-rust-iban-core/tests/conformance.rs::verify_fixtures",
+    "conformance/fixtures/verify.json#verify-strict-be-valid",
+]
 core = true
 
 # --- Formatting ---
@@ -53,19 +63,32 @@ core = true
 [[ability]]
 id = "iban.format.machine"
 upstream = "iban_to_machine_format($iban) / IBAN::MachineFormat()"
-status = "planned"
+status = "covered"
+tests = [
+    "crates/laravel-rust-iban-core/tests/conformance.rs::format_fixtures",
+    "conformance/fixtures/format.json#format-machine-be-human",
+]
 core = true
 
 [[ability]]
 id = "iban.format.human"
 upstream = "iban_to_human_format($iban) / IBAN::HumanFormat()"
-status = "planned"
+status = "covered"
+tests = [
+    "crates/laravel-rust-iban-core/tests/conformance.rs::format_fixtures",
+    "conformance/fixtures/format.json#format-human-be-16",
+]
 core = true
 
 [[ability]]
 id = "iban.format.obfuscated"
 upstream = "iban_to_obfuscated_format($iban) / IBAN::ObfuscatedFormat()"
-status = "planned"
+status = "diverged"
+reason = "Inputs shorter than six electronic characters return a length error instead of duplicating visible digits."
+tests = [
+    "crates/laravel-rust-iban-core/tests/conformance.rs::format_fixtures",
+    "conformance/fixtures/format.json#format-obfuscated-be",
+]
 core = true
 
 # --- ISO/IEC 7064 MOD 97-10 checksums ---
@@ -73,88 +96,157 @@ core = true
 [[ability]]
 id = "iban.checksum.verify"
 upstream = "iban_verify_checksum($iban) / IBAN::VerifyChecksum()"
-status = "planned"
+status = "diverged"
+reason = "Rejects an international check digit pair outside 02 through 98."
+tests = [
+    "crates/laravel-rust-iban-core/tests/conformance.rs::checksum_fixtures",
+    "conformance/fixtures/checksum.json#checksum-verify-be-valid",
+]
 core = true
 
 [[ability]]
 id = "iban.checksum.find"
 upstream = "iban_find_checksum($iban) / IBAN::FindChecksum()"
-status = "planned"
+status = "diverged"
+reason = "Returns a length error for empty input and a structure error for a malformed prefix."
+tests = [
+    "crates/laravel-rust-iban-core/tests/conformance.rs::checksum_fixtures",
+    "conformance/fixtures/checksum.json#checksum-find-be",
+]
 core = true
 
 [[ability]]
 id = "iban.checksum.set"
 upstream = "iban_set_checksum($iban) / IBAN::SetChecksum()"
-status = "planned"
+status = "diverged"
+reason = "Returns a length error for empty input instead of appending the pair 98."
+tests = [
+    "crates/laravel-rust-iban-core/tests/conformance.rs::checksum_fixtures",
+    "conformance/fixtures/checksum.json#checksum-set-be-from-zero",
+]
 core = true
 
 [[ability]]
 id = "iban.checksum.string_replace"
 upstream = "iban_checksum_string_replace($s) / IBAN::ChecksumStringReplace()"
-status = "planned"
+status = "covered"
+tests = [
+    "crates/laravel-rust-iban-core/tests/conformance.rs::checksum_fixtures",
+    "conformance/fixtures/checksum.json#checksum-string-replace-alphabet",
+]
 
 [[ability]]
 id = "iban.checksum.mod97_10"
 upstream = "iban_mod97_10($numeric_representation)"
-status = "planned"
+status = "covered"
+tests = [
+    "crates/laravel-rust-iban-core/tests/conformance.rs::checksum_fixtures",
+    "conformance/fixtures/checksum.json#checksum-mod97-be-valid",
+]
 
 [[ability]]
 id = "iban.checksum.mod97_10_checksum"
 upstream = "iban_mod97_10_checksum($numeric_representation)"
-status = "planned"
+status = "covered"
+tests = [
+    "crates/laravel-rust-iban-core/tests/conformance.rs::checksum_fixtures",
+    "conformance/fixtures/checksum.json#checksum-mod97-checksum-be-00",
+]
 
 [[ability]]
 id = "iban.config.disable_gmp"
 upstream = "PHP GMP arithmetic backend toggle"
-status = "planned"
+status = "diverged"
+reason = "Uses one bounded streaming MOD 97-10 implementation without a GMP switch."
+tests = [
+    "crates/laravel-rust-iban-core/tests/conformance.rs::checksum_fixtures",
+    "conformance/fixtures/checksum.json#checksum-mod97-no-gmp-long",
+]
 # --- Component extraction ---
 
 [[ability]]
 id = "iban.parts.all"
 upstream = "iban_get_parts($iban) / IBAN::Parts()"
-status = "planned"
+status = "diverged"
+reason = "Uses the registered Release 103 bank, branch and account ranges, as recorded in the offset audit."
+tests = [
+    "crates/laravel-rust-iban-core/tests/conformance.rs::parts_fixtures",
+    "conformance/fixtures/parts.json#parts-all-be",
+]
 core = true
 
 [[ability]]
 id = "iban.parts.country"
 upstream = "iban_get_country_part($iban) / IBAN::Country()"
-status = "planned"
+status = "covered"
+tests = [
+    "crates/laravel-rust-iban-core/tests/conformance.rs::parts_fixtures",
+    "conformance/fixtures/parts.json#parts-country-be",
+]
 core = true
 
 [[ability]]
 id = "iban.parts.checksum"
 upstream = "iban_get_checksum_part($iban) / IBAN::Checksum()"
-status = "planned"
+status = "covered"
+tests = [
+    "crates/laravel-rust-iban-core/tests/conformance.rs::parts_fixtures",
+    "conformance/fixtures/parts.json#parts-checksum-be",
+]
 core = true
 
 [[ability]]
 id = "iban.parts.bban"
 upstream = "iban_get_bban_part($iban) / IBAN::BBAN()"
-status = "planned"
+status = "covered"
+tests = [
+    "crates/laravel-rust-iban-core/tests/conformance.rs::parts_fixtures",
+    "conformance/fixtures/parts.json#parts-bban-be",
+]
 core = true
 
 [[ability]]
 id = "iban.parts.bank"
 upstream = "iban_get_bank_part($iban) / IBAN::Bank()"
-status = "planned"
+status = "diverged"
+reason = "Uses the Release 103 bank range in the offset audit for countries with different PHP ranges."
+tests = [
+    "crates/laravel-rust-iban-core/tests/conformance.rs::parts_fixtures",
+    "conformance/fixtures/parts.json#parts-bank-be",
+]
 core = true
 
 [[ability]]
 id = "iban.parts.branch"
 upstream = "iban_get_branch_part($iban) / IBAN::Branch()"
-status = "planned"
+status = "diverged"
+reason = "Uses the Release 103 branch range and represents an absent branch with None."
+tests = [
+    "crates/laravel-rust-iban-core/tests/conformance.rs::parts_fixtures",
+    "conformance/fixtures/parts.json#parts-branch-gb",
+]
 core = true
 
 [[ability]]
 id = "iban.parts.account"
 upstream = "iban_get_account_part($iban) / IBAN::Account()"
-status = "planned"
+status = "diverged"
+reason = "Derives the account from the Release 103 ranges, including the bank-adjacent slice where no branch is registered."
+tests = [
+    "crates/laravel-rust-iban-core/tests/conformance.rs::parts_fixtures",
+    "conformance/fixtures/parts.json#parts-account-be",
+]
 core = true
 
 [[ability]]
 id = "iban.parts.national_checksum"
 upstream = "iban_get_nationalchecksum_part($iban) / IBAN::NationalChecksum()"
-status = "planned"
+status = "diverged"
+reason = "Returns an explicit national check digit slice only, including None for the verified Slovak account segments."
+tests = [
+    "crates/laravel-rust-iban-core/tests/conformance.rs::parts_fixtures",
+    "conformance/fixtures/parts.json#parts-natcheck-be",
+]
 core = true
 
 # --- National checksums ---
@@ -162,79 +254,147 @@ core = true
 [[ability]]
 id = "iban.national_checksum.verify"
 upstream = "iban_verify_nationalchecksum($iban) / IBAN::VerifyNationalChecksum()"
-status = "planned"
+status = "diverged"
+reason = "Returns a typed verdict, with canonical keys and the documented country-specific checks and exemptions."
+tests = [
+    "crates/laravel-rust-iban-core/tests/conformance.rs::national_checksum_fixtures",
+    "conformance/fixtures/national_checksum.json#natcheck-verify-unsupported-country-de",
+]
 core = true
 
 [[ability]]
 id = "iban.national_checksum.find"
 upstream = "iban_find_nationalchecksum($iban) / IBAN::FindNationalChecksum()"
-status = "planned"
+status = "diverged"
+reason = "Returns a fixed-width string for explicit check digits and a typed error when calculation is unsupported."
+tests = [
+    "crates/laravel-rust-iban-core/tests/conformance.rs::national_checksum_fixtures",
+    "conformance/fixtures/national_checksum.json#natcheck-find-wrong-length-be",
+]
 
 [[ability]]
 id = "iban.national_checksum.set"
 upstream = "iban_set_nationalchecksum($iban) / IBAN::SetNationalChecksum()"
-status = "planned"
+status = "diverged"
+reason = "Repairs both check digit pairs when supported and reports a typed error when the supplied account cannot be repaired."
+tests = [
+    "crates/laravel-rust-iban-core/tests/conformance.rs::national_checksum_fixtures",
+    "conformance/fixtures/national_checksum.json#natcheck-set-unsupported-country-de",
+]
 
 [[ability]]
 id = "iban.national_checksum.be"
 upstream = "National checksum for Belgium (BE)"
-status = "planned"
+status = "diverged"
+reason = "Follows TR201 by returning 97 for remainder zero and padding every single-digit remainder."
+tests = [
+    "crates/laravel-rust-iban-core/tests/conformance.rs::national_checksum_fixtures",
+    "conformance/fixtures/national_checksum.json#natcheck-be-standard-verify",
+]
 core = true
 
 [[ability]]
 id = "iban.national_checksum.es"
 upstream = "National checksum for Spain (ES)"
-status = "planned"
+status = "covered"
+tests = [
+    "crates/laravel-rust-iban-core/tests/conformance.rs::national_checksum_fixtures",
+    "conformance/fixtures/national_checksum.json#natcheck-es-valid-verify",
+]
 
 [[ability]]
 id = "iban.national_checksum.fr_rib"
 upstream = "National checksum for France RIB scheme (FR, MC, UEMOA, CEMAC)"
-status = "planned"
+status = "diverged"
+reason = "Implements the RIB mapping for the registered French and Monegasque formats."
+tests = [
+    "crates/laravel-rust-iban-core/tests/conformance.rs::national_checksum_fixtures",
+    "conformance/fixtures/national_checksum.json#natcheck-fr-alphanumeric-verify",
+]
 
 [[ability]]
 id = "iban.national_checksum.it_cin"
 upstream = "National checksum for Italy and San Marino (IT, SM)"
-status = "planned"
+status = "covered"
+tests = [
+    "crates/laravel-rust-iban-core/tests/conformance.rs::national_checksum_fixtures",
+    "conformance/fixtures/national_checksum.json#natcheck-it-cin-verify",
+]
 
 [[ability]]
 id = "iban.national_checksum.mod97_10"
 upstream = "National checksum for ISO 7064 MOD 97-10 countries (ME, MK, PT, RS, SI, TL)"
-status = "planned"
+status = "diverged"
+reason = "Requires canonical national keys, checks all supported Serbian and Slovenian banks and reports unsupported for alphanumeric Macedonian accounts."
+tests = [
+    "crates/laravel-rust-iban-core/tests/conformance.rs::national_checksum_fixtures",
+    "conformance/fixtures/national_checksum.json#natcheck-pt-mod97-verify",
+]
 
 [[ability]]
 id = "iban.national_checksum.nl"
 upstream = "National checksum for Netherlands (NL 11-proof, INGB exception)"
-status = "planned"
+status = "diverged"
+reason = "Uses the TR201 account-number exemption based on three leading zeros."
+tests = [
+    "crates/laravel-rust-iban-core/tests/conformance.rs::national_checksum_fixtures",
+    "conformance/fixtures/national_checksum.json#natcheck-nl-11proof-valid-verify",
+]
 
 [[ability]]
 id = "iban.national_checksum.no"
 upstream = "National checksum for Norway (NO Mod 11)"
-status = "planned"
+status = "diverged"
+reason = "Uses the ordinary TR201 calculation and reports the separate legacy form as unsupported."
+tests = [
+    "crates/laravel-rust-iban-core/tests/conformance.rs::national_checksum_fixtures",
+    "conformance/fixtures/national_checksum.json#natcheck-no-valid-verify",
+    "crates/laravel-rust-iban-core/tests/conformance.rs::legacy_norwegian_account_can_pass_international_checks_only",
+]
 
 [[ability]]
 id = "iban.national_checksum.sk"
 upstream = "National checksum for Slovakia (SK Mod 11 verify-only)"
-status = "planned"
+status = "diverged"
+reason = "Applies both Slovak Modulus 11 checks, including the six-digit account prefix."
+tests = [
+    "crates/laravel-rust-iban-core/tests/conformance.rs::national_checksum_fixtures",
+    "conformance/fixtures/national_checksum.json#natcheck-sk-valid-verify",
+]
 
 # --- Mistranscription suggestions ---
 
 [[ability]]
 id = "iban.mistranscription.suggestions"
 upstream = "iban_mistranscription_suggestions($iban) / IBAN::MistranscriptionSuggestions()"
-status = "planned"
+status = "diverged"
+reason = "Uses an independently written visual-confusion table and returns an empty list for impossible lengths."
+tests = [
+    "crates/laravel-rust-iban-core/tests/conformance.rs::mistranscription_fixtures",
+    "conformance/fixtures/mistranscriptions.json#mistranscription-vg-l-to-1",
+]
 
 # --- Country registry queries ---
 
 [[ability]]
 id = "iban.country.list"
 upstream = "iban_countries() / IBAN::Countries()"
-status = "planned"
+status = "diverged"
+reason = "Includes the 89 registered Release 103 prefixes and omits unofficial codes and unregistered aliases."
+tests = [
+    "crates/laravel-rust-iban-core/tests/conformance.rs::country_fixtures",
+    "conformance/fixtures/country.json#country-list-summary",
+]
 core = true
 
 [[ability]]
 id = "iban.country.name"
 upstream = "iban_country_get_country_name($code) / IBANCountry::Name()"
-status = "planned"
+status = "covered"
+tests = [
+    "crates/laravel-rust-iban-core/tests/conformance.rs::country_fixtures",
+    "conformance/fixtures/country.json#country-name-be",
+]
 core = true
 
 [[ability]]
@@ -252,17 +412,30 @@ reason = "Deferred beyond v0.1.0. Synthetic BBANs are test data. A published exa
 [[ability]]
 id = "iban.country.bban_format_swift"
 upstream = "iban_country_get_bban_format_swift($code) / IBANCountry::BBANFormatSWIFT()"
-status = "planned"
+status = "covered"
+tests = [
+    "crates/laravel-rust-iban-core/tests/conformance.rs::country_fixtures",
+    "conformance/fixtures/country.json#country-bban-format-swift-be",
+]
 
 [[ability]]
 id = "iban.country.bban_format_regex"
 upstream = "iban_country_get_bban_format_regex($code) / IBANCountry::BBANFormatRegex()"
-status = "planned"
+status = "covered"
+tests = [
+    "crates/laravel-rust-iban-core/tests/conformance.rs::country_fixtures",
+    "conformance/fixtures/country.json#country-bban-format-regex-be",
+]
 
 [[ability]]
 id = "iban.country.bban_length"
 upstream = "iban_country_get_bban_length($code) / IBANCountry::BBANLength()"
-status = "planned"
+status = "diverged"
+reason = "Derives BBAN length from the registered IBAN length and returns no row for unregistered prefixes including MA."
+tests = [
+    "crates/laravel-rust-iban-core/tests/conformance.rs::country_fixtures",
+    "conformance/fixtures/country.json#country-bban-length-be",
+]
 core = true
 
 [[ability]]
@@ -274,33 +447,63 @@ reason = "Deferred beyond v0.1.0. Synthetic IBANs are test data. A published exa
 [[ability]]
 id = "iban.country.iban_format_swift"
 upstream = "iban_country_get_iban_format_swift($code) / IBANCountry::IBANFormatSWIFT()"
-status = "planned"
+status = "covered"
+tests = [
+    "crates/laravel-rust-iban-core/tests/conformance.rs::country_fixtures",
+    "conformance/fixtures/country.json#country-iban-format-swift-be",
+]
 
 [[ability]]
 id = "iban.country.iban_format_regex"
 upstream = "iban_country_get_iban_format_regex($code) / IBANCountry::IBANFormatRegex()"
-status = "planned"
+status = "covered"
+tests = [
+    "crates/laravel-rust-iban-core/tests/conformance.rs::country_fixtures",
+    "conformance/fixtures/country.json#country-iban-format-regex-be",
+]
 
 [[ability]]
 id = "iban.country.iban_length"
 upstream = "iban_country_get_iban_length($code) / IBANCountry::IBANLength()"
-status = "planned"
+status = "covered"
+tests = [
+    "crates/laravel-rust-iban-core/tests/conformance.rs::country_fixtures",
+    "conformance/fixtures/country.json#country-iban-length-be",
+]
 core = true
 
 [[ability]]
 id = "iban.country.bank_id_offsets"
 upstream = "iban_country_get_bankid_start_offset / stop_offset / IBANCountry::BankID*"
-status = "planned"
+status = "diverged"
+reason = "Uses Release 103 bank ranges as recorded in the offset audit."
+tests = [
+    "crates/laravel-rust-iban-core/tests/conformance.rs::country_fixtures",
+    "conformance/fixtures/country.json#country-bank-id-offsets-be",
+    "crates/laravel-rust-iban-core/tests/conformance.rs::parts_fixtures",
+]
 
 [[ability]]
 id = "iban.country.branch_id_offsets"
 upstream = "iban_country_get_branchid_start_offset / stop_offset / IBANCountry::BranchID*"
-status = "planned"
+status = "diverged"
+reason = "Uses Release 103 branch ranges and returns None where PHP exposes an inverted or unregistered range."
+tests = [
+    "crates/laravel-rust-iban-core/tests/conformance.rs::country_fixtures",
+    "conformance/fixtures/country.json#country-branch-id-offsets-gb",
+    "crates/laravel-rust-iban-core/tests/conformance.rs::parts_fixtures",
+]
 
 [[ability]]
 id = "iban.country.national_checksum_offsets"
 upstream = "iban_country_get_nationalchecksum_start_offset / stop_offset / IBANCountry::NationalChecksum*"
-status = "planned"
+status = "diverged"
+reason = "Reports explicit national check digit ranges and omits implicit checks such as the two Slovak weighted checks."
+tests = [
+    "crates/laravel-rust-iban-core/tests/conformance.rs::country_fixtures",
+    "conformance/fixtures/country.json#country-natcheck-offsets-be",
+    "crates/laravel-rust-iban-core/tests/conformance.rs::parts_fixtures",
+]
 
 [[ability]]
 id = "iban.country.registry_edition"
@@ -311,12 +514,21 @@ reason = "Deferred beyond v0.1.0. The package records the source release, but pe
 [[ability]]
 id = "iban.country.swift_official"
 upstream = "iban_country_get_country_swift_official($code) / IBANCountry::SWIFTOfficial()"
-status = "planned"
+status = "covered"
+tests = [
+    "crates/laravel-rust-iban-core/tests/conformance.rs::country_fixtures",
+    "conformance/fixtures/country.json#country-swift-official-be",
+]
 
 [[ability]]
 id = "iban.country.is_sepa"
 upstream = "iban_country_is_sepa($code) / IBANCountry::IsSEPA()"
-status = "planned"
+status = "diverged"
+reason = "Uses EPC409-09 v8.0 for SEPA status across the supported registry instead of PHP's snapshot."
+tests = [
+    "crates/laravel-rust-iban-core/tests/conformance.rs::country_fixtures",
+    "conformance/fixtures/country.json#country-is-sepa-be",
+]
 core = true
 
 [[ability]]
@@ -364,16 +576,30 @@ reason = "Deferred beyond v0.1.0. The EU validation flag is in scope. The broade
 [[ability]]
 id = "iban.country.is_eu_member"
 upstream = "iban_country_get_is_eu_member($code) / IBANCountry::IsEuMember()"
-status = "planned"
+status = "covered"
+tests = [
+    "crates/laravel-rust-iban-core/tests/conformance.rs::country_fixtures",
+    "conformance/fixtures/country.json#country-is-eu-member-be",
+]
 
 # --- Object-oriented wrappers ---
 
 [[ability]]
 id = "iban.oo.iban_wrapper"
 upstream = "PHP_IBAN\\IBAN"
-status = "planned"
+status = "diverged"
+reason = "Validated Iban methods operate on their receiver, with immutable repair through the typed API."
+tests = [
+    "crates/laravel-rust-iban-core/tests/conformance.rs::object_fixtures",
+    "conformance/fixtures/oo.json#oo-iban-be-human-snapshot",
+]
 
 [[ability]]
 id = "iban.oo.country_wrapper"
 upstream = "PHP_IBAN\\IBANCountry"
-status = "planned"
+status = "diverged"
+reason = "Exposes typed registry records by reference and defers the supplemental getters listed in the first release scope."
+tests = [
+    "crates/laravel-rust-iban-core/tests/conformance.rs::object_fixtures",
+    "conformance/fixtures/oo.json#oo-country-be-snapshot",
+]

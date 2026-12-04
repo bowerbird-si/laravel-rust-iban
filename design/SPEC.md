@@ -284,7 +284,7 @@ The eight national check digit families (the 29 countries PHP implements), speci
     - TR201 §111 publishes two accounts that show both differences: `NL69INGB0123456789` (its account number passes the 11-test, but PHP returns `""` because of the bank code) and `NL77PSTB0000054321` (its account number starts with three zeros, yet PHP's 11-test returns `true`). Fixtures `natcheck-nl-tr201-ingb-passes-11test-skipped`, `natcheck-nl-tr201-pstb-000-prefix-php-gap`.
 30. **`iban.national_checksum.no`** — **Norway (`NO`)**, ECBS TR201 V3.23 §114
     - The 11-digit BBAN is a 10-digit number and one check digit. Weights `5, 4, 3, 2, 7, 6, 5, 4, 3, 2` apply to the ten digits from left to right. The remainder of the sum modulo 11 is subtracted from 11 to give the check digit; remainder 0 gives check digit 0; a remainder of 1 (check digit 10) cannot be used, so such account numbers are invalid.
-    - §114 also describes a legacy form (digits 5 and 6 zero) with a different calculation. PHP does not implement it and no primary test vector is available; it is out of scope.
+    - §114 also describes a legacy form (digits 5 and 6 zero) with a different calculation. The port reports `Unsupported` for national operations on that form. International validation still uses the registered structure.
     - **Observed PHP defect (fixtures `natcheck-no-find-corrupted-php-defect`, `natcheck-no-set-corrupted-php-defect`):** on `NO9386011117940` PHP's `find` returns `4` instead of `7`, and `set` returns `"NO7786011117944"`, which then fails PHP's own `verify`.
     - **Port behaviour:** follow TR201 §114. Document the difference.
 31. **`iban.national_checksum.sk`** — **Slovakia (`SK`)**, ECBS TR201 V3.23 §130
@@ -392,7 +392,7 @@ Follow `STANDARDS.md` sections 1, 7 and 8.
     | `InvalidCheckDigits` | `IBAN check digits are invalid` |
   - Value types:
     - `Iban`: a validated IBAN (`FromStr`, `Display` in machine format, `AsRef<str>`, `Clone`, `Debug`, `PartialEq`, `Eq`, `Hash`, `PartialOrd`, `Ord`), constructed leniently (`Iban::parse`) or strictly (`Iban::parse_strict`), with methods `machine_format`, `human_format`, `obfuscated_format`, `country_code`, `country`, `check_digits`, `bban`, `bank`, `branch`, `account`, `national_check_digits`, `parts`, `national_check` (the typed verdict) and `with_national_check_digits`.
-    - `IbanParts`, `Country` (`&'static` registry record with one accessor per country query), `Membership`, `NationalCheck` (`Valid`, `Invalid`, `Unsupported`).
+    - `IbanParts`, `Country` (`&'static` registry record with accessors for the v0.1.0 fields in §2.3), `NationalCheck` (`Valid`, `Invalid`, `Unsupported`).
   - Free functions for callers migrating from PHP, operating on `&str`: `verify`, `verify_strict`, `to_machine_format`, `to_human_format`, `to_obfuscated_format`, `verify_checksum`, `find_checksum`, `set_checksum`, `checksum_string_replace`, `mod97_10`, `mod97_10_checksum`, `parts`, `verify_national_checksum`, `find_national_checksum`, `set_national_checksum`, `mistranscription_suggestions`, `countries`, `country`.
   - The generated registry table carries a provenance header: source, SWIFT release and date, PDF URL, generator script, and the sources of the supplemental metadata.
   - Every public item's rustdoc names the PHP equivalent (`PHP: verify_iban()`).
@@ -401,7 +401,7 @@ Follow `STANDARDS.md` sections 1, 7 and 8.
 
 ### 5.2 Validation Rule
 
-- **`Iban` rule** implementing `laravel::validation::ValidationRule` (an async `validate(&self, field: &Field<'_>) -> Result<(), RuleError>` and an `implicit` flag that defaults to `false`) and `From<Iban> for laravel::validation::Rule`, so it can be used in `#[laravel::input]` structs next to the framework's rules.
+- **`IbanRule`** implementing `laravel::validation::ValidationRule` (an async `validate(&self, field: &Field<'_>) -> Result<(), RuleError>` and an `implicit` flag that defaults to `false`) and `From<IbanRule> for laravel::validation::Rule`, so it can be used in `#[laravel::input]` structs next to the framework's rules.
   - Builder: `new()` (lenient, any supported country); `strict()` (machine format only); `countries(["BE", "NL"])` (restrict the country codes, any case); `sepa_only()`; `eu_only()`; `national_check_digits()` (also require `NationalCheck::Valid`, so `Invalid` and `Unsupported` both reject); `message("…")` to replace the default message `"The :attribute must be a valid IBAN."`.
   - Not implicit: a missing, null or empty value passes unless `required` is also present. A non-string value is rejected with the rule's message.
 
@@ -446,7 +446,7 @@ IBAN validation is used for Belgian billing. Unit tests and conformance tests MU
 | --- | --- | --- |
 | Spec writer (Rust, fixture owner) | 2026-12-04 | Inspected `globalcitizen/php-iban` `v5.03b` (`9f4538ec90777770b12844ba2d12b99ff649263d`) to inventory its 59 public abilities; wrote this specification, `parity.toml`, the black-box generator in `conformance/` and the cases; generated the fixtures in the pinned PHP 8.4.27 image; deleted the local upstream checkout. Wrote no Rust implementation code. |
 | Spec handover | 2026-12-04 | Clarified the validation and error contract, added synthetic boundary cases, and refreshed the shared PHP fixtures. |
-| Implementer (Rust) | — | A session that has never read the PHP package's source, tests or data files. Builds the two crates from this specification, the public standards, SWIFT IBAN Registry Release 103, the primary sources of Section 2 and `conformance/fixtures/`. Questions go back to the spec writer and are answered as prose here or as new cases. |
+| Implementer (Rust) | 2026-12-04 | Implemented the core and Laravel adapter from this spec, the independently transcribed country facts and the recorded PHP fixture outputs. Used no PHP package source, tests or data. Routed unresolved details back to the spec writer. |
 | Spec handover | 2026-12-04 | Transcribed the Release 103 structural facts from SWIFT's PDF and added the 89-prefix, CIN and raw national-operation cases. |
 
 The Release 103 TXT digest awaits the maintainer's browser download.
