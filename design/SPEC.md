@@ -58,6 +58,12 @@ letter in the Brazilian bank identifier, a digit in Brazilian BBAN position 24, 
 of the Qatari account slice. Release 103 allows each. PHP accepts a digit in the Salvadoran bank
 identifier, where Release 103 requires letters.
 
+The [offset audit](differences.json) records the 11 differences found by comparing the
+registered bank and branch positions and the derived account slices with PHP parts across all 89
+prefixes. The ports follow the registered positions in every row. France has a blank branch field
+in Release 103 and therefore exposes no branch and an account slice beginning at BBAN position 6.
+The French RIB check uses the five branch digits at positions 6–10 as defined in ECBS TR201.
+
 ### 2.3 Independent Sources for Supplemental Country Metadata
 
 Metadata that the SWIFT registry file does not carry MUST come from independent public primary sources and be merged by the generator script, each field with its source recorded in the generated file's header:
@@ -70,6 +76,27 @@ Metadata that the SWIFT registry file does not carry MUST come from independent 
 | Central bank name and URL | Bank for International Settlements central bank directory (`https://www.bis.org/cbanks.htm`) |
 | SEPA membership | **EPC409-09 v8.0 (24 December 2025), List of SEPA Scheme Countries** (`https://www.europeanpaymentscouncil.eu/sites/default/files/kb/file/2025-12/EPC409-09%20EPC%20List%20of%20SEPA%20Scheme%20Countries%20v8.0.pdf`). It is authoritative for the port where it differs from the SWIFT registry's SEPA column (it includes `ME` and `MK`). |
 | EU / EFTA membership | Official European Union and EFTA member-state lists |
+
+### v0.1.0 registry fields
+
+The first release needs the 89 prefixes, their English display names, their BBAN patterns and IBAN
+lengths, the bank and branch ranges, the derived account ranges, and the national checksum ranges
+documented in the parts and national-check sections. Use the Release 103 country pages for the display
+names and the checked-in table for the structural fields. Derive BBAN length, IBAN notation, both
+pattern getters and the SWIFT registration flag from this structural data. For SEPA use EPC409-09
+v8.0. For the EU validation flag and getter use the official EU member list. The source release in the
+generator header identifies the dataset.
+
+| Decision | Country getter abilities (prefix `iban.country.`) |
+| --- | --- |
+| Implement and test in v0.1.0 | `list`, `name`, `bban_format_swift`, `bban_format_regex`, `bban_length`, `iban_format_swift`, `iban_format_regex`, `iban_length`, `bank_id_offsets`, `branch_id_offsets`, `national_checksum_offsets`, `swift_official`, `is_sepa`, `is_eu_member` |
+| Defer beyond v0.1.0 | `domestic_example`, `bban_example`, `iban_example`, `registry_edition`, `iana`, `iso3166`, `parent_registrar`, `currency_iso4217`, `central_bank_url`, `central_bank_name`, `membership` |
+
+The deferred rows stay `planned` in `parity.toml`, with a reason recording the release scope. The
+in-scope rows also stay `planned` until the implementation has tests for them. The generator and
+public getters for v0.1.0 require no official example values from SWIFT or PHP. Tests use synthetic
+BBANs and IBANs, including the 89-prefix validation fixtures. Supplemental sources for the deferred
+abilities are retained for future releases.
 
 ### 2.4 Supported Prefixes (Locked)
 
@@ -201,6 +228,12 @@ National check digit operations take a machine-format IBAN whose length equals t
 22. **`iban.national_checksum.find`** — `iban_find_nationalchecksum($iban)` / `IBAN::FindNationalChecksum()`: the expected national check digit string for countries with an explicit check digit slice; unsupported for `NL` (implicit) and `SK` (verify only).
 23. **`iban.national_checksum.set`** — `iban_set_nationalchecksum($iban)` / `IBAN::SetNationalChecksum()`: writes the national check digit(s) into the BBAN and **recalculates the IBAN check digits** so the result is a valid IBAN.
 
+The registered formats with both an alphanumeric account field and a PHP national check are
+`FR`, `MC`, `IT`, `SM` and `MK`. PHP maps each French or Monegasque account letter to one digit
+under the RIB mapping (fixtures `natcheck-fr-rib-letter*`, `natcheck-mc-rib-letter*` and their
+digit counterparts). Italy and San Marino use the odd and even CIN weights. North Macedonia uses
+a numeric national check as described below.
+
 The eight national check digit families (the 29 countries PHP implements), specified from the public standards:
 
 24. **`iban.national_checksum.be`** (core; priority for Belgian billing) — **Belgium (`BE`)**, ECBS TR201 V3.23 §23
@@ -226,6 +259,13 @@ The eight national check digit families (the 29 countries PHP implements), speci
       `0` with `A` at either parity leaves the all-zero CIN `L` unchanged.
 28. **`iban.national_checksum.mod97_10`** — **ISO/IEC 7064 MOD 97-10 over the whole BBAN**: Montenegro (`ME`, TR201 §107), Portugal (`PT`, §121), Serbia (`RS`, §128), Slovenia (`SI`, §134), also Macedonia (`MK`) and Timor-Leste (`TL`, not in TR201 V3.23)
     - The BBAN, read as a number, must have remainder 1 modulo 97. The two trailing check digits are `98 - (BBAN body × 100 mod 97)`, in the canonical range `"02"`..`"98"`.
+    - With a letter in the North Macedonian account positions, PHP's national finder returns the
+      empty string and its national verifier returns `false`. Its setter removes the two national digits
+      and recalculates the international pair on the resulting short string. This happens even with the
+      national pair that letter expansion (`A=10` through `Z=35`) would have produced. Both ports treat
+      the national check as unsupported for that valid BBAN structure, and the setter reports unsupported.
+      Full IBAN verification still uses the registered alphanumeric format and international MOD-97.
+      The `natcheck-mk-letter-*` and `verify-mk-registered-letter-*` fixtures show these results.
     - **Observed PHP defect (fixtures `natcheck-pt-mod97-q0-*`, `natcheck-pt-mod97-q1-*`):** when `(body × 100) mod 97` is 0 or 1, PHP's `find` returns the non-canonical keys `"01"` and `"00"` instead of `"98"` and `"97"`, its `verify` returns `false` for the canonical keys and `true` for the non-canonical ones, and its `set` writes the non-canonical key.
     - **Port behaviour:** produce and require the canonical key (`"98"`, `"97"`). Document the difference.
     - **Observed PHP gap (fixtures `natcheck-rs-bank908-skipped`, `natcheck-si-bank01-skipped`):** PHP returns `""` (no verdict) for every Serbian IBAN with bank code `908` and every Slovenian IBAN with bank code `01`. TR201 §128 publishes a bank `908` account (`908-0000000020501-70`, with the `RS` prefix `RS35908000000002050170`) that satisfies the rule, and §134 states that all Slovenian financial institutions apply it. **Port behaviour:** apply MOD 97-10 uniformly, without bank exemptions. Document the difference.
@@ -369,7 +409,7 @@ IBAN validation is used for Belgian billing. Unit tests and conformance tests MU
 - valid BE IBANs in electronic, grouped, dashed, lower-case and `IBAN`-tagged notation, and with non-breaking spaces;
 - a wrong IBAN check digit, non-canonical check digits (`00`, `01`, `99`), a wrong length (15 or 17 characters), a letter in the numeric BBAN;
 - the national check digits: a two-digit remainder, a single-digit remainder (`01`..`09`, two characters in `set`), remainder 0 (`97`), and an invalid value;
-- parts (`bank`, `account`, national check digits), SEPA (`true`), EU (`true`), currency (`EUR`), lengths (16 and 12).
+- parts (`bank`, `account`, national check digits), SEPA (`true`), EU (`true`), lengths (16 and 12).
 
 ---
 

@@ -1,0 +1,359 @@
+{
+  "basis": "One-based inclusive BBAN positions. null represents an absent part.",
+  "audit": "Compared all 89 Release 103 prefixes with v5.03b iban_get_parts. Each BBAN position was changed independently within its character class to identify the positions returned by each part.",
+  "differences": [
+    {
+      "country": "AL",
+      "port": {
+        "bank": [
+          1,
+          3
+        ],
+        "branch": [
+          4,
+          8
+        ],
+        "account": [
+          9,
+          24
+        ]
+      },
+      "php": {
+        "bank": [
+          1,
+          3
+        ],
+        "branch": [
+          4,
+          7
+        ],
+        "account": [
+          8,
+          24
+        ]
+      },
+      "source": "https://www.swift.com/sites/default/files/files/iban-registry_4.pdf#page=10",
+      "reason": "Release 103 includes BBAN position 8 in the branch identifier. The account slice therefore starts at 9.",
+      "fixture": "parts-release-103-al-php-offsets"
+    },
+    {
+      "country": "CZ",
+      "port": {
+        "bank": [
+          1,
+          4
+        ],
+        "branch": null,
+        "account": [
+          5,
+          20
+        ]
+      },
+      "php": {
+        "bank": [
+          1,
+          4
+        ],
+        "branch": [
+          5,
+          10
+        ],
+        "account": [
+          11,
+          20
+        ]
+      },
+      "source": "https://www.swift.com/sites/default/files/files/iban-registry_4.pdf#page=23",
+      "reason": "Release 103 lists the bank at positions 1–4 and leaves the branch undefined. The account slice includes the following prefix positions.",
+      "fixture": "parts-release-103-cz-php-offsets"
+    },
+    {
+      "country": "EG",
+      "port": {
+        "bank": [
+          1,
+          4
+        ],
+        "branch": [
+          5,
+          8
+        ],
+        "account": [
+          9,
+          25
+        ]
+      },
+      "php": {
+        "bank": [
+          1,
+          5
+        ],
+        "branch": [
+          6,
+          10
+        ],
+        "account": [
+          11,
+          25
+        ]
+      },
+      "source": "https://www.swift.com/sites/default/files/files/iban-registry_4.pdf#page=29",
+      "reason": "Release 103 assigns four digits each to the bank and branch identifiers. The account slice starts after the eighth digit.",
+      "fixture": "parts-release-103-eg-php-offsets"
+    },
+    {
+      "country": "FR",
+      "port": {
+        "bank": [
+          1,
+          5
+        ],
+        "branch": null,
+        "account": [
+          6,
+          23
+        ]
+      },
+      "php": {
+        "bank": [
+          1,
+          5
+        ],
+        "branch": [
+          6,
+          10
+        ],
+        "account": [
+          11,
+          23
+        ]
+      },
+      "source": "https://www.swift.com/sites/default/files/files/iban-registry_4.pdf#page=34",
+      "reason": "Release 103 leaves the branch identifier field blank on the France page. The port exposes no registered branch and the account slice starts after the bank. The RIB check still uses the separate five branch digits defined by ECBS TR201.",
+      "fixture": "parts-release-103-fr-php-offsets"
+    },
+    {
+      "country": "IS",
+      "port": {
+        "bank": [
+          1,
+          2
+        ],
+        "branch": [
+          3,
+          4
+        ],
+        "account": [
+          5,
+          22
+        ]
+      },
+      "php": {
+        "bank": [
+          1,
+          4
+        ],
+        "branch": [
+          7,
+          12
+        ],
+        "account": [
+          13,
+          22
+        ]
+      },
+      "source": "https://www.swift.com/sites/default/files/files/iban-registry_4.pdf#page=47",
+      "reason": "Release 103 assigns the first two positions to the bank and the next two to the branch. The account slice starts at 5.",
+      "fixture": "parts-release-103-is-php-offsets"
+    },
+    {
+      "country": "PT",
+      "port": {
+        "bank": [
+          1,
+          4
+        ],
+        "branch": null,
+        "account": [
+          5,
+          21
+        ]
+      },
+      "php": {
+        "bank": [
+          1,
+          4
+        ],
+        "branch": [
+          5,
+          8
+        ],
+        "account": [
+          9,
+          21
+        ]
+      },
+      "source": "https://www.swift.com/sites/default/files/files/iban-registry_4.pdf#page=74",
+      "reason": "Release 103 leaves the branch identifier field blank. The account slice starts after the four-digit bank identifier.",
+      "fixture": "parts-release-103-pt-php-offsets"
+    },
+    {
+      "country": "QA",
+      "port": {
+        "bank": [
+          1,
+          4
+        ],
+        "branch": null,
+        "account": [
+          5,
+          25
+        ]
+      },
+      "php": {
+        "bank": [
+          1,
+          4
+        ],
+        "branch": [
+          5,
+          8
+        ],
+        "account": [
+          9,
+          25
+        ]
+      },
+      "source": "https://www.swift.com/sites/default/files/files/iban-registry_4.pdf#page=75",
+      "reason": "Release 103 lists a four-letter bank identifier and leaves the branch undefined. The account slice starts at 5.",
+      "fixture": "parts-release-103-qa-php-offsets"
+    },
+    {
+      "country": "SC",
+      "port": {
+        "bank": [
+          1,
+          6
+        ],
+        "branch": [
+          7,
+          8
+        ],
+        "account": [
+          9,
+          27
+        ]
+      },
+      "php": {
+        "bank": [
+          1,
+          4
+        ],
+        "branch": [
+          5,
+          8
+        ],
+        "account": [
+          9,
+          27
+        ]
+      },
+      "source": "https://www.swift.com/sites/default/files/files/iban-registry_4.pdf#page=80",
+      "reason": "Release 103 includes six positions in the bank identifier and two in the branch. The account slice starts at the same position in both implementations.",
+      "fixture": "parts-release-103-sc-php-offsets"
+    },
+    {
+      "country": "SI",
+      "port": {
+        "bank": [
+          1,
+          5
+        ],
+        "branch": null,
+        "account": [
+          6,
+          15
+        ]
+      },
+      "php": {
+        "bank": [
+          1,
+          2
+        ],
+        "branch": [
+          3,
+          5
+        ],
+        "account": [
+          6,
+          15
+        ]
+      },
+      "source": "https://www.swift.com/sites/default/files/files/iban-registry_4.pdf#page=83",
+      "reason": "Release 103 registers the first five positions as a single bank identifier without a separate branch. The account slice starts at the same position in both implementations.",
+      "fixture": "parts-release-103-si-php-offsets"
+    },
+    {
+      "country": "SK",
+      "port": {
+        "bank": [
+          1,
+          4
+        ],
+        "branch": null,
+        "account": [
+          5,
+          20
+        ]
+      },
+      "php": {
+        "bank": [
+          1,
+          4
+        ],
+        "branch": [
+          5,
+          10
+        ],
+        "account": [
+          11,
+          20
+        ]
+      },
+      "source": "https://www.swift.com/sites/default/files/files/iban-registry_4.pdf#page=84",
+      "reason": "Release 103 lists the bank at positions 1–4 and leaves the branch undefined. The account slice includes the six-digit account prefix.",
+      "fixture": "parts-release-103-sk-php-offsets"
+    },
+    {
+      "country": "TL",
+      "port": {
+        "bank": [
+          1,
+          3
+        ],
+        "branch": null,
+        "account": [
+          4,
+          19
+        ]
+      },
+      "php": {
+        "bank": [
+          1,
+          4
+        ],
+        "branch": [
+          5,
+          7
+        ],
+        "account": [
+          8,
+          19
+        ]
+      },
+      "source": "https://www.swift.com/sites/default/files/files/iban-registry_4.pdf#page=89",
+      "reason": "Release 103 registers the first three positions as the bank and leaves the branch undefined. The account slice starts at 4.",
+      "fixture": "parts-release-103-tl-php-offsets"
+    }
+  ]
+}

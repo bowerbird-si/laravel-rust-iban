@@ -241,11 +241,13 @@ core = true
 id = "iban.country.domestic_example"
 upstream = "iban_country_get_domestic_example($code) / IBANCountry::DomesticExample()"
 status = "planned"
+reason = "Deferred beyond v0.1.0. A domestic-format example is optional metadata and requires its own independently sourced format."
 
 [[ability]]
 id = "iban.country.bban_example"
 upstream = "iban_country_get_bban_example($code) / IBANCountry::BBANExample()"
 status = "planned"
+reason = "Deferred beyond v0.1.0. Synthetic BBANs are test data. A published example getter is outside the first release."
 
 [[ability]]
 id = "iban.country.bban_format_swift"
@@ -267,6 +269,7 @@ core = true
 id = "iban.country.iban_example"
 upstream = "iban_country_get_iban_example($code) / IBANCountry::IBANExample()"
 status = "planned"
+reason = "Deferred beyond v0.1.0. Synthetic IBANs are test data. A published example getter is outside the first release."
 
 [[ability]]
 id = "iban.country.iban_format_swift"
@@ -303,6 +306,7 @@ status = "planned"
 id = "iban.country.registry_edition"
 upstream = "iban_country_get_registry_edition($code) / IBANCountry::RegistryEdition()"
 status = "planned"
+reason = "Deferred beyond v0.1.0. The package records the source release, but per-country effective dates are outside the first release."
 
 [[ability]]
 id = "iban.country.swift_official"
@@ -319,36 +323,43 @@ core = true
 id = "iban.country.iana"
 upstream = "iban_country_get_iana($code) / IBANCountry::IANA()"
 status = "planned"
+reason = "Deferred beyond v0.1.0. Country-code domains are outside the first release."
 
 [[ability]]
 id = "iban.country.iso3166"
 upstream = "iban_country_get_iso3166($code) / IBANCountry::ISO3166()"
 status = "planned"
+reason = "Deferred beyond v0.1.0. The keys are registered IBAN prefixes. A separate ISO 3166-1 accessor is outside the first release."
 
 [[ability]]
 id = "iban.country.parent_registrar"
 upstream = "iban_country_get_parent_registrar($code) / IBANCountry::ParentRegistrar()"
 status = "planned"
+reason = "Deferred beyond v0.1.0. The registry already defines the supported prefixes. Registrar metadata is outside the first release."
 
 [[ability]]
 id = "iban.country.currency_iso4217"
 upstream = "iban_country_get_currency_iso4217($code) / IBANCountry::CurrencyISO4217()"
 status = "planned"
+reason = "Deferred beyond v0.1.0. Currency metadata is outside the first release."
 
 [[ability]]
 id = "iban.country.central_bank_url"
 upstream = "iban_country_get_central_bank_url($code) / IBANCountry::CentralBankURL()"
 status = "planned"
+reason = "Deferred beyond v0.1.0. Central bank URLs are outside the first release."
 
 [[ability]]
 id = "iban.country.central_bank_name"
 upstream = "iban_country_get_central_bank_name($code) / IBANCountry::CentralBankName()"
 status = "planned"
+reason = "Deferred beyond v0.1.0. Central bank names are outside the first release."
 
 [[ability]]
 id = "iban.country.membership"
 upstream = "iban_country_get_membership($code) / IBANCountry::Membership()"
 status = "planned"
+reason = "Deferred beyond v0.1.0. The EU validation flag is in scope. The broader EU/EFTA/other classification is outside the first release."
 
 [[ability]]
 id = "iban.country.is_eu_member"

@@ -132,6 +132,72 @@
       "ability": "iban.parts.national_checksum",
       "op": "iban_get_nationalchecksum_part",
       "input": { "iban": "DE89370400440532013000" }
+    },
+    {
+      "id": "parts-release-103-al-php-offsets",
+      "ability": "iban.parts.all",
+      "op": "iban_get_parts",
+      "input": { "iban": "AL13729405183672940518367294" }
+    },
+    {
+      "id": "parts-release-103-cz-php-offsets",
+      "ability": "iban.parts.all",
+      "op": "iban_get_parts",
+      "input": { "iban": "CZ2572940518367294051836" }
+    },
+    {
+      "id": "parts-release-103-eg-php-offsets",
+      "ability": "iban.parts.all",
+      "op": "iban_get_parts",
+      "input": { "iban": "EG227294051836729405183672940" }
+    },
+    {
+      "id": "parts-release-103-fr-php-offsets",
+      "ability": "iban.parts.all",
+      "op": "iban_get_parts",
+      "input": { "iban": "FR1672940518367294051836729" }
+    },
+    {
+      "id": "parts-release-103-is-php-offsets",
+      "ability": "iban.parts.all",
+      "op": "iban_get_parts",
+      "input": { "iban": "IS747294051836729405183672" }
+    },
+    {
+      "id": "parts-release-103-pt-php-offsets",
+      "ability": "iban.parts.all",
+      "op": "iban_get_parts",
+      "input": { "iban": "PT27729405183672940518367" }
+    },
+    {
+      "id": "parts-release-103-qa-php-offsets",
+      "ability": "iban.parts.all",
+      "op": "iban_get_parts",
+      "input": { "iban": "QA41MZQW051836729405183672940" }
+    },
+    {
+      "id": "parts-release-103-sc-php-offsets",
+      "ability": "iban.parts.all",
+      "op": "iban_get_parts",
+      "input": { "iban": "SC76MZQW05183672940518367294RTY" }
+    },
+    {
+      "id": "parts-release-103-si-php-offsets",
+      "ability": "iban.parts.all",
+      "op": "iban_get_parts",
+      "input": { "iban": "SI55729405183672940" }
+    },
+    {
+      "id": "parts-release-103-sk-php-offsets",
+      "ability": "iban.parts.all",
+      "op": "iban_get_parts",
+      "input": { "iban": "SK2372940518367294051836" }
+    },
+    {
+      "id": "parts-release-103-tl-php-offsets",
+      "ability": "iban.parts.all",
+      "op": "iban_get_parts",
+      "input": { "iban": "TL377294051836729405183" }
     }
   ]
 }
