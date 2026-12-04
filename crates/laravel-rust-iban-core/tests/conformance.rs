@@ -215,18 +215,8 @@ fn national_checksum_fixtures() {
         "../../../conformance/fixtures/national_checksum.json"
     )) {
         let iban = case["input"]["iban"].as_str().unwrap_or_default();
-        let actual = match case["op"].as_str() {
-            Some("iban_verify_nationalchecksum") => match verify_national_checksum(iban) {
-                Ok(NationalCheck::Valid) => json!(true),
-                Ok(NationalCheck::Invalid) => json!(false),
-                Ok(NationalCheck::Unsupported) | Err(Error::UnknownCountry) => json!(""),
-                result => panic!("{}: {result:?}", case["id"]),
-            },
-            Some("iban_find_nationalchecksum") => json!(find_national_checksum(iban).unwrap_or_default()),
-            Some("iban_set_nationalchecksum") => json!(set_national_checksum(iban).unwrap_or_default()),
-            op => panic!("unknown operation: {op:?}"),
-        };
-        let expected = match case["id"].as_str().unwrap_or_default() {
+        let id = case["id"].as_str().expect("national fixture id");
+        let expected = match id {
             "natcheck-be-rem0-verify-php-defect"
             | "natcheck-pt-mod97-q0-canonical-98-verify"
             | "natcheck-pt-mod97-q1-canonical-97-verify"
@@ -257,7 +247,35 @@ fn national_checksum_fixtures() {
             }
             _ => case["expected"].clone(),
         };
-        assert_eq!(actual, expected, "{}", case["id"]);
+        match case["op"].as_str() {
+            Some("iban_verify_nationalchecksum") => {
+                let expected = match id {
+                    "natcheck-bj-uemoa-rib-verify"
+                    | "natcheck-ga-cemac-rib-verify"
+                    | "natcheck-gf-territory-unwired-in-php" => Err(Error::UnknownCountry),
+                    _ if expected == true => Ok(NationalCheck::Valid),
+                    _ if expected == false => Ok(NationalCheck::Invalid),
+                    _ if expected == "" => Ok(NationalCheck::Unsupported),
+                    _ => panic!("{id}: unexpected national verdict {expected}"),
+                };
+                assert_eq!(verify_national_checksum(iban), expected, "{id}");
+            }
+            Some("iban_find_nationalchecksum" | "iban_set_nationalchecksum") => {
+                let actual = if case["op"] == "iban_find_nationalchecksum" {
+                    find_national_checksum(iban)
+                } else {
+                    set_national_checksum(iban)
+                };
+                let expected = expected.as_str().expect("expected national digits or IBAN");
+                let expected = match id {
+                    "natcheck-find-wrong-length-be" => Err(Error::InvalidLength),
+                    _ if expected.is_empty() => Err(Error::UnsupportedNationalCheck),
+                    _ => Ok(expected),
+                };
+                assert_eq!(actual.as_deref(), expected.as_deref(), "{id}");
+            }
+            op => panic!("unknown operation: {op:?}"),
+        }
     }
 }
 
@@ -567,4 +585,34 @@ fn legacy_norwegian_account_can_pass_international_checks_only() {
         Err(Error::UnsupportedNationalCheck)
     );
     assert_eq!(set_national_checksum(&text), Err(Error::UnsupportedNationalCheck));
+}
+
+#[test]
+fn release_103_country_patterns() {
+    let mut matched = 0;
+    for case in cases(include_str!("../../../conformance/fixtures/verify.json")) {
+        let id = case["id"].as_str().expect("verify fixture id");
+        let (expected, structure) = match id {
+            "verify-release-103-br-alphanumeric-bank" | "verify-release-103-br-numeric-account-type" => {
+                (true, "8!c5!n10!n1!c1!c")
+            }
+            "verify-release-103-qa-alphanumeric-account" => (true, "4!a21!c"),
+            "verify-release-103-sv-wrong-class" => (false, "4!a20!n"),
+            _ => continue,
+        };
+        let iban = case["input"]["iban"].as_str().expect("electronic IBAN");
+        let prefix = &iban[..2];
+        let row = country(prefix).expect("registered prefix");
+        assert_eq!(row.bban_structure(), structure, "{id}");
+        assert_eq!(row.iban_structure(), format!("{prefix}2!n{structure}"), "{id}");
+        assert_eq!(
+            matches_pattern(Some(row.bban_pattern()), &iban[4..]),
+            expected,
+            "{id}"
+        );
+        assert_eq!(matches_pattern(Some(row.iban_pattern()), iban), expected, "{id}");
+        assert_ne!(json!(expected), case["expected"], "{id}");
+        matched += 1;
+    }
+    assert_eq!(matched, 4);
 }

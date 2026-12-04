@@ -48,7 +48,7 @@ fn main() {
 | `bank_id_range()`, `branch_id_range()`, `national_check_digits_range()` | Zero-based inclusive positions in the BBAN, or `None` |
 | `is_sepa()` | Whether the country takes part in the SEPA schemes |
 | `is_eu_member()` | Whether the country is an EU member state |
-| `swift_official()` | Whether SWIFT registers the format; `true` for every supported country |
+| `swift_official()` | `true` for every supported country |
 
 The SWIFT notation uses `n` for digits, `a` for uppercase letters, `c` for uppercase letters and digits,
 and `e` for a space. Each field has a fixed length such as `3!n`. The parser checks each BBAN byte

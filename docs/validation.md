@@ -23,7 +23,7 @@ fn rules() -> Rules {
 ```
 
 `IbanRule::new()` accepts any supported country and normalises the value the way `Iban::parse` does.
-Each builder method adds a condition; they combine:
+The value must satisfy every condition set by the builder.
 
 | Method | The value must… |
 | --- | --- |
@@ -31,16 +31,16 @@ Each builder method adds a condition; they combine:
 | `countries(["BE", "NL"])` | Have one of these prefixes, in any case |
 | `sepa_only()` | Belong to a SEPA country |
 | `eu_only()` | Belong to an EU member state |
-| `national_check_digits()` | Pass the [national check](national-check-digits.md); `Invalid` and `Unsupported` both fail |
+| `national_check_digits()` | Pass the [national check](national-check-digits.md). `Invalid` and `Unsupported` both fail. |
 | `message("…")` | (Replaces the failure message) |
 
-The default message is `The :attribute must be a valid IBAN.`; Laravel fills in `:attribute`. It is
+Laravel fills in `:attribute` in the default message, `The :attribute must be a valid IBAN.` It is
 also available as the constant `DEFAULT_MESSAGE`.
 
 Laravel skips this rule for missing and blank values, including blank strings longer than 1024
-bytes. Add `required` for mandatory fields. If you store the original input, also apply Laravel's
-maximum-length rule. Nonblank strings must pass the parser's 1024-byte cap. Non-string values other
-than null fail with the rule's message.
+bytes. Add `required` for mandatory fields. If you store the original input and need a byte limit,
+check `str::len()` before storing it, including for blank strings. Nonblank strings must pass the
+parser's 1024-byte cap. Non-string values other than null fail with the rule's message.
 
 `national_check_digits()` rejects every country without a national check. Combine it with
 `countries` to accept only accounts you can check, for example Belgian accounts for direct debits:
@@ -56,7 +56,7 @@ fn main() {
 }
 ```
 
-The rule checks the value; it does not change it. To store the electronic form, parse the validated
+To store the electronic form, parse the validated
 value with `Iban::parse` in your handler.
 
 ## Template filters

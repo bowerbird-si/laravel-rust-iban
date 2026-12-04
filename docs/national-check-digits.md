@@ -1,6 +1,6 @@
 # National check digits
 
-Many countries put their own check digits inside the BBAN; this page shows how to verify, compute and fix them.
+Many countries put their own check digits inside the BBAN. Rust helpers verify, compute and repair them.
 
 `Iban::parse` and `verify` check only the international check digits. A valid IBAN can still contain
 an account number that fails its national check, so check it separately when it matters, for example
@@ -30,7 +30,7 @@ fn main() -> Result<(), laravel_rust_iban::Error> {
 ```
 
 `verify_national_checksum` still needs a registered country, the country's length and its BBAN
-structure; otherwise it returns the same `Error` as parsing.
+structure. An invalid structure returns the same `Error` as parsing.
 
 ## Compute and fix
 
@@ -50,8 +50,9 @@ fn main() -> Result<(), laravel_rust_iban::Error> {
 }
 ```
 
-Both return `Error::UnsupportedNationalCheck` for a country without a national check, and for the
-Netherlands and Slovakia (see below).
+Both return `Error::UnsupportedNationalCheck` for a registered country without a national algorithm
+and for Slovakia. The Dutch finder returns that error because the 11-test has no explicit digit.
+The Dutch setter recalculates the international pair when the account passes the 11-test.
 
 ## Countries
 
@@ -59,16 +60,16 @@ The algorithms follow the ECBS *Register of European Account Numbers* (TR201 V3.
 
 | Countries | Algorithm | Find and set |
 | --- | --- | --- |
-| Belgium (`BE`) | The last two digits are the first ten modulo 97; a remainder of 0 gives `97` | Yes |
+| Belgium (`BE`) | The last two digits are the first ten modulo 97. A remainder of 0 gives `97` | Yes |
 | Spain (`ES`) | Two Modulus 11 digits: one over bank and branch, one over the account number | Yes |
 | France (`FR`), Monaco (`MC`) | The RIB key: the whole BBAN, letters converted, is divisible by 97 | Yes |
-| Montenegro (`ME`), North Macedonia (`MK`), Portugal (`PT`), Serbia (`RS`), Slovenia (`SI`), Timor-Leste (`TL`) | ISO/IEC 7064 MOD 97-10 over the BBAN; the key is `02` to `98` | Yes |
-| Norway (`NO`) | Modulus 11 with weights 5, 4, 3, 2, 7, 6, 5, 4, 3, 2; an account whose check digit would be 10 is invalid | Yes |
+| Montenegro (`ME`), North Macedonia (`MK`), Portugal (`PT`), Serbia (`RS`), Slovenia (`SI`), Timor-Leste (`TL`) | ISO/IEC 7064 MOD 97-10 over the BBAN. The key is `02` to `98` | Yes |
+| Norway (`NO`) | Modulus 11 with weights 5, 4, 3, 2, 7, 6, 5, 4, 3, 2. An account whose check digit would be 10 is invalid | Yes |
 | Italy (`IT`), San Marino (`SM`) | The CIN letter at the start of the BBAN, from the odd and even position tables | Yes |
-| Netherlands (`NL`) | The 11-test over the ten-digit account number; accounts that start with `000` are `Unsupported` | `set` only, when the account passes |
+| Netherlands (`NL`) | The 11-test over the ten-digit account number. Accounts that start with `000` are `Unsupported` | `set` only, when the account passes |
 | Slovakia (`SK`) | Modulus 11 over both the six-digit prefix and the ten-digit account number | No, verify only |
 
-Every other country returns `NationalCheck::Unsupported`.
+Every other registered country returns `NationalCheck::Unsupported`. The RIB check applies to France and Monaco.
 
 North Macedonia permits letters in the registered BBAN. Such IBANs can pass international validation
 and return `NationalCheck::Unsupported` for the numeric national check.
@@ -97,7 +98,7 @@ fn main() -> Result<(), laravel_rust_iban::Error> {
 ## Where this differs from PHP
 
 `globalcitizen/php-iban` gets several of these cases wrong. This package follows the published
-algorithms instead; the [README](https://github.com/bowerbird-si/laravel-rust-iban#differences-from-php)
+algorithms instead. The [README](https://github.com/bowerbird-si/laravel-rust-iban#differences-from-php)
 lists each difference.
 
 Norwegian BBANs with zeros in positions five and six use a legacy national calculation.

@@ -147,10 +147,11 @@ Every ability below corresponds one-to-one with a `[[ability]]` row in `parity.t
      `II`. With a blank or colon after the tag, the input fails the machine-format check first.
    - **Observed PHP behaviour (fixture `verify-strict-fr-lowercase-bban-php-quirk`):** PHP returns `true` for `FR1420041010050500013m02606`. ISO 13616-1:2020 §5 permits lower-case letters in BBAN `c` positions, so this is not a standards violation; ECBS SIG203 V3.2 §5.1 restricts the electronic IBAN to upper-case letters.
    - **Port behaviour:** strict mode requires the ECBS electronic format — upper-case `A-Z` and digits only — and rejects every lower-case letter. This is a deliberate divergence from PHP, documented in `parity.toml` and "Differences from PHP". Lenient mode upper-cases the input, so users who paste lower-case IBANs lose nothing.
-   - **Input length limit:** count bytes before trimming or scanning, including in the validation
-     rule. Fallible operations return `InputTooLong`, predicates return `false`, and the suggestion
-     helper returns an empty list. PHP accepts the oversized padded input in fixture
-     `verify-be-padded-over-1024-bytes`.
+   - **Input length limit:** the parser counts bytes before trimming or scanning. Fallible
+     operations return `InputTooLong`, predicates return `false`, and suggestions return an
+     empty list. Laravel skips optional blank values before calling the rule, so those values
+     do not reach the parser. Nonblank strings processed by the rule are subject to the cap.
+     PHP accepts the oversized padded input in fixture `verify-be-padded-over-1024-bytes`.
 
 ### 3.2 Formatting
 

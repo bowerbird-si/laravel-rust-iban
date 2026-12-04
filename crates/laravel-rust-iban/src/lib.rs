@@ -23,8 +23,9 @@ pub const DEFAULT_MESSAGE: &str = "The :attribute must be a valid IBAN.";
 /// A Laravel validation rule for IBAN strings. PHP: `verify_iban()`.
 ///
 /// The options are cumulative. Laravel treats blank values as absent and skips
-/// this rule for them. Add `required` for mandatory fields and a Laravel maximum
-/// length rule if storing the submitted text. The parser caps raw input at 1024 bytes.
+/// this rule for them. Add `required` for mandatory fields. To limit stored raw input,
+/// check its byte length with `str::len` before storing it, including for blank strings.
+/// The parser caps raw input at 1024 bytes.
 ///
 /// ```
 /// use laravel_rust_iban::IbanRule;

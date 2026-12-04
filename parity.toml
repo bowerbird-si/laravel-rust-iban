@@ -412,8 +412,10 @@ reason = "Deferred beyond v0.1.0. Synthetic BBANs are test data. A published exa
 [[ability]]
 id = "iban.country.bban_format_swift"
 upstream = "iban_country_get_bban_format_swift($code) / IBANCountry::BBANFormatSWIFT()"
-status = "covered"
+status = "diverged"
+reason = "Uses Release 103 descriptors, including character-class differences for Brazil, Qatar and El Salvador."
 tests = [
+    "crates/laravel-rust-iban-core/tests/conformance.rs::release_103_country_patterns",
     "crates/laravel-rust-iban-core/tests/conformance.rs::country_fixtures",
     "conformance/fixtures/country.json#country-bban-format-swift-be",
 ]
@@ -421,8 +423,10 @@ tests = [
 [[ability]]
 id = "iban.country.bban_format_regex"
 upstream = "iban_country_get_bban_format_regex($code) / IBANCountry::BBANFormatRegex()"
-status = "covered"
+status = "diverged"
+reason = "Uses Release 103 descriptors, including character-class differences for Brazil, Qatar and El Salvador."
 tests = [
+    "crates/laravel-rust-iban-core/tests/conformance.rs::release_103_country_patterns",
     "crates/laravel-rust-iban-core/tests/conformance.rs::country_fixtures",
     "conformance/fixtures/country.json#country-bban-format-regex-be",
 ]
@@ -447,8 +451,10 @@ reason = "Deferred beyond v0.1.0. Synthetic IBANs are test data. A published exa
 [[ability]]
 id = "iban.country.iban_format_swift"
 upstream = "iban_country_get_iban_format_swift($code) / IBANCountry::IBANFormatSWIFT()"
-status = "covered"
+status = "diverged"
+reason = "Uses Release 103 descriptors, including character-class differences for Brazil, Qatar and El Salvador."
 tests = [
+    "crates/laravel-rust-iban-core/tests/conformance.rs::release_103_country_patterns",
     "crates/laravel-rust-iban-core/tests/conformance.rs::country_fixtures",
     "conformance/fixtures/country.json#country-iban-format-swift-be",
 ]
@@ -456,8 +462,10 @@ tests = [
 [[ability]]
 id = "iban.country.iban_format_regex"
 upstream = "iban_country_get_iban_format_regex($code) / IBANCountry::IBANFormatRegex()"
-status = "covered"
+status = "diverged"
+reason = "Uses Release 103 descriptors, including character-class differences for Brazil, Qatar and El Salvador."
 tests = [
+    "crates/laravel-rust-iban-core/tests/conformance.rs::release_103_country_patterns",
     "crates/laravel-rust-iban-core/tests/conformance.rs::country_fixtures",
     "conformance/fixtures/country.json#country-iban-format-regex-be",
 ]

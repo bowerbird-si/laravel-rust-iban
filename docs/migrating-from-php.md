@@ -35,7 +35,7 @@ become the `Iban` and `Country` types. Some return types change:
 | `iban_verify_nationalchecksum($iban)` | `verify_national_checksum(iban)`, or `iban.national_check()` |
 | `iban_find_nationalchecksum($iban)` | `find_national_checksum(iban)` |
 | `iban_set_nationalchecksum($iban)` | `set_national_checksum(iban)`, or `iban.with_national_check_digits()` |
-| The GMP setting | Not needed: one arithmetic path handles numbers of any length |
+| The GMP setting | One arithmetic path handles up to 1024 ASCII digits |
 
 ## Parts
 
@@ -60,7 +60,7 @@ functions below. Get a `Country` with `country(code)` or `iban.country()`.
 
 | PHP | Rust |
 | --- | --- |
-| `iban_countries()` | `countries()`, a slice of `Country`; call `.code()` on each |
+| `iban_countries()` | `countries()`, a slice of `Country`. Call `.code()` on each. |
 | `iban_country_get_country_name($code)` | `name()` |
 | `iban_country_get_domestic_example($code)` | Deferred beyond v0.1.0 |
 | `iban_country_get_bban_example($code)` | Deferred beyond v0.1.0 |
@@ -88,10 +88,9 @@ functions below. Get a `Country` with `country(code)` or `iban.country()`.
 
 ## The IBAN class
 
-`new IBAN($iban)` becomes `Iban::parse(iban)`. The PHP object holds any string and validates on
-request; an `Iban` exists only once the value is valid, so its methods never fail and take no IBAN
-argument. In PHP, `Verify($other)` checks `$other` while `Country($other)` ignores its argument; in
-Rust, call the free function for another value.
+`new IBAN($iban)` becomes `Iban::parse(iban)`, which validates the input when it constructs
+the value. Instance methods operate on the parsed IBAN. `with_national_check_digits()` returns a
+`Result` because national repair can fail. To check a different value, call `verify(other)`.
 
 ## Laravel
 

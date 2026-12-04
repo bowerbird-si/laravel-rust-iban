@@ -30,7 +30,7 @@ fn main() -> Result<(), Error> {
 }
 ```
 
-`to_machine_format` only normalises; it does not validate. Parse the result to know it is an IBAN.
+`to_machine_format` normalises the text. Use `Iban::parse` to validate it.
 
 ## Formats
 
@@ -45,7 +45,7 @@ The masked form keeps the country code and the last four characters and replaces
 Prefer the methods on a parsed `Iban`: they always produce a correct result. The free functions work on
 raw strings for code that moves from PHP:
 
-- `to_human_format` removes ASCII spaces and groups what is left. Give it electronic text; other
+- `to_human_format` removes ASCII spaces and groups what is left. Give it electronic text. Other
   characters, such as dashes, are kept as they are.
 - `to_obfuscated_format` normalises its input first and returns `Error::InvalidLength` when fewer than
   six characters remain.
@@ -63,7 +63,7 @@ fn main() -> Result<(), laravel_rust_iban::Error> {
 ## Parts
 
 A parsed `Iban` gives each part as a borrowed `&str`. The bank, branch and national check digit
-positions come from the country's registry entry; a part the country does not have is `None`.
+positions come from the country's registry entry. Missing parts return `None`.
 
 ```rust
 use laravel_rust_iban::Iban;
@@ -104,7 +104,7 @@ fn main() -> Result<(), laravel_rust_iban::Error> {
 ## International check digits
 
 These helpers implement ISO 13616 check digits with ISO/IEC 7064 MOD 97-10. They check the header and
-the arithmetic only, not the country, length or BBAN structure; use `verify` for that.
+the arithmetic. Use `verify` to check the country, length and BBAN structure.
 
 | Function | Returns |
 | --- | --- |
@@ -154,4 +154,4 @@ fn main() {
 It first replaces one character at a time (only letters in the country code, only digits in the check
 digits), then replaces every occurrence of a repeated character at once. The list has no duplicates
 and is empty when nothing matches or the input is shorter than 5 or longer than 34 characters. Show
-the suggestions to the user to choose from; don't apply one automatically.
+the suggestions so the user can choose the intended account.
