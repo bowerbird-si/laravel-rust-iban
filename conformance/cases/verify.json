@@ -293,6 +293,1637 @@
       "ability": "iban.verify.machine_format_only",
       "op": "verify_iban",
       "input": {"iban": "IBAN:BE46000123456700", "machine_format_only": true}
+    },
+    {
+      "id": "verify-release-103-ad-valid",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "AD1272940518367294051836", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-ad-wrong-length",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "AD387294051836729405183", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-ad-wrong-class",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "AD90A2940518367294051836", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-ae-valid",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "AE357294051836729405183", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-ae-wrong-length",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "AE78729405183672940518", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-ae-wrong-class",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "AE04A294051836729405183", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-al-valid",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "AL13729405183672940518367294", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-al-wrong-length",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "AL7972940518367294051836729", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-al-wrong-class",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "AL36A29405183672940518367294", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-at-valid",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "AT887294051836729405", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-at-wrong-length",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "AT87729405183672940", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-at-wrong-class",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "AT32A294051836729405", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-az-valid",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "AZ11MZQW05183672940518367294", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-az-wrong-length",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "AZ41MZQW0518367294051836729", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-az-wrong-class",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "AZ537ZQW05183672940518367294", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-ba-valid",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "BA397294051836729405", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-ba-wrong-length",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "BA38729405183672940", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-ba-wrong-class",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "BA80A294051836729405", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-be-valid",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "BE39729405183672", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-be-wrong-length",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "BE8772940518367", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-be-wrong-class",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "BE22A29405183672", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-bg-valid",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "BG07MZQW05183672940518", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-bg-wrong-length",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "BG17MZQW0518367294051", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-bg-wrong-class",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "BG847ZQW05183672940518", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-bh-valid",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "BH04MZQW05183672940518", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-bh-wrong-length",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "BH14MZQW0518367294051", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-bh-wrong-class",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "BH817ZQW05183672940518", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-bi-valid",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "BI7972940518367294051836729", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-bi-wrong-length",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "BI707294051836729405183672", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-bi-wrong-class",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "BI91A2940518367294051836729", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-br-valid",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "BR7672940518367294051836729CA", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-br-wrong-length",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "BR9372940518367294051836729C", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-br-wrong-class",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "BR4872940518A67294051836729CA", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-br-alphanumeric-bank",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "BR3172940A18367294051836729CA", "machine_format_only": true },
+      "notes": "PHP rejects the letter in the bank identifier. Release 103 allows it."
+    },
+    {
+      "id": "verify-release-103-br-numeric-account-type",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "BR94729405183672940518367297A", "machine_format_only": true },
+      "notes": "PHP rejects a digit in BBAN position 24. Release 103 allows it."
+    },
+    {
+      "id": "verify-release-103-by-valid",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "BY62729405183672940518367294", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-by-wrong-length",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "BY3172940518367294051836729", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-by-wrong-class",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "BY657294A5183672940518367294", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-ch-valid",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "CH3072940518367294051", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-ch-wrong-length",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "CH097294051836729405", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-ch-wrong-class",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "CH52A2940518367294051", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-cr-valid",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "CR21729405183672940518", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-cr-wrong-length",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "CR9772940518367294051", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-cr-wrong-class",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "CR47A29405183672940518", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-cy-valid",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "CY53729405183672940518367294", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-cy-wrong-length",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "CY2272940518367294051836729", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-cy-wrong-class",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "CY76A29405183672940518367294", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-cz-valid",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "CZ2572940518367294051836", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-cz-wrong-length",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "CZ517294051836729405183", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-cz-wrong-class",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "CZ06A2940518367294051836", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-de-valid",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "DE51729405183672940518", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-de-wrong-length",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "DE3072940518367294051", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-de-wrong-class",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "DE77A29405183672940518", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-dj-valid",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "DJ5872940518367294051836729", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-dj-wrong-length",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "DJ497294051836729405183672", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-dj-wrong-class",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "DJ70A2940518367294051836729", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-dk-valid",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "DK5472940518367294", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-dk-wrong-length",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "DK137294051836729", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-dk-wrong-class",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "DK03A2940518367294", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-do-valid",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "DO74729405183672940518367294", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-do-wrong-length",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "DO4372940518367294051836729", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-do-wrong-class",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "DO777294A5183672940518367294", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-ee-valid",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "EE977294051836729405", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-ee-wrong-length",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "EE96729405183672940", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-ee-wrong-class",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "EE41A294051836729405", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-eg-valid",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "EG227294051836729405183672940", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-eg-wrong-length",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "EG89729405183672940518367294", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-eg-wrong-class",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "EG58A294051836729405183672940", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-es-valid",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "ES2872940518367294051836", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-es-wrong-length",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "ES547294051836729405183", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-es-wrong-class",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "ES09A2940518367294051836", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-fi-valid",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "FI4272940518367294", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-fi-wrong-length",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "FI987294051836729", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-fi-wrong-class",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "FI88A2940518367294", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-fk-valid",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "FK74MZ940518367294", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-fk-wrong-length",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "FK57MZ94051836729", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-fk-wrong-class",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "FK057Z940518367294", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-fo-valid",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "FO2472940518367294", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-fo-wrong-length",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "FO807294051836729", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-fo-wrong-class",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "FO70A2940518367294", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-fr-valid",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "FR1672940518367294051836729", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-fr-wrong-length",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "FR077294051836729405183672", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-fr-wrong-class",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "FR28A2940518367294051836729", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-gb-valid",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "GB74MZQW05183672940518", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-gb-wrong-length",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "GB84MZQW0518367294051", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-gb-wrong-class",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "GB547ZQW05183672940518", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-ge-valid",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "GE75MZ9405183672940518", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-ge-wrong-length",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "GE76MZ940518367294051", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-ge-wrong-class",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "GE367Z9405183672940518", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-gi-valid",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "GI88MZQW051836729405183", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-gi-wrong-length",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "GI53MZQW05183672940518", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-gi-wrong-class",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "GI827ZQW051836729405183", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-gl-valid",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "GL2472940518367294", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-gl-wrong-length",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "GL807294051836729", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-gl-wrong-class",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "GL70A2940518367294", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-gr-valid",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "GR0772940518367294051836729", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-gr-wrong-length",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "GR957294051836729405183672", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-gr-wrong-class",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "GR19A2940518367294051836729", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-gt-valid",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "GT32729405183672940518367294", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-gt-wrong-length",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "GT9872940518367294051836729", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-gt-wrong-class",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "GT32@29405183672940518367294", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-hn-valid",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "HN81MZQW05183672940518367294", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-hn-wrong-length",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "HN14MZQW0518367294051836729", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-hn-wrong-class",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "HN267ZQW05183672940518367294", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-hr-valid",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "HR5272940518367294051", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-hr-wrong-length",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "HR317294051836729405", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-hr-wrong-class",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "HR74A2940518367294051", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-hu-valid",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "HU20729405183672940518367294", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-hu-wrong-length",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "HU8672940518367294051836729", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-hu-wrong-class",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "HU43A29405183672940518367294", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-ie-valid",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "IE47MZQW05183672940518", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-ie-wrong-length",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "IE57MZQW0518367294051", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-ie-wrong-class",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "IE277ZQW05183672940518", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-il-valid",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "IL397294051836729405183", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-il-wrong-length",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "IL82729405183672940518", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-il-wrong-class",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "IL08A294051836729405183", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-iq-valid",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "IQ46MZQW051836729405183", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-iq-wrong-length",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "IQ11MZQW05183672940518", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-iq-wrong-class",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "IQ407ZQW051836729405183", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-is-valid",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "IS747294051836729405183672", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-is-wrong-length",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "IS93729405183672940518367", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-is-wrong-class",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "IS17A294051836729405183672", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-it-valid",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "IT43M2940518367294051836729", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-it-wrong-length",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "IT77M294051836729405183672", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-it-wrong-class",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "IT8072940518367294051836729", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-jo-valid",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "JO44MZQW0518367294051836729405", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-jo-wrong-length",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "JO62MZQW051836729405183672940", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-jo-wrong-class",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "JO737ZQW0518367294051836729405", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-kw-valid",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "KW11MZQW0518367294051836729405", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-kw-wrong-length",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "KW29MZQW051836729405183672940", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-kw-wrong-class",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "KW407ZQW0518367294051836729405", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-kz-valid",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "KZ777294051836729405", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-kz-wrong-length",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "KZ76729405183672940", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-kz-wrong-class",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "KZ21A294051836729405", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-lb-valid",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "LB41729405183672940518367294", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-lb-wrong-length",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "LB1072940518367294051836729", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-lb-wrong-class",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "LB64A29405183672940518367294", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-lc-valid",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "LC51MZQW051836729405183672940518", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-lc-wrong-length",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "LC87MZQW05183672940518367294051", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-lc-wrong-class",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "LC417ZQW051836729405183672940518", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-li-valid",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "LI4372940518367294051", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-li-wrong-length",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "LI227294051836729405", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-li-wrong-class",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "LI65A2940518367294051", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-lt-valid",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "LT867294051836729405", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-lt-wrong-length",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "LT85729405183672940", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-lt-wrong-class",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "LT30A294051836729405", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-lu-valid",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "LU837294051836729405", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-lu-wrong-length",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "LU82729405183672940", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-lu-wrong-class",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "LU27A294051836729405", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-lv-valid",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "LV76MZQW0518367294051", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-lv-wrong-length",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "LV29MZQW051836729405", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-lv-wrong-class",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "LV747ZQW0518367294051", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-ly-valid",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "LY48729405183672940518367", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-ly-wrong-length",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "LY4472940518367294051836", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-ly-wrong-class",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "LY52A29405183672940518367", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-mc-valid",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "MC9572940518367294051836729", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-mc-wrong-length",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "MC867294051836729405183672", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-mc-wrong-class",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "MC10A2940518367294051836729", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-md-valid",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "MD9872940518367294051836", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-md-wrong-length",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "MD277294051836729405183", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-md-wrong-class",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "MD98@2940518367294051836", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-me-valid",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "ME67729405183672940518", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-me-wrong-length",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "ME4672940518367294051", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-me-wrong-class",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "ME93A29405183672940518", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-mk-valid",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "MK06729405183672940", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-mk-wrong-length",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "MK7072940518367294", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-mk-wrong-class",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "MK78A29405183672940", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-mn-valid",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "MN957294051836729405", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-mn-wrong-length",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "MN94729405183672940", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-mn-wrong-class",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "MN39A294051836729405", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-mr-valid",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "MR5072940518367294051836729", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-mr-wrong-length",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "MR417294051836729405183672", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-mr-wrong-class",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "MR62A2940518367294051836729", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-mt-valid",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "MT27MZQW05183672940518367294051", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-mt-wrong-length",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "MT02MZQW0518367294051836729405", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-mt-wrong-class",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "MT267ZQW05183672940518367294051", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-mu-valid",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "MU65MZQW0518367294051836729WRT", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-mu-wrong-length",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "MU59MZQW0518367294051836729WR", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-mu-wrong-class",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "MU627ZQW0518367294051836729WRT", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-ni-valid",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "NI42MZQW05183672940518367294", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-ni-wrong-length",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "NI72MZQW0518367294051836729", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-ni-wrong-class",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "NI847ZQW05183672940518367294", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-nl-valid",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "NL41MZQW0518367294", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-nl-wrong-length",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "NL25MZQW051836729", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-nl-wrong-class",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "NL287ZQW0518367294", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-no-valid",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "NO4672940518367", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-no-wrong-length",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "NO747294051836", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-no-wrong-class",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "NO54A2940518367", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-om-valid",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "OM797294051836729405183", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-om-wrong-length",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "OM25729405183672940518", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-om-wrong-class",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "OM48A294051836729405183", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-pk-valid",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "PK76MZQW0518367294051836", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-pk-wrong-length",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "PK98MZQW051836729405183", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-pk-wrong-class",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "PK167ZQW0518367294051836", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-pl-valid",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "PL72729405183672940518367294", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-pl-wrong-length",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "PL4172940518367294051836729", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-pl-wrong-class",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "PL95A29405183672940518367294", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-ps-valid",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "PS93MZQW051836729405183672940", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-ps-wrong-length",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "PS91MZQW05183672940518367294", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-ps-wrong-class",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "PS287ZQW051836729405183672940", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-pt-valid",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "PT27729405183672940518367", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-pt-wrong-length",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "PT2372940518367294051836", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-pt-wrong-class",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "PT31A29405183672940518367", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-qa-valid",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "QA41MZQW051836729405183672940", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-qa-wrong-length",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "QA39MZQW05183672940518367294", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-qa-wrong-class",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "QA737ZQW051836729405183672940", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-qa-alphanumeric-account",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "QA82MZQWA51836729405183672940", "machine_format_only": true },
+      "notes": "PHP rejects a letter in the first position of the account slice. Release 103 allows it."
+    },
+    {
+      "id": "verify-release-103-ro-valid",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "RO46MZQW0518367294051836", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-ro-wrong-length",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "RO68MZQW051836729405183", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-ro-wrong-class",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "RO837ZQW0518367294051836", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-rs-valid",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "RS77729405183672940518", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-rs-wrong-length",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "RS5672940518367294051", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-rs-wrong-class",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "RS06A29405183672940518", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-ru-valid",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "RU9572940518367294051836729405183", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-ru-wrong-length",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "RU687294051836729405183672940518", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-ru-wrong-class",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "RU31A2940518367294051836729405183", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-sa-valid",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "SA5372940518367294051836", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-sa-wrong-length",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "SA797294051836729405183", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-sa-wrong-class",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "SA34A2940518367294051836", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-sc-valid",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "SC76MZQW05183672940518367294RTY", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-sc-wrong-length",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "SC43MZQW05183672940518367294RT", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-sc-wrong-class",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "SC467ZQW05183672940518367294RTY", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-sd-valid",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "SD3772940518367294", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-sd-wrong-length",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "SD937294051836729", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-sd-wrong-class",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "SD83A2940518367294", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-se-valid",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "SE4172940518367294051836", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-se-wrong-length",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "SE677294051836729405183", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-se-wrong-class",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "SE22A2940518367294051836", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-si-valid",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "SI55729405183672940", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-si-wrong-length",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "SI2272940518367294", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-si-wrong-class",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "SI30A29405183672940", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-sk-valid",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "SK2372940518367294051836", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-sk-wrong-length",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "SK497294051836729405183", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-sk-wrong-class",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "SK04A2940518367294051836", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-sm-valid",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "SM71M2940518367294051836729", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-sm-wrong-length",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "SM08M294051836729405183672", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-sm-wrong-class",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "SM1172940518367294051836729", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-so-valid",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "SO377294051836729405183", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-so-wrong-length",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "SO80729405183672940518", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-so-wrong-class",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "SO06A294051836729405183", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-st-valid",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "ST97729405183672940518367", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-st-wrong-length",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "ST9372940518367294051836", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-st-wrong-class",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "ST04A29405183672940518367", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-sv-valid",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "SV55MZQW05183672940518367294", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-sv-wrong-length",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "SV85MZQW0518367294051836729", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-sv-wrong-class",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "SV977ZQW05183672940518367294", "machine_format_only": true },
+      "notes": "PHP accepts a digit in the bank identifier. Release 103 requires four letters."
+    },
+    {
+      "id": "verify-release-103-tl-valid",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "TL377294051836729405183", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-tl-wrong-length",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "TL80729405183672940518", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-tl-wrong-class",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "TL06A294051836729405183", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-tn-valid",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "TN0572940518367294051836", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-tn-wrong-length",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "TN317294051836729405183", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-tn-wrong-class",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "TN83A2940518367294051836", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-tr-valid",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "TR757294051836729405183672", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-tr-wrong-length",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "TR94729405183672940518367", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-tr-wrong-class",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "TR18A294051836729405183672", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-ua-valid",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "UA907294051836729405183672940", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-ua-wrong-length",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "UA60729405183672940518367294", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-ua-wrong-class",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "UA29A294051836729405183672940", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-va-valid",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "VA95729405183672940518", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-va-wrong-length",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "VA7472940518367294051", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-va-wrong-class",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "VA24A29405183672940518", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-vg-valid",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "VG34MZQW0518367294051836", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-vg-wrong-length",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "VG56MZQW051836729405183", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-vg-wrong-class",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "VG717ZQW0518367294051836", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-xk-valid",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "XK057294051836729405", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-xk-wrong-length",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "XK04729405183672940", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-xk-wrong-class",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "XK46A294051836729405", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-ye-valid",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "YE36MZQW0518367294051836729405", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-ye-wrong-length",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "YE54MZQW051836729405183672940", "machine_format_only": true }
+    },
+    {
+      "id": "verify-release-103-ye-wrong-class",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "YE657ZQW0518367294051836729405", "machine_format_only": true }
+    },
+    {
+      "id": "verify-be-valid-bban-bad-international-checksum",
+      "ability": "iban.verify.machine_format_only",
+      "op": "verify_iban",
+      "input": { "iban": "BE69539007547034", "machine_format_only": true },
+      "notes": "Only the international pair differs from BE68539007547034. The national key is still correct."
     }
   ]
 }

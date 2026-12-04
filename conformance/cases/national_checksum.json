@@ -428,6 +428,68 @@
       "ability": "iban.national_checksum.set",
       "op": "iban_set_nationalchecksum",
       "input": { "iban": "DE89370400440532013000" }
+    },
+    {
+      "id": "natcheck-it-cin-odd-z-even-a",
+      "ability": "iban.national_checksum.it_cin",
+      "op": "iban_find_nationalchecksum",
+      "input": { "iban": "IT04H0000000000ZA0000000000" },
+      "notes": "ECBS TR201 p. 83 gives 23 for odd Z and 0 for even A. The CIN is H."
+    },
+    {
+      "id": "natcheck-it-cin-odd-a-even-z",
+      "ability": "iban.national_checksum.it_cin",
+      "op": "iban_find_nationalchecksum",
+      "input": { "iban": "IT36K0000000000AZ0000000000" },
+      "notes": "ECBS TR201 p. 83 gives 1 for odd A and 25 for even Z. The CIN is K."
+    },
+    {
+      "id": "natcheck-it-cin-zero-baseline",
+      "ability": "iban.national_checksum.it_cin",
+      "op": "iban_find_nationalchecksum",
+      "input": { "iban": "IT30L0000000000000000000000" }
+    },
+    {
+      "id": "natcheck-it-cin-odd-a-same-as-zero",
+      "ability": "iban.national_checksum.it_cin",
+      "op": "iban_find_nationalchecksum",
+      "input": { "iban": "IT18L0000000000A00000000000" }
+    },
+    {
+      "id": "natcheck-it-cin-even-a-same-as-zero",
+      "ability": "iban.national_checksum.it_cin",
+      "op": "iban_find_nationalchecksum",
+      "input": { "iban": "IT69L00000000000A0000000000" }
+    },
+    {
+      "id": "natcheck-be-bad-international-checksum-verify",
+      "ability": "iban.national_checksum.verify",
+      "op": "iban_verify_nationalchecksum",
+      "input": { "iban": "BE69539007547034" }
+    },
+    {
+      "id": "natcheck-be-bad-both-checksums-verify",
+      "ability": "iban.national_checksum.verify",
+      "op": "iban_verify_nationalchecksum",
+      "input": { "iban": "BE69539007547035" }
+    },
+    {
+      "id": "natcheck-be-bad-international-checksum-find",
+      "ability": "iban.national_checksum.find",
+      "op": "iban_find_nationalchecksum",
+      "input": { "iban": "BE69539007547034" }
+    },
+    {
+      "id": "natcheck-be-bad-international-checksum-set",
+      "ability": "iban.national_checksum.set",
+      "op": "iban_set_nationalchecksum",
+      "input": { "iban": "BE69539007547034" }
+    },
+    {
+      "id": "natcheck-be-bad-both-checksums-set",
+      "ability": "iban.national_checksum.set",
+      "op": "iban_set_nationalchecksum",
+      "input": { "iban": "BE69539007547035" }
     }
   ]
 }

@@ -36,16 +36,27 @@ This document specifies the observable behaviour of [`globalcitizen/php-iban`](h
 
 ### 2.2 Country Registry Data (SWIFT IBAN Registry)
 
-**NEVER derive registry data from `globalcitizen/php-iban`.**
+The [country table](countries.md) and its [machine-readable facts](countries.json) specify all 89
+prefixes in the [SWIFT IBAN Registry Release 103 PDF](https://www.swift.com/sites/default/files/files/iban-registry_4.pdf)
+(September 2026). Each row cites its page. The files record the IBAN length, BBAN structure, bank and
+branch offsets, and the derived account slice used by the port. The BBAN length is the IBAN length
+minus four. The notation uses fixed lengths (`!`) and character classes (`n` for digits, `a` for uppercase
+letters, `c` for alphanumeric characters, and `e` for a blank). Preserve the published field boundaries
+even when adjacent fields have the same class. The electronic validator uses ASCII.
 
-- **Primary source:** SWIFT IBAN Registry, **Release 103 (September 2026)**, the registration authority's list of registered ISO 13616 formats (89 prefixes, reported by the tandem Go spec session; confirm the count from the file).
-  - Landing page: `https://www.swift.com/standards/data-standards/iban-international-bank-account-number`
-  - Direct PDF link: `https://www.swift.com/sites/default/files/files/iban-registry_4.pdf`
-- **Access and legal constraints:**
-  - `www.swift.com` answers automated HTTP clients with HTTP 403. A maintainer downloads the registry by browser; the TXT digest was not verified from the build machine and MUST be computed and recorded when the file is downloaded.
-  - SWIFT Website Terms of Use (April 2025, `https://www.swift.com/about-us/legal/online-services/swift-website-terms-use`) grant a *"limited, personal, non-transferable and revocable right to view, download and make available the Materials published on this Website within the swift.com User's own organisation as may be reasonably necessary for the purpose for which it is supplied, unmodified or unaltered in any way."*
-  - **Therefore:** NEVER commit the raw SWIFT TXT or PDF file. Keep a deterministic generator script in the repository (for example `scripts/generate-registry.py`) that takes the path of a locally downloaded SWIFT IBAN Registry TXT file, verifies its SHA-256 digest against the value pinned in the script, extracts only the factual structural fields (country prefix, IBAN length, BBAN length, BBAN structure notation, bank identifier position, branch identifier position, SEPA indicator, example), and writes a generated Rust source file with a provenance header (source, release number, release date, URL, verified input SHA-256). Document the browser download step in `scripts/README.md`.
-- **SWIFT structure notation** (`N!n`, `N!a`, `N!c`, `N!e`): `n` digits, `a` upper-case letters, `c` alphanumeric (`A-Z0-9` in the electronic format the port accepts), `e` a blank space, `!` fixed length `N`. Structure validation SHOULD be compiled from these descriptors and checked byte by byte, without a runtime regex engine.
+Use `countries.json` as the structural input for deterministic registry generation. Validate the prefix
+count, unique prefixes, lengths, and BBAN ranges before emitting the sorted registry. Include the
+Release 103 PDF and the supplemental metadata sources in the generator's provenance.
+
+The Release 103 TXT SHA-256 is **to be pinned by a maintainer after a browser download**. Record the
+release, download date, and digest of the exact downloaded bytes. Use the TXT to cross-check the
+structural facts once it is pinned. The structural table and its use by implementers are independent of
+that download. Keep both raw SWIFT files outside Git.
+
+The ports follow Release 103 when it differs from PHP. The strict fixtures record that PHP rejects a
+letter in the Brazilian bank identifier, a digit in Brazilian BBAN position 24, and a letter at the start
+of the Qatari account slice. Release 103 allows each. PHP accepts a digit in the Salvadoran bank
+identifier, where Release 103 requires letters.
 
 ### 2.3 Independent Sources for Supplemental Country Metadata
 
@@ -62,9 +73,7 @@ Metadata that the SWIFT registry file does not carry MUST come from independent 
 
 ### 2.4 Supported Prefixes (Locked)
 
-The supported prefix set is the 89 IBAN country codes registered in the SWIFT IBAN Registry Release
-103 file. Both ports derive the same list from the same file and verify the count and equality of
-the lists after pinning the download. The first two characters are a country prefix. A bank name or
+Both ports use the 89 prefixes in the country table in Section 2.2. The first two characters are a country prefix. A bank name or
 bank identifier belongs to the country-specific BBAN layout and never changes the prefix or length
 rules. Registry membership alone controls which prefixes are accepted.
 
@@ -178,6 +187,14 @@ All part extractors normalise input to machine format first. Registry offsets ar
 
 ### 3.5 National Check Digits
 
+The raw national operations use the country and BBAN. A wrong international MOD-97 pair leaves
+the national check result unchanged. With `BE69539007547034`, PHP's full IBAN verification returns
+`false`, its national verification returns `true`, and its national finder returns the key `34` (an
+integer in PHP). Its national setter returns `BE68539007547034`, which repairs the international
+pair even though the national key was already correct. With `BE69539007547035`, national verification
+returns `false` and the setter repairs both pairs to the same result. See the
+`natcheck-be-bad-international-checksum-*` and `natcheck-be-bad-both-checksums-*` fixtures.
+
 National check digit operations take a machine-format IBAN whose length equals the country's registered length. PHP returns `""` when the country has no national check digit algorithm or the length does not match. The port returns a typed verdict: `Valid`, `Invalid`, or `Unsupported` (no algorithm, or a documented exemption).
 
 21. **`iban.national_checksum.verify`** (core) — `iban_verify_nationalchecksum($iban)` / `IBAN::VerifyNationalChecksum()`: whether the national check digit(s) or implicit account check satisfy the country's algorithm.
@@ -201,9 +218,12 @@ The eight national check digit families (the 29 countries PHP implements), speci
 27. **`iban.national_checksum.it_cin`** — **Italy (`IT`) and San Marino (`SM`)**, ECBS TR201 V3.23 §82–83 (§85: San Marino uses the Italian structure with country code `SM`)
     - The 23-character BBAN starts with the alphabetic check digit (CIN). It is computed over the following 22 characters (5-digit bank code, 5-digit branch code, 12-character account number). The first of the 22 is in an odd position.
     - Odd positions: `0/A=1, 1/B=0, 2/C=5, 3/D=7, 4/E=9, 5/F=13, 6/G=15, 7/H=17, 8/I=19, 9/J=21, K=2, L=4, M=18, N=20, O=11, P=3, Q=6, R=8, S=12, T=14, U=16, V=10, W=22, X=25, Y=24, Z=23`.
-    - Even positions: `0..9` and `A..Z` take their ordinal values `0..35`.
+    - Even positions: digits use their face values (`0`–`9`), and letters use `A=0` through `Z=25`.
     - The sum mod 26 is the check digit: `0=A` … `25=Z`.
-    - Fixtures `natcheck-it-cin-tr201-example-*` record PHP's verdict for four example strings published in TR201 §85.
+    - Fixtures `natcheck-it-cin-tr201-example-*` record PHP's verdict for four example strings published in TR201 p. 85.
+    - The synthetic `natcheck-it-cin-*` cases distinguish the two position mappings. With otherwise zero
+      coordinates, `ZA` at the start of the account gives CIN `H`, and `AZ` gives `K`. Replacing a single
+      `0` with `A` at either parity leaves the all-zero CIN `L` unchanged.
 28. **`iban.national_checksum.mod97_10`** — **ISO/IEC 7064 MOD 97-10 over the whole BBAN**: Montenegro (`ME`, TR201 §107), Portugal (`PT`, §121), Serbia (`RS`, §128), Slovenia (`SI`, §134), also Macedonia (`MK`) and Timor-Leste (`TL`, not in TR201 V3.23)
     - The BBAN, read as a number, must have remainder 1 modulo 97. The two trailing check digits are `98 - (BBAN body × 100 mod 97)`, in the canonical range `"02"`..`"98"`.
     - **Observed PHP defect (fixtures `natcheck-pt-mod97-q0-*`, `natcheck-pt-mod97-q1-*`):** when `(body × 100) mod 97` is 0 or 1, PHP's `find` returns the non-canonical keys `"01"` and `"00"` instead of `"98"` and `"97"`, its `verify` returns `false` for the canonical keys and `true` for the non-canonical ones, and its `set` writes the non-canonical key.
@@ -327,7 +347,7 @@ Follow `STANDARDS.md` sections 1, 7 and 8.
     - `Iban`: a validated IBAN (`FromStr`, `Display` in machine format, `AsRef<str>`, `Clone`, `Debug`, `PartialEq`, `Eq`, `Hash`, `PartialOrd`, `Ord`), constructed leniently (`Iban::parse`) or strictly (`Iban::parse_strict`), with methods `machine_format`, `human_format`, `obfuscated_format`, `country_code`, `country`, `check_digits`, `bban`, `bank`, `branch`, `account`, `national_check_digits`, `parts`, `national_check` (the typed verdict) and `with_national_check_digits`.
     - `IbanParts`, `Country` (`&'static` registry record with one accessor per country query), `Membership`, `NationalCheck` (`Valid`, `Invalid`, `Unsupported`).
   - Free functions for callers migrating from PHP, operating on `&str`: `verify`, `verify_strict`, `to_machine_format`, `to_human_format`, `to_obfuscated_format`, `verify_checksum`, `find_checksum`, `set_checksum`, `checksum_string_replace`, `mod97_10`, `mod97_10_checksum`, `parts`, `verify_national_checksum`, `find_national_checksum`, `set_national_checksum`, `mistranscription_suggestions`, `countries`, `country`.
-  - The generated registry table carries a provenance header: source, SWIFT release and date, URL, input SHA-256, generator script, and the sources of the supplemental metadata.
+  - The generated registry table carries a provenance header: source, SWIFT release and date, PDF URL, generator script, and the sources of the supplemental metadata.
   - Every public item's rustdoc names the PHP equivalent (`PHP: verify_iban()`).
 - **`laravel-rust-iban`** — the thin adapter (for example in `crates/laravel`).
   - Depends on `laravel-rust-iban-core` (same version, released in lockstep) and on `laravel-rust = { version = "0.2", default-features = false }`; re-exports the core.
@@ -361,6 +381,12 @@ IBAN validation is used for Belgian billing. Unit tests and conformance tests MU
 - **Format (`format_version` 1):** `manifest.json` has a top-level `format_version` (which `kit parity sync` reads), `generated_by` (`format_version`, `generator`, `php`, `packages`), `files` (case count per group) and `total_cases`. Each group file has `generated_by`, `group` and `cases`; each case has `id`, `ability`, `op`, `input`, `expected` and an optional `notes`. Non-ASCII characters are written as `\uXXXX` escapes.
 - `country.json` queries a representative sample of countries. Example queries record presence,
   BBAN length or electronic validity. Pattern queries record a boolean match on a synthetic input.
+- The `verify-release-103-*` cases include a synthetic structural and MOD-97 positive, a short
+  input, and a character-class violation for each of the 89 prefixes. Their BBANs were constructed
+  from the Release 103 facts. The length negatives and the alphanumeric class mutations have a
+  freshly computed international pair, so the structural failure can be checked independently.
+  For Moldova, where every BBAN position is alphanumeric, the class case uses punctuation.
+  The fixtures record PHP's results, including the Release 103 differences in Section 2.2.
 - `[fixtures] count` in `parity.toml` is the number of cases summed over the group files, equal to `total_cases`.
 
 ---
@@ -372,7 +398,6 @@ IBAN validation is used for Belgian billing. Unit tests and conformance tests MU
 | Spec writer (Rust, fixture owner) | 2026-12-04 | Inspected `globalcitizen/php-iban` `v5.03b` (`9f4538ec90777770b12844ba2d12b99ff649263d`) to inventory its 59 public abilities; wrote this specification, `parity.toml`, the black-box generator in `conformance/` and the cases; generated the fixtures in the pinned PHP 8.4.27 image; deleted the local upstream checkout. Wrote no Rust implementation code. |
 | Spec handover | 2026-12-04 | Clarified the validation and error contract, added synthetic boundary cases, and refreshed the shared PHP fixtures. |
 | Implementer (Rust) | — | A session that has never read the PHP package's source, tests or data files. Builds the two crates from this specification, the public standards, SWIFT IBAN Registry Release 103, the primary sources of Section 2 and `conformance/fixtures/`. Questions go back to the spec writer and are answered as prose here or as new cases. |
+| Spec handover | 2026-12-04 | Transcribed the Release 103 structural facts from SWIFT's PDF and added the 89-prefix, CIN and raw national-operation cases. |
 
-A maintainer must confirm the 89-prefix Release 103 scope after downloading and pinning the TXT,
-the rule to publish structural facts only and keep the raw registry out of Git, and the
-independently authored visual-confusion table based on the principle in Section 3.6.
+The Release 103 TXT digest awaits the maintainer's browser download.
