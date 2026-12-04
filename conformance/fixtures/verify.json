@@ -3165,6 +3165,26 @@
             },
             "expected": false,
             "notes": "Only the international pair differs from BE68539007547034. The national key is still correct."
+        },
+        {
+            "id": "verify-mk-registered-letter-a",
+            "ability": "iban.verify.machine_format_only",
+            "op": "verify_iban",
+            "input": {
+                "iban": "MK07123A23456789045",
+                "machine_format_only": true
+            },
+            "expected": true
+        },
+        {
+            "id": "verify-mk-registered-letter-z",
+            "ability": "iban.verify.machine_format_only",
+            "op": "verify_iban",
+            "input": {
+                "iban": "MK07123Z23456789017",
+                "machine_format_only": true
+            },
+            "expected": true
         }
     ]
 }

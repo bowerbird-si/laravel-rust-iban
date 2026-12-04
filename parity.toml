@@ -23,7 +23,7 @@ command = "conformance/generate.sh"
 outputs = ["conformance/fixtures"]
 
 [fixtures]
-count = 538
+count = 565
 source = "self"
 
 [parity]

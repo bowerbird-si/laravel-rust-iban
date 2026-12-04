@@ -729,6 +729,138 @@
                 "iban": "BE69539007547035"
             },
             "expected": "BE68539007547034"
+        },
+        {
+            "id": "natcheck-fr-rib-letter",
+            "ability": "iban.national_checksum.fr_rib",
+            "op": "iban_find_nationalchecksum",
+            "input": {
+                "iban": "FR7120041010050500013S02689"
+            },
+            "expected": 89
+        },
+        {
+            "id": "natcheck-fr-rib-equivalent-digit",
+            "ability": "iban.national_checksum.fr_rib",
+            "op": "iban_find_nationalchecksum",
+            "input": {
+                "iban": "FR7620041010050500013202689"
+            },
+            "expected": 89
+        },
+        {
+            "id": "natcheck-fr-rib-letter-verify",
+            "ability": "iban.national_checksum.fr_rib",
+            "op": "iban_verify_nationalchecksum",
+            "input": {
+                "iban": "FR7120041010050500013S02689"
+            },
+            "expected": true
+        },
+        {
+            "id": "natcheck-mc-rib-letter",
+            "ability": "iban.national_checksum.fr_rib",
+            "op": "iban_find_nationalchecksum",
+            "input": {
+                "iban": "MC5320041010050500013Z02641"
+            },
+            "expected": 41
+        },
+        {
+            "id": "natcheck-mc-rib-equivalent-digit",
+            "ability": "iban.national_checksum.fr_rib",
+            "op": "iban_find_nationalchecksum",
+            "input": {
+                "iban": "MC5820041010050500013902641"
+            },
+            "expected": 41
+        },
+        {
+            "id": "natcheck-mc-rib-letter-verify",
+            "ability": "iban.national_checksum.fr_rib",
+            "op": "iban_verify_nationalchecksum",
+            "input": {
+                "iban": "MC5320041010050500013Z02641"
+            },
+            "expected": true
+        },
+        {
+            "id": "natcheck-sm-cin-odd-z-even-a",
+            "ability": "iban.national_checksum.it_cin",
+            "op": "iban_find_nationalchecksum",
+            "input": {
+                "iban": "SM00H0000000000ZA0000000000"
+            },
+            "expected": "H"
+        },
+        {
+            "id": "natcheck-sm-cin-odd-a-even-z",
+            "ability": "iban.national_checksum.it_cin",
+            "op": "iban_find_nationalchecksum",
+            "input": {
+                "iban": "SM64K0000000000AZ0000000000"
+            },
+            "expected": "K"
+        },
+        {
+            "id": "natcheck-mk-letter-a-find",
+            "ability": "iban.national_checksum.mod97_10",
+            "op": "iban_find_nationalchecksum",
+            "input": {
+                "iban": "MK07123A23456789045"
+            },
+            "expected": "",
+            "notes": "The BBAN carries the pair that MOD 97-10 would produce after expanding the letter as for an international checksum."
+        },
+        {
+            "id": "natcheck-mk-letter-a-verify",
+            "ability": "iban.national_checksum.mod97_10",
+            "op": "iban_verify_nationalchecksum",
+            "input": {
+                "iban": "MK07123A23456789045"
+            },
+            "expected": false,
+            "notes": "The BBAN carries the pair that MOD 97-10 would produce after expanding the letter as for an international checksum."
+        },
+        {
+            "id": "natcheck-mk-letter-a-set",
+            "ability": "iban.national_checksum.mod97_10",
+            "op": "iban_set_nationalchecksum",
+            "input": {
+                "iban": "MK07123A23456789045"
+            },
+            "expected": "MK42123A234567890",
+            "notes": "The BBAN carries the pair that MOD 97-10 would produce after expanding the letter as for an international checksum."
+        },
+        {
+            "id": "natcheck-mk-letter-z-find",
+            "ability": "iban.national_checksum.mod97_10",
+            "op": "iban_find_nationalchecksum",
+            "input": {
+                "iban": "MK07123Z23456789017"
+            },
+            "expected": "",
+            "notes": "The BBAN carries the pair that MOD 97-10 would produce after expanding the letter as for an international checksum."
+        },
+        {
+            "id": "natcheck-mk-letter-z-verify",
+            "ability": "iban.national_checksum.mod97_10",
+            "op": "iban_verify_nationalchecksum",
+            "input": {
+                "iban": "MK07123Z23456789017"
+            },
+            "expected": false,
+            "notes": "The BBAN carries the pair that MOD 97-10 would produce after expanding the letter as for an international checksum."
+        },
+        {
+            "id": "natcheck-mk-letter-z-set",
+            "ability": "iban.national_checksum.mod97_10",
+            "op": "iban_set_nationalchecksum",
+            "input": {
+                "iban": "MK07123Z23456789017"
+            },
+            "expected": "MK81123Z234567890",
+            "notes": "The BBAN carries the pair that MOD 97-10 would produce after expanding the letter as for an international checksum."
         }
     ]
 }

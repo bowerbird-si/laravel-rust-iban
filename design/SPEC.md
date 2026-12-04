@@ -259,7 +259,8 @@ The eight national check digit families (the 29 countries PHP implements), speci
       `0` with `A` at either parity leaves the all-zero CIN `L` unchanged.
 28. **`iban.national_checksum.mod97_10`** — **ISO/IEC 7064 MOD 97-10 over the whole BBAN**: Montenegro (`ME`, TR201 §107), Portugal (`PT`, §121), Serbia (`RS`, §128), Slovenia (`SI`, §134), also Macedonia (`MK`) and Timor-Leste (`TL`, not in TR201 V3.23)
     - The BBAN, read as a number, must have remainder 1 modulo 97. The two trailing check digits are `98 - (BBAN body × 100 mod 97)`, in the canonical range `"02"`..`"98"`.
-    - With a letter in the North Macedonian account positions, PHP's national finder returns the
+    - TR201 pp. 99–101 describe the numeric domestic account and the alphanumeric IBAN layout.
+      With a letter in the North Macedonian account positions, PHP's national finder returns the
       empty string and its national verifier returns `false`. Its setter removes the two national digits
       and recalculates the international pair on the resulting short string. This happens even with the
       national pair that letter expansion (`A=10` through `Z=35`) would have produced. Both ports treat

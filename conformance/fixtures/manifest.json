@@ -13,10 +13,10 @@
         "country.json": 52,
         "format.json": 23,
         "mistranscriptions.json": 8,
-        "national_checksum.json": 77,
+        "national_checksum.json": 91,
         "oo.json": 7,
-        "parts.json": 22,
-        "verify.json": 318
+        "parts.json": 33,
+        "verify.json": 320
     },
-    "total_cases": 538
+    "total_cases": 565
 }
