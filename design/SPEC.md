@@ -275,7 +275,7 @@ The eight national check digit families (the 29 countries PHP implements), speci
       The `natcheck-mk-letter-*` and `verify-mk-registered-letter-*` fixtures show these results.
     - **Observed PHP defect (fixtures `natcheck-pt-mod97-q0-*`, `natcheck-pt-mod97-q1-*`):** when `(body × 100) mod 97` is 0 or 1, PHP's `find` returns the non-canonical keys `"01"` and `"00"` instead of `"98"` and `"97"`, its `verify` returns `false` for the canonical keys and `true` for the non-canonical ones, and its `set` writes the non-canonical key.
     - **Port behaviour:** produce and require the canonical key (`"98"`, `"97"`). Document the difference.
-    - **Observed PHP gap (fixtures `natcheck-rs-bank908-skipped`, `natcheck-si-bank01-skipped`):** PHP returns `""` (no verdict) for every Serbian IBAN with bank code `908` and every Slovenian IBAN with bank code `01`. TR201 §128 publishes a bank `908` account (`908-0000000020501-70`, with the `RS` prefix `RS35908000000002050170`) that satisfies the rule, and §134 states that all Slovenian financial institutions apply it. The synthetic Slovenian case `SI56010001234567874` passes the registered length and both checksum calculations. **Port behaviour:** apply MOD 97-10 uniformly, without bank exemptions. Document the difference.
+    - **Observed PHP gap (fixtures `natcheck-rs-bank908-skipped`, `natcheck-si-bank01-skipped`):** PHP returns `""` (no verdict) for every Serbian IBAN with bank code `908` and every Slovenian IBAN whose five-digit registered bank identifier starts with `01`. TR201 §128 publishes a bank `908` account (`908-0000000020501-70`, with the `RS` prefix `RS35908000000002050170`) that satisfies the rule, and §134 states that all Slovenian financial institutions apply it. The synthetic Slovenian case `SI56010001234567874` passes the registered length and both checksum calculations. **Port behaviour:** apply MOD 97-10 uniformly, without bank exemptions. Document the difference.
 29. **`iban.national_checksum.nl`** — **Netherlands (`NL`)**, ECBS TR201 V3.23 §110 (11-test)
     - For the 10-digit account number `d0..d9`, `10·d0 + 9·d1 + … + 2·d8 + 1·d9` must be divisible by 11.
     - §110 exempts former Postbank accounts: when the first three digits are zeros (an account number of at most seven significant digits), no validation is possible.
@@ -434,6 +434,8 @@ IBAN validation is used for Belgian billing. Unit tests and conformance tests MU
   freshly computed international pair, so the structural failure can be checked independently.
   For Moldova, where every BBAN position is alphanumeric, the class case uses punctuation.
   The fixtures record PHP's results, including the Release 103 differences in Section 2.2.
+- The national checksum cases use the registered IBAN lengths, with the deliberate short-input case
+  `natcheck-find-wrong-length-be`. Cases outside Release 103 use the lengths recognized by PHP.
 - `[fixtures] count` in `parity.toml` is the number of cases summed over the group files, equal to `total_cases`.
 
 ---
