@@ -449,5 +449,6 @@ IBAN validation is used for Belgian billing. Unit tests and conformance tests MU
 | Spec handover | 2026-12-04 | Clarified the validation and error contract, added synthetic boundary cases, and refreshed the shared PHP fixtures. |
 | Implementer (Rust) | 2026-12-04 | Implemented the core and Laravel adapter from this spec, the independently transcribed country facts and the recorded PHP fixture outputs. Used no PHP package source, tests or data. Routed unresolved details back to the spec writer. |
 | Spec handover | 2026-12-04 | Transcribed the Release 103 structural facts from SWIFT's PDF and added the 89-prefix, CIN and raw national-operation cases. |
+| Maintainer confirmation | 2026-12-05 | Approved the 89-country SWIFT Release 103 scope, distribution of the cited structural facts under MIT with the raw registry excluded from Git, and the independently authored visual-confusion table. |
 
-The Release 103 TXT digest awaits the maintainer's browser download.
+The Release 103 TXT digest awaits the maintainer's browser download. This follow-up does not block release.
