@@ -8,21 +8,21 @@ In a Laravel for Rust application, add the adapter crate:
 
 ```toml
 [dependencies]
-laravel-rust-iban = { git = "https://github.com/bowerbird-si/laravel-rust-iban" }
+laravel-rust-iban = "0.1"
 ```
 
 Turn on the `minijinja` feature to get the [template filters](validation.md#template-filters):
 
 ```toml
 [dependencies]
-laravel-rust-iban = { git = "https://github.com/bowerbird-si/laravel-rust-iban", features = ["minijinja"] }
+laravel-rust-iban = { version = "0.1", features = ["minijinja"] }
 ```
 
 Outside Laravel, depend on the core crate only. It has no runtime dependencies:
 
 ```toml
 [dependencies]
-laravel-rust-iban-core = { git = "https://github.com/bowerbird-si/laravel-rust-iban" }
+laravel-rust-iban-core = "0.1"
 ```
 
 The adapter re-exports everything in the core, so the examples in these docs use `laravel_rust_iban`.

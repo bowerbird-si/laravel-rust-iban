@@ -8,13 +8,13 @@ Rust port of [`globalcitizen/php-iban`](https://github.com/globalcitizen/php-iba
 formatting, national check digits and country data in Laravel for Rust. The independently written
 implementation is checked against recorded PHP outputs.
 
-**Status:** alpha.
+**Status:** alpha (`0.1.0` is the first release).
 
 ## Quick start
 
 ```toml
 [dependencies]
-laravel-rust-iban = { git = "https://github.com/bowerbird-si/laravel-rust-iban" }
+laravel-rust-iban = "0.1"
 ```
 
 ```rust
@@ -113,7 +113,7 @@ the validation rule and the template filters, and has a PHP-to-Rust table.
 <!-- /kit:compatibility -->
 
 <!-- kit:counts -->
-24 tests · 565 PHP fixtures · 2 fuzz targets (counted by `kit readme`)
+30 tests · 565 PHP fixtures · 2 fuzz targets (counted by `kit readme`)
 <!-- /kit:counts -->
 
 ## Contributing

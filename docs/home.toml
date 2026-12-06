@@ -1,0 +1,57 @@
+# The package's home page on the docs site (read at a pinned commit). The docs overview is
+# docs/index.md. Keep the claims in step with the README; every example here is checked against it.
+
+tagline = "IBAN validation, formatting and national check digits for Laravel for Rust."
+lead = "Port of globalcitizen/php-iban v5.03b, written independently and checked against 565 recorded PHP outputs. Parse pasted IBANs, format them for paper or display, verify national check digits, look up the 89 registered countries, and validate request input with `IbanRule`."
+install = "cargo add laravel-rust-iban@0.1"
+
+[[feature]]
+title = "Parse what people paste"
+text = "`Iban::parse` accepts lower case, spaces, dashes and an `IBAN` tag, and returns a validated `Iban` or an `Error` that says what is wrong. `Iban::parse_strict` accepts only the electronic format."
+
+[[feature]]
+title = "Three formats"
+text = "Electronic `BE68539007547034`, paper `BE68 5390 0754 7034` and masked `BE** **** **** 7034`. The `Debug` output of an `Iban` is masked too."
+
+[[feature]]
+title = "National check digits"
+text = "Verify, find and set the national check digits of Belgium, Spain, France, Monaco, Italy, San Marino, Portugal, Norway and more. Dutch and Slovak accounts are verified."
+
+[[feature]]
+title = "Country registry"
+text = "The 89 prefixes of SWIFT IBAN Registry Release 103, with length, BBAN structure, bank and branch positions, SEPA status from EPC409-09 v8.0 and EU membership."
+
+[[feature]]
+title = "Laravel validation rule"
+text = "`IbanRule` restricts by country, SEPA or EU membership, strict format and national check digits, with your own message. With the `minijinja` feature, `IbanServiceProvider` adds four template filters."
+
+[[feature]]
+title = "Errors never repeat the account"
+text = "`Error` messages omit the input, so they are safe to log. The core crate `laravel-rust-iban-core` has no runtime dependencies."
+
+[[example]]
+title = "Parse and format"
+text = "Pasted input becomes a validated `Iban` with formats for storage, paper and display."
+lang = "rust"
+code = """
+use laravel_rust_iban::{Iban, NationalCheck};
+
+let iban = Iban::parse("IBAN be68-5390-0754-7034")?;
+assert_eq!(iban.machine_format(), "BE68539007547034");
+assert_eq!(iban.human_format(), "BE68 5390 0754 7034");
+assert_eq!(iban.obfuscated_format(), "BE** **** **** 7034");
+assert_eq!(iban.national_check(), NationalCheck::Valid);
+"""
+
+[[example]]
+title = "Restrict a form field"
+text = "Accept only Belgian accounts whose national check digits pass, for example for direct debits."
+lang = "rust"
+code = """
+use laravel_rust_iban::IbanRule;
+
+let rule = IbanRule::new()
+    .countries(["BE"])
+    .national_check_digits()
+    .message("Enter a Belgian bank account number.");
+"""
