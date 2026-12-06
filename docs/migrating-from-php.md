@@ -11,6 +11,30 @@ become the `Iban` and `Country` types. Some return types change:
 - Country fields are typed: lengths are `u8`, flags are `bool`, offsets are `RangeInclusive<usize>`,
   missing values are `None`.
 
+## Before and after
+
+PHP (`globalcitizen/php-iban`):
+
+```php
+if (verify_iban($input) && iban_verify_nationalchecksum($input)) {
+    $electronic = iban_to_machine_format($input);
+    $paper = iban_to_human_format($electronic);
+}
+```
+
+Rust (`laravel-rust-iban`):
+
+```rust
+use laravel_rust_iban::{Iban, NationalCheck};
+
+if let Ok(iban) = Iban::parse(input)
+    && iban.national_check() == NationalCheck::Valid
+{
+    let electronic = iban.machine_format();
+    let paper = iban.human_format();
+}
+```
+
 ## Validation and formatting
 
 | PHP | Rust |
@@ -103,3 +127,11 @@ The port follows the published standards where PHP's output differs from them: n
 for Belgium, Norway, Slovakia, the Netherlands and the MOD 97-10 countries, the check digit range, strict
 mode and lower-case letters, short inputs, and the registry data. The
 [README](https://github.com/bowerbird-si/laravel-rust-iban#differences-from-php) lists every difference.
+
+## Next steps
+
+- [Getting started](getting-started.md) — install the crate, parse an IBAN, and inspect `Error` variants.
+- [Working with IBANs](ibans.md) — electronic, paper, and masked formats, parts, and strict parsing.
+- [National check digits](national-check-digits.md) — country-specific verification and repair helpers.
+- [Validation and templates](validation.md) — `IbanRule` and MiniJinja filters.
+- [Troubleshooting](troubleshooting.md) — full `Error` reference, check order, and whitespace rules.

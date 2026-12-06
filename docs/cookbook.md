@@ -179,3 +179,11 @@ assert_eq!(mistranscription_suggestions("BE68 5390 0754 7O34"), ["BE685390075470
 ```
 
 Suggestions are guesses. Show them to the user and never apply one automatically. See [Troubleshooting](troubleshooting.md) for every error variant and the checks that run before it.
+
+## Next steps
+
+- [Getting started](getting-started.md) — crate options, parsing, and error handling.
+- [Working with IBANs](ibans.md) — formats, parts, and strict electronic validation.
+- [Validation and templates](validation.md) — `IbanRule` and `IbanServiceProvider` filters.
+- [Migrating from PHP](migrating-from-php.md) — map `globalcitizen/php-iban` calls to Rust.
+- [Troubleshooting](troubleshooting.md) — error reference, check order, and common pitfalls.

@@ -91,3 +91,11 @@ The account part runs from the end of the branch identifier, or the bank identif
 ### A valid IBAN is rejected by the bank
 
 A valid IBAN has a correct format, country, length and check digits. It does not prove that the account exists, belongs to the payee or takes part in a particular payment scheme.
+
+## Next steps
+
+- [Getting started](getting-started.md) — parse a pasted IBAN and match `Error` variants.
+- [Working with IBANs](ibans.md) — formats, parts, strict parsing, and check digits.
+- [National check digits](national-check-digits.md) — per-country algorithms and edge cases.
+- [Validation and templates](validation.md) — `IbanRule` options and MiniJinja filters.
+- [Cookbook](cookbook.md) — tested recipes for SEPA payouts, masking, and form validation.
