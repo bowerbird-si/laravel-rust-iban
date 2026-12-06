@@ -1,6 +1,8 @@
 # laravel-rust-iban
 
-Rust port of [`globalcitizen/php-iban`](https://github.com/globalcitizen/php-iban): IBAN validation, formatting, parsing, national checksums, and country registry data for Laravel for Rust.
+IBAN validation, formatting, national checksums, and country registry data for Rust and Laravel for Rust.
+
+Rust port of [`globalcitizen/php-iban`](https://github.com/globalcitizen/php-iban).
 
 ```rust
 use laravel_rust_iban::Iban;
