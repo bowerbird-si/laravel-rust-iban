@@ -116,6 +116,16 @@ the validation rule and the template filters, and has a PHP-to-Rust table.
 30 tests · 565 PHP fixtures · 2 fuzz targets (counted by `kit readme`)
 <!-- /kit:counts -->
 
+<!-- kit:related -->
+## Related packages
+
+- [`laravel-go-iban`](https://github.com/bowerbird-si/laravel-go-iban) ([docs](https://oss.bowerbird.si/go-iban/)): the Go version of this package.
+- [`laravel-rust-ogm`](https://github.com/bowerbird-si/laravel-rust-ogm) ([docs](https://oss.bowerbird.si/ogm/)): structured Belgian OGM/VCS payment references paired with IBANs.
+- [`laravel-rust-rijksregisternummer`](https://github.com/bowerbird-si/laravel-rust-rijksregisternummer): validate Belgian national register numbers in billing and HR flows.
+- [`laravel-rust-countries`](https://github.com/bowerbird-si/laravel-rust-countries): ISO country and currency data matching IBAN country prefixes.
+- [`laravel-rust-credit-card`](https://github.com/bowerbird-si/laravel-rust-credit-card) ([docs](https://oss.bowerbird.si/credit-card/)): payment card validation alongside bank-transfer IBAN checks.
+<!-- /kit:related -->
+
 ## Contributing
 
 Issues and pull requests are welcome, of any size: bug reports, failing test cases, docs fixes, new
