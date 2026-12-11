@@ -86,28 +86,28 @@ functions below. Get a `Country` with `country(code)` or `iban.country()`.
 | --- | --- |
 | `iban_countries()` | `countries()`, a slice of `Country`. Call `.code()` on each. |
 | `iban_country_get_country_name($code)` | `name()` |
-| `iban_country_get_domestic_example($code)` | Deferred beyond v0.1.0 |
-| `iban_country_get_bban_example($code)` | Deferred beyond v0.1.0 |
+| `iban_country_get_domestic_example($code)` | Not implemented |
+| `iban_country_get_bban_example($code)` | Not implemented |
 | `iban_country_get_bban_format_swift($code)` | `bban_structure()` |
 | `iban_country_get_bban_format_regex($code)` | `bban_pattern()` |
 | `iban_country_get_bban_length($code)` | `bban_length()` |
-| `iban_country_get_iban_example($code)` | Deferred beyond v0.1.0 |
+| `iban_country_get_iban_example($code)` | Not implemented |
 | `iban_country_get_iban_format_swift($code)` | `iban_structure()` |
 | `iban_country_get_iban_format_regex($code)` | `iban_pattern()` |
 | `iban_country_get_iban_length($code)` | `iban_length()` |
 | `iban_country_get_bankid_start_offset($code)`, `_stop_offset` | `bank_id_range()` |
 | `iban_country_get_branchid_start_offset($code)`, `_stop_offset` | `branch_id_range()` |
 | `iban_country_get_nationalchecksum_start_offset($code)`, `_stop_offset` | `national_check_digits_range()` |
-| `iban_country_get_registry_edition($code)` | Deferred beyond v0.1.0 |
+| `iban_country_get_registry_edition($code)` | Not implemented |
 | `iban_country_get_country_swift_official($code)` | `swift_official()` |
 | `iban_country_is_sepa($code)` | `is_sepa()` |
-| `iban_country_get_iana($code)` | Deferred beyond v0.1.0 |
-| `iban_country_get_iso3166($code)` | Deferred beyond v0.1.0 |
-| `iban_country_get_parent_registrar($code)` | Deferred beyond v0.1.0 |
-| `iban_country_get_currency_iso4217($code)` | Deferred beyond v0.1.0 |
-| `iban_country_get_central_bank_url($code)` | Deferred beyond v0.1.0 |
-| `iban_country_get_central_bank_name($code)` | Deferred beyond v0.1.0 |
-| `iban_country_get_membership($code)` | Deferred beyond v0.1.0 |
+| `iban_country_get_iana($code)` | Not implemented |
+| `iban_country_get_iso3166($code)` | Not implemented |
+| `iban_country_get_parent_registrar($code)` | Not implemented |
+| `iban_country_get_currency_iso4217($code)` | Not implemented |
+| `iban_country_get_central_bank_url($code)` | Not implemented |
+| `iban_country_get_central_bank_name($code)` | Not implemented |
+| `iban_country_get_membership($code)` | Not implemented |
 | `iban_country_get_is_eu_member($code)` | `is_eu_member()` |
 
 ## The IBAN class

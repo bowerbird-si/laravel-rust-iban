@@ -18,8 +18,8 @@ authors.workspace = true
 minijinja = ["laravel-rust/minijinja"]
 
 [dependencies]
-laravel-rust = { version = "0.2", default-features = false }
-laravel-rust-iban-core = { version = "0.1.0", path = "../laravel-rust-iban-core" }
+laravel-rust = { version = "0.3", default-features = false }
+laravel-rust-iban-core = { version = "0.2.0", path = "../laravel-rust-iban-core" }
 
 [dev-dependencies]
 serde = { version = "1", features = ["derive"] }

@@ -3,7 +3,7 @@
 
 tagline = "IBAN validation, formatting and national check digits for Laravel for Rust."
 lead = "Port of globalcitizen/php-iban v5.03b, written independently and checked against 565 recorded PHP outputs. Parse pasted IBANs, format them for paper or display, verify national check digits, look up the 89 registered countries, and validate request input with `IbanRule`."
-install = "cargo add laravel-rust-iban"
+install = "cargo add laravel-rust-iban@0.2"
 
 [[feature]]
 title = "Parse what people paste"

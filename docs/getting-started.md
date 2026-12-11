@@ -4,25 +4,25 @@ This page shows how to add laravel-rust-iban to a project, validate a pasted IBA
 
 ## Install
 
-In a Laravel for Rust application, add the adapter crate:
+In a Laravel for Rust 0.3 application, add the adapter crate:
 
 ```toml
 [dependencies]
-laravel-rust-iban = "0.1"
+laravel-rust-iban = "0.2"
 ```
 
 Turn on the `minijinja` feature to get the [template filters](validation.md#template-filters):
 
 ```toml
 [dependencies]
-laravel-rust-iban = { version = "0.1", features = ["minijinja"] }
+laravel-rust-iban = { version = "0.2", features = ["minijinja"] }
 ```
 
 Outside Laravel, depend on the core crate only. It has no runtime dependencies:
 
 ```toml
 [dependencies]
-laravel-rust-iban-core = "0.1"
+laravel-rust-iban-core = "0.2"
 ```
 
 The adapter re-exports everything in the core, so the examples in these docs use `laravel_rust_iban`.
