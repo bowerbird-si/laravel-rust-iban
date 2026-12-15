@@ -1,10 +1,10 @@
 # laravel-rust-iban
 
 <!-- kit:badges -->
-[![CI](https://img.shields.io/github/actions/workflow/status/bowerbird-si/laravel-rust-iban/ci.yml?branch=main&style=flat&logo=githubactions&logoColor=white&label=CI)](https://github.com/bowerbird-si/laravel-rust-iban/actions/workflows/ci.yml) [![status: alpha](https://img.shields.io/badge/status-alpha-orange?style=flat)](#status-and-licence) [![crates.io](https://img.shields.io/crates/v/laravel-rust-iban?style=flat&logo=rust&label=crates.io)](https://crates.io/crates/laravel-rust-iban) [![docs.rs](https://img.shields.io/docsrs/laravel-rust-iban?style=flat&logo=docsdotrs&label=docs.rs)](https://docs.rs/laravel-rust-iban) [![PHP parity: core](https://img.shields.io/badge/parity-core%20%C2%B7%20565%20fixtures-green?style=flat&logo=php)](#php-parity) [![MSRV 1.99](https://img.shields.io/badge/MSRV-1.99-blue?style=flat&logo=rust)](#compatibility) [![Licence: MIT](https://img.shields.io/badge/licence-MIT-blue?style=flat)](LICENSE)
+[![CI](https://img.shields.io/github/actions/workflow/status/bowerbird-si/laravel-rust-iban/ci.yml?branch=main&style=flat&logo=githubactions&logoColor=white&label=CI)](https://github.com/bowerbird-si/laravel-rust-iban/actions/workflows/ci.yml) [![status: alpha](https://img.shields.io/badge/status-alpha-orange?style=flat)](#status-and-licence) [![crates.io](https://img.shields.io/crates/v/laravel-rust-iban?style=flat&logo=rust&label=crates.io)](https://crates.io/crates/laravel-rust-iban) [![docs.rs](https://img.shields.io/docsrs/laravel-rust-iban?style=flat&logo=docsdotrs&label=docs.rs)](https://docs.rs/laravel-rust-iban) [![PHP parity: core](https://img.shields.io/badge/parity-core%20%C2%B7%20565%20fixtures-green?style=flat&logo=php)](#php-parity) [![MSRV 1.99](https://img.shields.io/badge/MSRV-1.99-blue?style=flat&logo=rust)](#compatibility) [![Licence: MIT AND Unicode-3.0](https://img.shields.io/badge/licence-MIT%20AND%20Unicode--3.0-blue?style=flat)](#status-and-licence)
 <!-- /kit:badges -->
 
-Rust port of [`globalcitizen/php-iban`](https://github.com/globalcitizen/php-iban) for IBAN validation,
+Independent Rust implementation of the behaviour of [`globalcitizen/php-iban`](https://github.com/globalcitizen/php-iban): IBAN validation,
 formatting, national check digits and country data in Laravel for Rust. The independently written
 implementation is checked against recorded PHP outputs.
 
@@ -139,6 +139,13 @@ Follows the behaviour of [globalcitizen/php-iban](https://github.com/globalcitiz
 
 ## Status and licence
 
-Maintenance status: active. MIT licensed, see [LICENSE](LICENSE).
+Maintenance status: active.
+
+<!-- kit:licence -->
+Licence: `MIT AND Unicode-3.0`. The [MIT licence](LICENSE) covers the code.
+
+- `laravel-rust-iban`: `MIT`.
+- `laravel-rust-iban-core`: `MIT AND Unicode-3.0`. See [NOTICE](https://github.com/bowerbird-si/laravel-rust-iban/blob/main/crates/laravel-rust-iban-core/NOTICE) and [LICENSES/](https://github.com/bowerbird-si/laravel-rust-iban/tree/main/crates/laravel-rust-iban-core/LICENSES/) for bundled data.
+<!-- /kit:licence -->
 
 Community package, not affiliated with Laravel.

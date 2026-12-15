@@ -1,6 +1,6 @@
 [package]
 name = "laravel-rust-iban"
-description = "Rust port of globalcitizen/php-iban: IBAN validation, formatting, national check digits and country data for Laravel for Rust. Community package, not affiliated with Laravel."
+description = "Independent Rust implementation of the behaviour of globalcitizen/php-iban: IBAN validation, formatting, national check digits and country data for Laravel for Rust. Community package, not affiliated with Laravel."
 documentation = "https://docs.rs/laravel-rust-iban"
 readme = "README.md"
 keywords = ["laravel", "iban", "php-iban", "globalcitizen"]
