@@ -14,7 +14,7 @@ implementation is checked against recorded PHP outputs.
 
 ```toml
 [dependencies]
-laravel-rust-iban = "0.2"
+laravel-rust-iban = "0.3"
 ```
 
 ```rust
@@ -108,7 +108,7 @@ the validation rule and the template filters, and has a PHP-to-Rust table.
 <!-- kit:compatibility -->
 | Crate | Framework | Lowest supported | Latest tested | MSRV |
 | --- | --- | --- | --- | --- |
-| `laravel-rust-iban` | `laravel-rust` 0.3 | 0.3.0 | 0.3.0 | 1.99 |
+| `laravel-rust-iban` | `laravel-rust` 0.4 | 0.4.0 | 0.4.0 | 1.99 |
 | `laravel-rust-iban-core` | none | — | — | 1.99 |
 <!-- /kit:compatibility -->
 
