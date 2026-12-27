@@ -8,13 +8,13 @@ Independent Rust implementation of the behaviour of [`globalcitizen/php-iban`](h
 formatting, national check digits and country data in Laravel for Rust. The independently written
 implementation is checked against recorded PHP outputs.
 
-**Status:** alpha (`0.4.0`).
+**Status:** alpha (`0.5.0`).
 
 ## Quick start
 
 ```toml
 [dependencies]
-laravel-rust-iban = "0.4"
+laravel-rust-iban = "0.5"
 ```
 
 ```rust
@@ -108,7 +108,7 @@ the validation rule and the template filters, and has a PHP-to-Rust table.
 <!-- kit:compatibility -->
 | Crate | Framework | Lowest supported | Latest tested | MSRV |
 | --- | --- | --- | --- | --- |
-| `laravel-rust-iban` | `laravel-rust` 0.5 | 0.5.0 | 0.5.0 | 1.99 |
+| `laravel-rust-iban` | `laravel-rust` 0.7 | 0.7.0 | 0.7.0 | 1.99 |
 | `laravel-rust-iban-core` | none | — | — | 1.99 |
 <!-- /kit:compatibility -->
 
